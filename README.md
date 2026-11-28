@@ -4,7 +4,7 @@ Application fondée sur le référentiel **Abjad Maghrébin**, les 28 lettres ar
 
 ## État actuel
 
-**Version 1.5.18 — PWA hors ligne renforcée, service worker enregistré, manifeste PWA complet, validation astronomique renforcée, longitudes géocentriques ECT, gestion IANA/DST du temps natal, thème natal visuel et recherche locale de lieux.**
+**Version 1.5.19 — PWA hors ligne renforcée, icônes PNG Android 192/512 dont une maskable, diagnostic de cache, service worker enregistré, validation astronomique renforcée, longitudes géocentriques ECT, gestion IANA/DST du temps natal, thème natal visuel et recherche locale de lieux.**
 
 Le dépôt contient notamment :
 
@@ -34,7 +34,7 @@ Le dépôt contient notamment :
 - interface FR / العربية / EN avec RTL arabe ;
 - PWA / service worker enregistré et cache versionné ;
 - diagnostic visible de l'installation Android et des ressources hors connexion ;
-- icônes d'installation dédiées 192 × 192 et 512 × 512 ;
+- icônes d'installation PNG 192 × 192 et 512 × 512 (512 maskable), avec variantes SVG ;
 - repli sur la page d'accueil mise en cache lors d'une navigation hors connexion.
 
 ## Astronomie
@@ -53,7 +53,7 @@ Le profil astronomique utilise les longitudes géocentriques ECT, puis applique 
 
 ## PWA
 
-Le manifeste définit explicitement la langue, le sens d'interface, le périmètre, l'icône et les métadonnées d'installation. Le service worker est enregistré au chargement de l'application et utilise un cache versionné contenant le runtime astronomique local et les référentiels nécessaires au fonctionnement hors ligne.
+Le manifeste définit explicitement la langue, le sens, l'identité et le périmètre de l'application. Les icônes PNG 192/512 améliorent la compatibilité Android (l'icône 512 est déclarée maskable); les SVG restent en repli. Le service worker utilise un cache versionné incluant les icônes PNG, le runtime astronomique local et les référentiels. La carte PWA vérifie les ressources mises en cache et liste les manquantes. Le test runtime automatise les scénarios cache-first, navigation offline, cache incomplet et réponse 503.
 
 ## Règles fondamentales
 

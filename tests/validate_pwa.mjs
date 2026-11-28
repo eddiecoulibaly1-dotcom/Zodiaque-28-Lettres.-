@@ -20,9 +20,22 @@ if (!index.includes('href="manifest.webmanifest"')) throw new Error("index.html 
 if (manifest.start_url !== "./" || manifest.scope !== "./") throw new Error("Le manifeste PWA doit utiliser le périmètre local de l'application.");
 if (manifest.id !== "./") throw new Error("Le manifeste doit définir une identité PWA stable relative à la racine de l’application.");
 if (manifest.lang !== "fr" || manifest.dir !== "ltr") throw new Error("Les métadonnées linguistiques PWA doivent être explicites.");
+const png192Entry = manifest.icons?.find(icon => icon.src === "icons/icon-192.png");
+const png512Entry = manifest.icons?.find(icon => icon.src === "icons/icon-512.png");
+if (!png192Entry || png192Entry.sizes !== "192x192" || png192Entry.type !== "image/png" || png192Entry.purpose !== "any" ||
+    !png512Entry || png512Entry.sizes !== "512x512" || png512Entry.type !== "image/png" || !png512Entry.purpose.includes("maskable")) {
+  throw new Error("Le manifeste doit déclarer les icônes PNG Android 192 px et 512 px (maskable).");
+}
+for (const [path, size] of [["icons/icon-192.png", 192], ["icons/icon-512.png", 512]]) {
+  const image = fs.readFileSync(path);
+  if (!image.subarray(0, 8).equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10])) ||
+      image.readUInt32BE(16) !== size || image.readUInt32BE(20) !== size) {
+    throw new Error(`L'icône PNG ${path} est invalide ou ne mesure pas ${size}×${size}.`);
+  }
+}
 if (!manifest.icons?.some(icon => icon.src === "icons/icon-192.svg" && icon.sizes === "192x192") ||
     !manifest.icons?.some(icon => icon.src === "icons/icon-512.svg" && icon.sizes === "512x512")) {
-  throw new Error("Le manifeste doit déclarer les icônes locales 192 et 512 px.");
+  throw new Error("Les icônes SVG de repli doivent rester déclarées.");
 }
 if (pkg.version !== version || finalManifest.version !== pkg.version) throw new Error("package.json, VERSION et FINAL_MANIFEST.json doivent partager la même version.");
 if (!index.includes(`Application ${pkg.version}`)) throw new Error("Le pied de page doit afficher la version de l'application.");
@@ -55,9 +68,12 @@ const checkedAssets = parseAssetList(pwa, "const REQUIRED");
 for (const path of checkedAssets) {
   if (!cachedAssets.includes(path)) throw new Error(`La ressource contrôlée n'est pas déclarée dans le cache : ${path}`);
 }
+for (const path of ["./icons/icon-192.png", "./icons/icon-512.png"]) {
+  if (!cachedAssets.includes(path) || !checkedAssets.includes(path)) throw new Error(`Les icônes PNG doivent être cachées et diagnostiquées : ${path}`);
+}
 const missingFiles = cachedAssets
   .filter(path => path !== "./" && path !== "./vendor/astronomy/astronomy.browser.min.js")
   .filter(path => !fs.existsSync(path.replace(/^\.\//, "")));
 if (missingFiles.length) throw new Error("Ressources de cache absentes du dépôt : " + missingFiles.join(", "));
 if (!fs.existsSync("vendor/astronomy/astronomy.browser.min.js")) throw new Error("Le runtime astronomique doit être préparé avant la validation PWA.");
-console.log(`OK — PWA ${pkg.version} : versions synchronisées, ${cachedAssets.length} ressources déclarées et diagnostic hors ligne exhaustif.`);
+console.log(`OK — PWA ${pkg.version} : manifest Android PNG, versions synchronisées, ${cachedAssets.length} ressources déclarées et diagnostic hors ligne exhaustif.`);

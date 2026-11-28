@@ -6,7 +6,7 @@
     "./localisation.js", "./localisation_i18n.js", "./localisation_lieux.js", "./timezone.js",
     "./i18n.js", "./theme_synthese.js", "./astronomie_diagnostics.js", "./module_lunaire_unifie.js",
     "./application_ui.js", "./profil_synthese.js", "./manifest.webmanifest", "./icon.svg", "./pwa.js",
-    "./icons/icon-192.svg", "./icons/icon-512.svg",
+    "./icons/icon-192.svg", "./icons/icon-512.svg", "./icons/icon-192.png", "./icons/icon-512.png",
     "./vendor/astronomy/astronomy.browser.min.js",
     "./referentiel/lettres.json", "./referentiel/zodiaque.json", "./referentiel/planetes.json",
     "./referentiel/correspondances.json", "./referentiel/correspondances_traditionnelles.json",
