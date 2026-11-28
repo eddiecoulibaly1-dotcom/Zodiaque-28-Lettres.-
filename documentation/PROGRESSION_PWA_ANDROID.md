@@ -294,3 +294,13 @@ Après CI et Preview: vérifier le tableau en viewport mobile (scroll horizontal
 ### Correction CI — fixture runtime 1.5.29
 
 Les premières exécutions Quality/Validate ont échoué dans le test runtime Service Worker : la fixture cherchait encore le cache courant 1.5.28, alors que la version/cache du chantier est 1.5.29. Le test tentait donc de lire le cache non créé et provoquait une erreur `undefined.match`. Le fixture est synchronisé sur le cache courant 1.5.29 et l'ancien cache 1.5.28. Aucun test n'a été désactivé; CI est relancée par ce commit.
+
+
+## 1.5.30 — Accessibilité mobile du tableau traditionnel
+
+- Zone du tableau exposée comme région accessible avec nom explicite et focus clavier (`role=region`, `aria-label`, `tabindex=0`).
+- Défilement horizontal conservé sur petit écran; indicateur de focus visible pour la navigation clavier.
+- Test `validate_traditional_table.mjs` étendu: markup accessible, scroll overflow et focus visible.
+- Version PWA synchronisée: `VERSION`, `package.json`, `FINAL_MANIFEST.json`, pied de page, README et cache Service Worker `1.5.30`; fixture runtime passe de cache courant 1.5.29 à 1.5.30.
+- Validation locale complète impossible dans cet environnement (accès réseau GitHub/npm absent); CI Quality/Validate est requise avant merge. Aucun calcul, correspondance, donnée Abjad ni backend n'est modifié.
+- Risque restant: vérifier le rendu/lecture assistée en viewport mobile et RTL sur appareil réel. Prochaine priorité: parcours de localisation → coordonnées → fuseau → thème natal, puis test Android hors connexion.
