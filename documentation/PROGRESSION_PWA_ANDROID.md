@@ -72,3 +72,8 @@ Après validation CI/Pages : tester les parcours d'installation et offline sur A
 ### Correction de la première tentative 1.5.22
 
 Le Quality Gate #123 a révélé que les expressions régulières du nouveau comparateur avaient été enregistrées avec un échappement supplémentaire : le test de version ne reconnaissait donc aucun cache et la validation échouait. Pages #99 a correctement interrompu la publication (étape Deploy skipped). Cette erreur est corrigée ici avec les regex exactes `\\d` et `\\.`, vérifiées dans le code et couvertes par le test unitaire. La version/cache est incrémentée à **1.5.23** pour garantir la mise à jour du service worker et de ses ressources.
+
+
+### Correction du fixture runtime (1.5.23)
+
+Le Quality Gate #124 / Validate #165 a ensuite échoué dans le scénario hors connexion, non dans le comparateur : le test runtime simulé conservait une constante de cache courant **1.5.21** et un cache précédent **1.5.20**, alors que le Service Worker de la version 1.5.23 utilisait la clé **1.5.23**. Le test cherchait donc le cache à un nom périmé. Le fixture est synchronisé sur 1.5.23 (courant) et 1.5.22 (ancien). Le log a été consulté; le test est corrigé, sans supprimer ni contourner la validation.
