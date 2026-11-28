@@ -161,3 +161,34 @@ La revue de sécurité fonctionnelle après 1.5.25 a identifié une limite de mi
 - Pages build & deployment **#271 SUCCESS** (build, status report et deploy).
 - Vercel Preview status **SUCCESS**. Le navigateur de contrôle n'a pas pu ouvrir directement le site Pages ni la Preview; confirmation basée sur workflows/status checks, pas sur rendu visuel.
 - Risque restant : test Android réel non effectué. Priorité suivante : audit DST/heures ambiguës et test appareil (install, offline, relancement, modules). Firebase PR #1 reste ouverte et non fusionnée; aucun backend, secret ou service payant touché.
+
+
+## Audit DST et fuseaux IANA — 28 novembre 2026
+
+### État observé
+- HEAD avant ce chantier : `94d6ef66a7a0f563350da2c1f5530442442157dc` (v1.5.26).
+- Une seule PR ouverte observée : #1, brouillon Firebase; non fusionnée et non touchée.
+- Quality Gate #135, Validate #176, Deploy #111 et Pages #272 étaient SUCCESS sur le HEAD précédent.
+
+### Tâche
+L'audit du parseur de temps civil a confirmé que `timezone.js` rejette les heures DST inexistantes et ambiguës. La couverture antérieure ne testait que les décalages hivernaux/estivaux, sans exécuter directement `parseCivil` sur les transitions.
+
+### Modification
+- `tests/validate_timezone_birth.mjs` exécute le runtime `timezone.js` en VM isolée avec Intl/Date.
+- Régressions : New York printemps (heure inexistante) et automne (heure ambiguë), Paris gap/fold, heure valide avant/après transition, Abidjan UTC, Katmandou UTC+05:45.
+- Aucun code applicatif, secret, backend ou coût n'a été modifié; version applicative reste 1.5.26 (test/doc seulement).
+
+### CI du commit test `fa529976b9c35cee5267e37a5641e605957c44b9`
+- Quality Gate #136 : SUCCESS.
+- Validate #177 : SUCCESS.
+- Deploy #112 : la validation et staging ont réussi; le déploiement était en cours au dernier contrôle.
+- Pages Build #273 : en cours au dernier contrôle.
+- Les tests exécutés dans CI comprennent les cas DST réels du parseur. Aucun échec de test n'a été constaté sur ce commit.
+
+### Risques / limites
+- Les règles IANA sont celles de la base intégrée au navigateur/runtime; des changements politiques futurs et certains historiques locaux peuvent varier selon l'environnement.
+- Le test automatisé Node ne remplace pas une validation sur Chrome Android, notamment mode avion et profil natal complet.
+- Aucun rendu visuel Pages n'a été effectué par navigateur dans cette exécution; publication à vérifier via Actions.
+
+### Prochaine priorité
+Audit des données et de l'UX de fuseau dans le parcours mobile (sélection/confirmation du fuseau IANA, cohérence lieu-coordonnées, erreurs clairement affichées), puis test physique Android installation/offline. Firebase PR #1 demeure bloquée en draft par les validations sécurité/règles/coûts; ne pas activer sans contrôle.
