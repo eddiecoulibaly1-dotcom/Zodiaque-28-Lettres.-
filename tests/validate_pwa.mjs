@@ -18,6 +18,7 @@ if (index.includes("navigator.serviceWorker.register")) {
 }
 if (!index.includes('href="manifest.webmanifest"')) throw new Error("index.html doit déclarer le manifeste PWA.");
 if (manifest.start_url !== "./" || manifest.scope !== "./") throw new Error("Le manifeste PWA doit utiliser le périmètre local de l'application.");
+if (manifest.id !== "./") throw new Error("Le manifeste doit définir une identité PWA stable relative à la racine de l’application.");
 if (manifest.lang !== "fr" || manifest.dir !== "ltr") throw new Error("Les métadonnées linguistiques PWA doivent être explicites.");
 if (!manifest.icons?.some(icon => icon.src === "icons/icon-192.svg" && icon.sizes === "192x192") ||
     !manifest.icons?.some(icon => icon.src === "icons/icon-512.svg" && icon.sizes === "512x512")) {
