@@ -8,4 +8,8 @@ for (const token of ["beforeinstallprompt", "appinstalled", "checkOffline", "ser
 if (!index.includes('src="./pwa.js"')) throw new Error("pwa.js n'est pas intégré à index.html.");
 if (!sw.includes("./pwa.js")) throw new Error("pwa.js n'est pas pré-caché.");
 if (!sw.includes('event.request.mode === "navigate"')) throw new Error("Le repli de navigation hors connexion est absent.");
-console.log("OK — diagnostic d'installation Android et contrôle du cache hors connexion validés.");
+const app=fs.readFileSync("app.js","utf8"),i18n=fs.readFileSync("i18n.js","utf8");
+for(const token of ["function setMobileMenuExpanded(expanded,restoreFocus=false)","menu.setAttribute(\"aria-expanded\",String(state))","menu.setAttribute(\"aria-label\",menuLabel(state))","event.key===\"Escape\"","document.addEventListener(\"pointerdown\"","setMobileMenuExpanded(false);"])if(!app.includes(token))throw new Error("Navigation mobile/accessibilité non synchronisée : "+token);
+for(const label of ["Ouvrir le menu","Fermer le menu","فتح القائمة","إغلاق القائمة","Open menu","Close menu"])if(!app.includes(label))throw new Error("Libellé accessible menu absent : "+label);
+if(!i18n.includes('lang==="ar"?"rtl":"ltr"'))throw new Error("Le support RTL doit rester validé.");
+console.log("OK — PWA et menu mobile accessible FR/AR/EN validés.");

@@ -33,9 +33,23 @@ function traditionalSourceHtml(){
   if(!rows.length) return `<span class="muted small">Aucune source traditionnelle associée.</span>`;
   return rows.map(s=>`<a class="source-link" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.title)}</a>`).join(" · ");
 }
+function menuLabel(expanded){
+  const lang=document.documentElement.lang||"fr";
+  const labels={fr:{open:"Ouvrir le menu",close:"Fermer le menu"},ar:{open:"فتح القائمة",close:"إغلاق القائمة"},en:{open:"Open menu",close:"Close menu"}};
+  return (labels[lang]||labels.fr)[expanded?"close":"open"];
+}
+function setMobileMenuExpanded(expanded,restoreFocus=false){
+  const sidebar=$("#sidebar"),menu=$("#mobileMenu");
+  if(!sidebar||!menu)return;
+  const state=Boolean(expanded);
+  sidebar.classList.toggle("open",state);
+  menu.setAttribute("aria-expanded",String(state));
+  menu.setAttribute("aria-label",menuLabel(state));
+  if(restoreFocus)menu.focus();
+}
 function setActive(view){
   document.querySelectorAll(".nav").forEach(b=>b.classList.toggle("active",b.dataset.view===view));
-  $("#sidebar")?.classList.remove("open");
+  setMobileMenuExpanded(false);
 }
 function render(view="home"){
   setActive(view);
@@ -299,7 +313,15 @@ function bind(view){
  document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>render(b.dataset.go)));
 }
 document.querySelectorAll(".nav").forEach(b=>b.addEventListener("click",()=>render(b.dataset.view)));
-$("#mobileMenu")?.addEventListener("click",()=>$("#sidebar").classList.toggle("open"));
+const mobileMenu=$("#mobileMenu"),sidebar=$("#sidebar");
+mobileMenu?.addEventListener("click",()=>setMobileMenuExpanded(!sidebar?.classList.contains("open")));
+document.addEventListener("keydown",event=>{
+  if(event.key==="Escape"&&sidebar?.classList.contains("open"))setMobileMenuExpanded(false,true);
+});
+document.addEventListener("pointerdown",event=>{
+  if(sidebar?.classList.contains("open")&&!sidebar.contains(event.target)&&!mobileMenu?.contains(event.target))setMobileMenuExpanded(false);
+});
+new MutationObserver(()=>{if(mobileMenu)mobileMenu.setAttribute("aria-label",menuLabel(sidebar?.classList.contains("open")));}).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
 
 (async()=>{
  try{await loadData();render("home");}
