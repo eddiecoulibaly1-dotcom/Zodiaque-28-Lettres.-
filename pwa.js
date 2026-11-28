@@ -16,7 +16,7 @@
   ];
   let installPrompt = null;
   function parseCacheVersion(name) {
-    const match = /^zodiaque-28-lettres-(\\d+(?:\\.\\d+)*)$/.exec(name);
+    const match = /^zodiaque-28-lettres-(\d+(?:\.\d+)*)$/.exec(name);
     return match ? match[1].split(".").map(Number) : null;
   }
 
@@ -88,7 +88,7 @@
         status.textContent = "Service worker non enregistré. Ouvrez le site en HTTPS, avec une connexion Internet, puis rechargez la page.";
         return;
       }
-      const cacheNames = (await caches.keys()).filter(name => /^zodiaque-28-lettres-\\d+(?:\\.\\d+)*$/.test(name));
+      const cacheNames = (await caches.keys()).filter(name => /^zodiaque-28-lettres-\d+(?:\.\d+)*$/.test(name));
       const cacheName = selectLatestCacheName(cacheNames);
       if (!cacheName) {
         status.textContent = "Le cache local n’a pas encore été créé. Gardez la page ouverte en ligne, attendez quelques secondes puis relancez la vérification.";

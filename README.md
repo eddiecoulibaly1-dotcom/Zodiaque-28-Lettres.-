@@ -4,7 +4,7 @@ Application fondée sur le référentiel **Abjad Maghrébin**, les 28 lettres ar
 
 ## État actuel
 
-**Version 1.5.22 — PWA Android avec icônes PNG 192/512 (512 maskable), mises à jour offline sûres qui préservent le cache précédent en cas d'échec, rapport de cache conforme à l'API Cache, diagnostic PWA, calculs astronomiques renforcés, gestion IANA/DST, thème natal et recherche locale de lieux.**
+**Version 1.5.23 — PWA Android avec icônes PNG 192/512 (512 maskable), mises à jour offline sûres qui préservent le cache précédent en cas d'échec, rapport de cache conforme à l'API Cache, diagnostic PWA, calculs astronomiques renforcés, gestion IANA/DST, thème natal et recherche locale de lieux.**
 
 Le dépôt contient notamment :
 

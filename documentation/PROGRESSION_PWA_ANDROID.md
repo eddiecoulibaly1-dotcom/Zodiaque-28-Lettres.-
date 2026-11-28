@@ -67,3 +67,8 @@ Le diagnostic hors connexion choisissait le cache via un tri lexical des noms. C
 ### Priorité suivante
 
 Après validation CI/Pages : tester les parcours d'installation et offline sur Android réel, puis auditer la cohérence du profil natal et les états d'erreur de modules chargés hors connexion.
+
+
+### Correction de la première tentative 1.5.22
+
+Le Quality Gate #123 a révélé que les expressions régulières du nouveau comparateur avaient été enregistrées avec un échappement supplémentaire : le test de version ne reconnaissait donc aucun cache et la validation échouait. Pages #99 a correctement interrompu la publication (étape Deploy skipped). Cette erreur est corrigée ici avec les regex exactes `\\d` et `\\.`, vérifiées dans le code et couvertes par le test unitaire. La version/cache est incrémentée à **1.5.23** pour garantir la mise à jour du service worker et de ses ressources.
