@@ -1,4 +1,4 @@
-# Progression PWA Android et hors connexion — 1.5.21
+# Progression PWA Android, navigation mobile et hors connexion — 1.5.24
 
 Date de l'audit : 28 novembre 2026.
 
@@ -85,3 +85,31 @@ Le Quality Gate #124 / Validate #165 a ensuite échoué dans le scénario hors c
 
 - HEAD final de cette tâche : `972948d7a96ddec388d4698bd19dbe87055f468f`.
 - La seule issue/PR ouverte observée est le brouillon `#1` « Firebase accounts and saved profiles ». Elle reste non fusionnée et n'est pas prise en charge dans ce chantier : elle nécessite Firebase, des règles de données et une validation de coûts/sécurité; aucun service payant, secret ou backend n'a été modifié.
+
+
+## 1.5.24 — accessibilité du menu mobile (28 novembre 2026)
+
+### Tâche
+Le menu latéral mobile ne synchronisait pas son état CSS avec `aria-expanded`. Le bouton conservait un libellé « ouvrir » même lorsqu'il était ouvert; aucune fermeture Escape/clic extérieur n'était implémentée.
+
+### Fichiers modifiés
+- `app.js` — synchronisation état visuel/ARIA, libellés FR/AR/EN, fermeture à la navigation/Escape/clic extérieur et restitution du focus.
+- `tests/validate_pwa_ui.mjs` — assertions sur le comportement accessible.
+- `package.json`, `VERSION`, `FINAL_MANIFEST.json`, `README.md`, `index.html`, `sw.js` — version et cache PWA 1.5.24.
+- `tests/validate_sw_offline_runtime.mjs` — fixture cache courant/précédent synchronisée avec 1.5.24.
+
+### CI et déploiement
+- Commit initial `2c1718cb08a0e7f212f5ea813daab1c69a252fdc` : Quality Gate a échoué à cause du fixture de cache obsolète.
+- Commit `e1bfcf60316e7a6dc033ea232f6626a889603abd` : courant mis à 1.5.24, ancien cache à 1.5.23; un second test a détecté une assertion de rotation restée à 1.5.22.
+- Commit `662b09b59b92590e40edc3f0ba17a03bbc152e47` : assertion de cache précédent synchronisée à 1.5.23.
+- Quality Gate **#129 SUCCESS** et Validate **#170 SUCCESS** sur `662b09b`.
+- Deploy GitHub Pages **#105 SUCCESS** sur `662b09b`; artefact staged, upload et étape de déploiement réussis.
+- Le navigateur de vérification ne peut pas charger l'URL Pages directement; le déploiement est attesté par GitHub Actions, pas par rendu visuel.
+
+### Risques restant
+- Test Android réel : installabilité Chrome, icône, menu tactile, lecteur d'écran, mode avion, relancement et modules Abjad/profil/astronomie/lune non confirmés.
+- La simulation Node du Service Worker ne remplace pas une vraie session Chrome Android.
+- Une tentative précédente de déploiement sur `2c1718c` a échoué car le fixture de test utilisait le cache 1.5.22; les tests ont été corrigés sans les contourner.
+
+### Prochaine priorité
+Audit du profil natal : empêcher les coordonnées vides d'être converties silencieusement en 0° latitude/longitude, rendre les erreurs de fuseau/lieu explicites, et ajouter un test de régression. Puis test mobile réel et récupération de démarrage hors connexion.
