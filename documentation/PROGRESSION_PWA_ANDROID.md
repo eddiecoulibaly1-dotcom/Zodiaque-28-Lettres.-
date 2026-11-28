@@ -192,3 +192,32 @@ L'audit du parseur de temps civil a confirmé que `timezone.js` rejette les heur
 
 ### Prochaine priorité
 Audit des données et de l'UX de fuseau dans le parcours mobile (sélection/confirmation du fuseau IANA, cohérence lieu-coordonnées, erreurs clairement affichées), puis test physique Android installation/offline. Firebase PR #1 demeure bloquée en draft par les validations sécurité/règles/coûts; ne pas activer sans contrôle.
+
+
+## 1.5.27 — Affichage exact des décalages UTC (28 novembre 2026)
+
+### Audit et correction
+Le panneau localisation affichait les décalages UTC sous forme d'heures décimales avec une décimale (par ex. UTC+5.8). Pour les zones à décalage de 45 minutes, cette présentation arrondissait et affichait une valeur incorrecte. Le calcul interne conservait les minutes, mais l'affichage pouvait induire en erreur.
+
+- Nouveau formateur strict `formatUtcOffset` : `UTC+05:45`, `UTC-05:30`, `UTC+00:00`.
+- Rejet de l'affichage comme valide si l'offset n'est pas entier ou dépasse ±14 h.
+- Test runtime VM sur `localisation.js`, avec offsets 0, +60, +345, -330, ±840, +841 et fractionnaire.
+- Version et cache PWA synchronisés à **1.5.27**; cache précédent **1.5.26**.
+
+### Fichiers
+`localisation.js`, `tests/validate_localisation.mjs`, `package.json`, `VERSION`, `FINAL_MANIFEST.json`, `README.md`, `index.html`, `sw.js`, `tests/validate_sw_offline_runtime.mjs`, ce rapport.
+
+### État de validation
+- Audit HEAD `bf03531680ea476b2a7b2dd6b1db3997f7318507`: Quality Gate #138, Validate #179, Deploy #114, Pages #275 SUCCESS; Vercel status success. PR #1 (Firebase saved profiles) reste ouverte, draft et non fusionnée.
+- La correction est proposée dans une PR dédiée. CI/Pages à confirmer avant merge; tests Android réels restent non réalisés. Le navigateur de contrôle n'a pas rendu le site visuellement.
+
+### Prochaine priorité
+Tester la synchronisation de sélection du catalogue de lieux vers les champs du profil natal en runtime, puis vérifier les erreurs de fuseau et l'installation/offline Android sur appareil réel.
+
+
+### CI follow-up — assertion d'API profil
+Le premier run PR (#139/#180) a échoué au test `validate_astronomy_profile.mjs` : l'assertion statique attendait exactement l'ancien export `Z28Location` sans le nouveau formatter. Le code du profil n'était pas cassé; l'assertion de contrat d'API devait être élargie. Mise à jour vers l'export `load, offsetFor, formatUtcOffset, render`. Relance CI requise avant merge.
+
+
+### CI follow-up — fixture cache précédent
+Le second run (#141/#182) a passé les tests de localisation (y compris le nouveau formateur), mais échoué dans `validate_sw_offline_runtime.mjs` : une assertion de conservation du cache précédent restait à **1.5.25**, malgré le cache courant 1.5.27 et l'ancien cache attendu 1.5.26. Toutes les occurrences du fixture/assertion sont maintenant synchronisées à 1.5.26. Le test est relancé; aucun test n'est supprimé ni contourné.
