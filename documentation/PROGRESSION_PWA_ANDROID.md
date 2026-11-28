@@ -289,3 +289,8 @@ Les valeurs de secteur zodiacal et certains placements configurés sont reprodui
 
 ### Prochaine priorité
 Après CI et Preview: vérifier le tableau en viewport mobile (scroll horizontal, RTL des glyphes arabes, lisibilité des cellules) et poursuivre l'audit de synchronisation lieu/fuseau/profil natal.
+
+
+### Correction CI — fixture runtime 1.5.29
+
+Les premières exécutions Quality/Validate ont échoué dans le test runtime Service Worker : la fixture cherchait encore le cache courant 1.5.28, alors que la version/cache du chantier est 1.5.29. Le test tentait donc de lire le cache non créé et provoquait une erreur `undefined.match`. Le fixture est synchronisé sur le cache courant 1.5.29 et l'ancien cache 1.5.28. Aucun test n'a été désactivé; CI est relancée par ce commit.
