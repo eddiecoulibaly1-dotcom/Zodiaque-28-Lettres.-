@@ -217,3 +217,7 @@ Tester la synchronisation de sélection du catalogue de lieux vers les champs du
 
 ### CI follow-up — assertion d'API profil
 Le premier run PR (#139/#180) a échoué au test `validate_astronomy_profile.mjs` : l'assertion statique attendait exactement l'ancien export `Z28Location` sans le nouveau formatter. Le code du profil n'était pas cassé; l'assertion de contrat d'API devait être élargie. Mise à jour vers l'export `load, offsetFor, formatUtcOffset, render`. Relance CI requise avant merge.
+
+
+### CI follow-up — fixture cache précédent
+Le second run (#141/#182) a passé les tests de localisation (y compris le nouveau formateur), mais échoué dans `validate_sw_offline_runtime.mjs` : une assertion de conservation du cache précédent restait à **1.5.25**, malgré le cache courant 1.5.27 et l'ancien cache attendu 1.5.26. Toutes les occurrences du fixture/assertion sont maintenant synchronisées à 1.5.26. Le test est relancé; aucun test n'est supprimé ni contourné.
