@@ -253,3 +253,17 @@ Le panneau de localisation utilisait déjà le formateur UTC exact, mais le pann
 
 ### Prochaine priorité
 - Audit runtime de la sélection du catalogue de lieux et confirmation de la synchronisation ville/coordonnées/altitude/fuseau vers le profil; en parallèle, test physique Android installation et mode avion.
+
+
+### Résultats finaux — PR #3 / 1.5.28
+- PR #3 fusionnée par squash : commit main `7b904670b60156454c2b18120f622dce886b84a3`.
+- CI PR : Quality Gate **#145 SUCCESS**, Validate **#186 SUCCESS** (validation application complète).
+- CI post-merge : Quality Gate **#146 SUCCESS**, Validate **#187 SUCCESS**.
+- Deploy GitHub Pages **#117 SUCCESS** (validation, staging, upload et Deploy to GitHub Pages réussis).
+- Pages Build & Deployment **#278** : Build with Jekyll et Upload artifact **SUCCESS**; run en cours de finalisation au dernier contrôle.
+- Vercel Preview status **SUCCESS** sur le commit de merge.
+- Version/cache publiée **1.5.28**, cache précédent **1.5.27**. La vérification visuelle directe et le test physique Android restent non réalisés.
+- Aucune erreur CI n'a été rencontrée dans ce chantier; aucune validation n'a été contournée.
+
+### Priorité suivante
+- Ajouter une vraie validation runtime du parcours de sélection local du catalogue vers le profil (ville, coordonnées, altitude, fuseau), en examinant notamment les valeurs héritées et les erreurs; ensuite, poursuivre le test physique Android install/offline.
