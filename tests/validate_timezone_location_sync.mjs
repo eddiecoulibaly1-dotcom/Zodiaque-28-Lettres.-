@@ -13,7 +13,7 @@ assert.ok(profile.includes("window.Z28Location?.load?.()?.timezone"),"Le profil 
 assert.ok(timezone.includes("Heure civile inexistante")&&timezone.includes("Heure civile ambiguë"),"Les transitions DST doivent rester explicites.");
 assert.ok(localisation.includes("parseCoordinates"),"Le transfert des coordonnées doit utiliser le parseur strict.");
 assert.ok(localisation.includes("parseElevation"),"L’altitude doit être validée et facultative.");
-assert.ok(localisation.includes("z28Lat").includes===undefined,"Guard placeholder");
+assert.ok(localisation.includes('parseCoordinates($("#z28Lat").value,$("#z28Lon").value)'),"Apply doit passer les valeurs brutes au parseur strict.");
 
 const validation=fs.readFileSync(new URL("profil_natal_validation.js",root),"utf8");
 function makeRuntime(shared){
