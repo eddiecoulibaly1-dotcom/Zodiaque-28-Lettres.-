@@ -113,3 +113,26 @@ Le menu latéral mobile ne synchronisait pas son état CSS avec `aria-expanded`.
 
 ### Prochaine priorité
 Audit du profil natal : empêcher les coordonnées vides d'être converties silencieusement en 0° latitude/longitude, rendre les erreurs de fuseau/lieu explicites, et ajouter un test de régression. Puis test mobile réel et récupération de démarrage hors connexion.
+
+
+## 1.5.25 — validation explicite du profil natal (28 novembre 2026)
+
+### Audit et correction
+- Le profil convertissait les champs latitude/longitude vides via `Number("")`, ce qui donne `0` et pouvait produire un thème à 0°/0° sans signaler que le lieu manquait.
+- Ajout de `profil_natal_validation.js` : coordonnées obligatoires, valeurs numériques et bornes géographiques contrôlées; date/heure civile strictement validée (jour réel du calendrier); décalage UTC entier dans [-840, +840].
+- Si un fuseau IANA est disponible, il reste prioritaire pour résoudre l'heure civile et son décalage est calculé sur l'instant résolu. Si aucun fuseau n'est disponible, un décalage explicite est requis. Si le moteur IANA est absent, le profil échoue explicitement au lieu de retomber silencieusement sur un offset.
+- Les profils sauvegardés par cette version enregistrent `locationConfirmed:true`. Les anciens profils sont affichés avec un avertissement et ne sont plus recalculés automatiquement; leur lieu doit être vérifié avant recalcul.
+- Version/cache PWA : **1.5.25**; le validateur est inclus dans index, pré-cache et diagnostic REQUIRED.
+
+### Fichiers
+`profil_natal_validation.js`, `profil_astronomique.js`, `index.html`, `sw.js`, `pwa.js`, `package.json`, `VERSION`, `FINAL_MANIFEST.json`, `README.md`, `tests/validate_natal_input.mjs`, `tests/validate_astronomy_profile.mjs`, `tests/validate_structure.mjs`, `tests/validate_sw_offline_runtime.mjs`.
+
+### Tests
+- Régression dédiée : coordonnées vides/blanches rejetées; latitude/longitude zéro acceptées seulement lorsqu'elles sont explicitement saisies; bornes valides; NaN/infini/hors plage rejetés; dates calendaires invalides rejetées; UTC offset vide/fractionnaire/hors plage rejeté; date de février bissextile valide.
+- Tests d'intégration statiques : script inclus, pré-cache PWA et diagnostic, confirmation sauvegardée, anciens profils non calculés automatiquement, fuseau IANA non ignoré si son moteur est absent.
+- `npm run validate` incluant le test dédié et syntaxe du helper; CI GitHub et déploiement Pages attendus après commit.
+
+### Risques et prochaine priorité
+- CI et Pages doivent être vérifiés après le commit. Le navigateur de cette exécution ne permet pas un rendu visuel direct; Android réel reste à confirmer.
+- Le choix de maisons en signes entiers reste une convention déclarée. L'Ascendant dépend du lieu, de l'instant et de l'heure/fuseau correctement résolus.
+- Priorité suivante : audit du traitement de l'heure civile/fuseau IANA du profil, puis validation mobile réelle (installation, offline, modules et menu tactile).

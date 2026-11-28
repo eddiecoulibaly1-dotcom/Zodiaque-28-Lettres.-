@@ -2,7 +2,7 @@
 (() => {
   const REQUIRED = [
     "./index.html", "./styles.css", "./app.js", "./astronomy.js",
-    "./profil.js", "./profil_astronomique.js", "./abjad_normalisation.js", "./profil_abjad.js", "./profil_lunaire.js",
+    "./profil.js", "./profil_natal_validation.js", "./profil_astronomique.js", "./abjad_normalisation.js", "./profil_abjad.js", "./profil_lunaire.js",
     "./localisation.js", "./localisation_i18n.js", "./localisation_lieux.js", "./timezone.js",
     "./i18n.js", "./theme_synthese.js", "./astronomie_diagnostics.js", "./module_lunaire_unifie.js",
     "./application_ui.js", "./profil_synthese.js", "./manifest.webmanifest", "./icon.svg", "./pwa.js",
