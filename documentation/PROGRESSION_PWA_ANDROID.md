@@ -40,7 +40,7 @@ Correction :
 Le test runtime est une simulation Node du cycle Service Worker/CacheStorage ; il ne remplace pas un test réel de Chrome Android et ne vérifie pas les règles installabilité spécifiques de chaque navigateur. Le cache initial peut rester partiel si le réseau échoue ; le diagnostic PWA liste alors les ressources manquantes. Le navigateur Web direct n'est pas accessible depuis le connecteur de cette exécution, donc la réussite Pages est confirmée par Actions, pas par un chargement visuel du site.
 
 
-## 1.5.22 — sélection numérique du cache PWA
+## 1.5.23 — sélection numérique du cache PWA
 
 ### Audit
 
@@ -51,8 +51,8 @@ Le diagnostic hors connexion choisissait le cache via un tri lexical des noms. C
 - Comparaison des versions du cache par segments numériques, avec comparaison lexicale seulement comme départage.
 - Sélection ignore les noms de cache non conformes au format versionné.
 - Exposition d'un helper de diagnostic testable.
-- Test dédié couvrant 1.5.9 vs 1.5.21, 1.5.22 vs 1.5.21, 1.10.0 vs 1.9.99, versions invalides et liste vide.
-- Synchronisation version application/cache/manifest : **1.5.22**.
+- Test dédié couvrant 1.5.9 vs 1.5.21, 1.5.23 vs 1.5.22, 1.10.0 vs 1.9.99, versions invalides et liste vide.
+- Synchronisation version application/cache/manifest : **1.5.23**.
 
 ### Fichiers
 
@@ -61,8 +61,10 @@ Le diagnostic hors connexion choisissait le cache via un tri lexical des noms. C
 ### Validation
 
 - Le test de sélection du cache est ajouté à `npm run validate`.
-- CI et Pages doivent être confirmés après le commit.
-- Installation et mode avion sur Android restent à confirmer physiquement.
+- **Quality Gate #125 : SUCCESS** et **Validate #166 : SUCCESS** sur le commit `972948d7a96ddec388d4698bd19dbe87055f468f`.
+- **Deploy Zodiaque to GitHub Pages #101 : SUCCESS** (étape Deploy to GitHub Pages réussie).
+- **pages build and deployment #262 : SUCCESS** (build, report-build-status et déploiement terminés).
+- Installation et mode avion sur Android restent à confirmer physiquement. Le navigateur de cette session n'a pas pu charger l'URL Pages directement; la publication est donc confirmée par les workflows, pas par un rendu visuel direct.
 
 ### Priorité suivante
 
@@ -77,3 +79,9 @@ Le Quality Gate #123 a révélé que les expressions régulières du nouveau com
 ### Correction du fixture runtime (1.5.23)
 
 Le Quality Gate #124 / Validate #165 a ensuite échoué dans le scénario hors connexion, non dans le comparateur : le test runtime simulé conservait une constante de cache courant **1.5.21** et un cache précédent **1.5.20**, alors que le Service Worker de la version 1.5.23 utilisait la clé **1.5.23**. Le test cherchait donc le cache à un nom périmé. Le fixture est synchronisé sur 1.5.23 (courant) et 1.5.22 (ancien). Le log a été consulté; le test est corrigé, sans supprimer ni contourner la validation.
+
+
+### Revue du dépôt et issues
+
+- HEAD final de cette tâche : `972948d7a96ddec388d4698bd19dbe87055f468f`.
+- La seule issue/PR ouverte observée est le brouillon `#1` « Firebase accounts and saved profiles ». Elle reste non fusionnée et n'est pas prise en charge dans ce chantier : elle nécessite Firebase, des règles de données et une validation de coûts/sécurité; aucun service payant, secret ou backend n'a été modifié.
