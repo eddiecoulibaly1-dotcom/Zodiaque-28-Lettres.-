@@ -1,6 +1,7 @@
 {
   "name": "Zodiaque & 28 Lettres",
   "short_name": "Zodiaque 28",
+  "id": "./",
   "lang": "fr",
   "dir": "ltr",
   "start_url": "./",
@@ -8,7 +9,7 @@
   "display": "standalone",
   "background_color": "#f8fafc",
   "theme_color": "#0b1220",
-  "description": "Exploration du zodiaque, de l'Abjad Maghrébin et des 28 lettres arabes.",
+  "description": "Exploration du zodiaque, de l'Abjad Maghrébin et des 28 lettres.",
   "icons": [
     {
       "src": "icons/icon-192.svg",
