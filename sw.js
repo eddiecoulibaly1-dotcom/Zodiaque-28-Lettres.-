@@ -1,4 +1,4 @@
-const CACHE = "zodiaque-28-lettres-1.5.20";
+const CACHE = "zodiaque-28-lettres-1.5.21";
 const ASSETS = [
   "./", "./index.html", "./styles.css", "./app.js", "./astronomy.js",
   "./profil.js", "./profil_astronomique.js", "./abjad_normalisation.js", "./profil_abjad.js", "./profil_lunaire.js",
@@ -13,28 +13,18 @@ const ASSETS = [
   "./referentiel/jours_lunaires.json", "./referentiel/lieux.json", "./referentiel/sources.json",
   "./referentiel/reference-manifest.json"
 ];
-
 self.addEventListener("install", event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE);
-    // Une ressource manquante n'empêche pas l'installation initiale.
-    // En revanche, une mise à jour partielle ne doit jamais remplacer le cache actif.
     const results = await Promise.all(ASSETS.map(async path => {
-      try {
-        await cache.add(path);
-        return { path, ok: true };
-      } catch (error) {
-        console.warn("[Zodiaque PWA] Ressource non mise en cache :", path, error);
-        return { path, ok: false };
-      }
+      try { await cache.add(path); return { path, ok: true }; }
+      catch (error) { console.warn("[Zodiaque PWA] Ressource non mise en cache :", path, error); return { path, ok: false }; }
     }));
     const failed = results.filter(result => !result.ok).map(result => result.path);
-    await cache.put(
-      new URL("./__z28_cache_report__.json", self.registration.scope),
-      new Response(JSON.stringify({ version: CACHE, total: ASSETS.length, cached: ASSETS.length - failed.length, failed }), {
-        headers: { "Content-Type": "application/json; charset=utf-8" }
-      })
-    );
+    const reportUrl = new URL("./__z28_cache_report__.json", self.registration.scope).href;
+    await cache.put(new Request(reportUrl), new Response(JSON.stringify({ version: CACHE, total: ASSETS.length, cached: ASSETS.length - failed.length, failed }), {
+      headers: { "Content-Type": "application/json; charset=utf-8" }
+    }));
     if (failed.length) {
       console.warn("[Zodiaque PWA] Mise à jour partielle : elle reste en attente et le cache précédent est conservé.");
       return;
@@ -42,15 +32,13 @@ self.addEventListener("install", event => {
     await self.skipWaiting();
   })());
 });
-
 self.addEventListener("activate", event => {
   event.waitUntil((async () => {
     const currentCache = await caches.open(CACHE);
-    const reportResponse = await currentCache.match(new URL("./__z28_cache_report__.json", self.registration.scope));
+    const reportUrl = new URL("./__z28_cache_report__.json", self.registration.scope).href;
+    const reportResponse = await currentCache.match(new Request(reportUrl));
     let report = null;
-    if (reportResponse) {
-      try { report = await reportResponse.json(); } catch {}
-    }
+    if (reportResponse) { try { report = await reportResponse.json(); } catch {} }
     const complete = Boolean(report && Array.isArray(report.failed) && report.failed.length === 0);
     if (complete) {
       const keys = await caches.keys();
@@ -61,7 +49,6 @@ self.addEventListener("activate", event => {
     await self.clients.claim();
   })());
 });
-
 self.addEventListener("fetch", event => {
   if (event.request.method !== "GET") return;
   event.respondWith((async () => {
@@ -80,8 +67,7 @@ self.addEventListener("fetch", event => {
         if (shell) return shell;
       }
       return new Response("Hors connexion : cette ressource n'est pas disponible dans le cache local.", {
-        status: 503,
-        statusText: "Service Unavailable",
+        status: 503, statusText: "Service Unavailable",
         headers: { "Content-Type": "text/plain; charset=utf-8" }
       });
     }

@@ -4,7 +4,7 @@ Application fondée sur le référentiel **Abjad Maghrébin**, les 28 lettres ar
 
 ## État actuel
 
-**Version 1.5.20 — PWA Android avec icônes PNG 192/512 (512 maskable), mises à jour offline sûres qui préservent le cache précédent en cas d'échec, diagnostic de cache, service worker enregistré, calculs astronomiques renforcés, gestion IANA/DST, thème natal et recherche locale de lieux.**
+**Version 1.5.21 — PWA Android avec icônes PNG 192/512 (512 maskable), mises à jour offline sûres qui préservent le cache précédent en cas d'échec, rapport de cache conforme à l'API Cache, diagnostic PWA, calculs astronomiques renforcés, gestion IANA/DST, thème natal et recherche locale de lieux.**
 
 Le dépôt contient notamment :
 
@@ -36,6 +36,7 @@ Le dépôt contient notamment :
 - diagnostic visible de l'installation Android et des ressources hors connexion ;
 - icônes d'installation PNG 192 × 192 et 512 × 512 (512 maskable), avec variantes SVG ;
 - mise à jour partielle mise en attente, ancien cache conservé jusqu'à ce que le nouveau soit complet ;
+- rapport Cache API stocké avec un objet Request, vérifié à l'activation ;
 - repli sur la page d'accueil mise en cache lors d'une navigation hors connexion.
 
 ## Astronomie
@@ -54,7 +55,7 @@ Le profil astronomique utilise les longitudes géocentriques ECT, puis applique 
 
 ## PWA
 
-Le manifeste définit explicitement la langue, le sens, l'identité et le périmètre de l'application. Les icônes PNG 192/512 améliorent la compatibilité Android (l'icône 512 est déclarée maskable); les SVG restent en repli. Le service worker utilise un cache versionné incluant les icônes PNG, le runtime astronomique local et les référentiels. La carte PWA vérifie les ressources mises en cache et liste les manquantes. En cas de cache incomplet lors d'une mise à jour, le nouveau worker reste en attente et les caches précédents ne sont pas supprimés. Le test runtime automatise cache complet/partiel, rotation de cache, cache-first, navigation offline et réponse 503.
+Le manifeste définit explicitement la langue, le sens, l'identité et le périmètre de l'application. Les icônes PNG 192/512 améliorent la compatibilité Android (l'icône 512 est déclarée maskable); les SVG restent en repli. Le service worker utilise un cache versionné incluant les icônes PNG, le runtime astronomique local et les référentiels. La carte PWA vérifie les ressources mises en cache et liste les manquantes. En cas de cache incomplet lors d'une mise à jour, le nouveau worker reste en attente et les caches précédents ne sont pas supprimés. Le rapport du cache est stocké et lu avec des objets Request conformes à l'API Cache. Le test runtime automatise cache complet/partiel, rotation de cache, cache-first, navigation offline et réponse 503.
 
 ## Règles fondamentales
 
