@@ -130,7 +130,7 @@ Audit du profil natal : empêcher les coordonnées vides d'être converties sile
 ### Tests
 - Régression dédiée : coordonnées vides/blanches rejetées; latitude/longitude zéro acceptées seulement lorsqu'elles sont explicitement saisies; bornes valides; NaN/infini/hors plage rejetés; dates calendaires invalides rejetées; UTC offset vide/fractionnaire/hors plage rejeté; date de février bissextile valide.
 - Tests d'intégration statiques : script inclus, pré-cache PWA et diagnostic, confirmation sauvegardée, anciens profils non calculés automatiquement, fuseau IANA non ignoré si son moteur est absent.
-- `npm run validate` incluant le test dédié et syntaxe du helper; CI GitHub et déploiement Pages attendus après commit.
+- `npm run validate` incluant le test dédié et syntaxe du helper; validation CI finale enregistrée après correction du fixture : Quality Gate #132 SUCCESS, Validate #173 SUCCESS, Deploy GitHub Pages #108 SUCCESS, Pages build & deployment #269 SUCCESS. Vercel Preview signale également un status success; vérification visuelle directe reste indisponible dans cette session.
 
 ### Risques et prochaine priorité
 - CI et Pages doivent être vérifiés après le commit. Le navigateur de cette exécution ne permet pas un rendu visuel direct; Android réel reste à confirmer.
@@ -140,3 +140,11 @@ Audit du profil natal : empêcher les coordonnées vides d'être converties sile
 
 ### CI fixture follow-up — 1.5.25
 The first CI run on commit `a748661` passed the new natal-input tests, profile integration checks, PWA manifest/cache checks, and earlier validation modules. It then failed in `validate_sw_offline_runtime.mjs`: the test cache was updated to old-cache `1.5.24`, but two preservation/rotation assertions still referenced `1.5.23`. This is a test-fixture version mismatch; no application failure was observed in those earlier steps. Both assertions are aligned to the previous cache `1.5.24`, while the current cache remains `1.5.25`. Re-run CI before considering the release validated.
+
+
+### Résultat final de l'exécution
+- HEAD de validation : `ef2dd18e51ef164d8bcb998afc0b380225173836`.
+- Quality Gate #132 et Validate #173 : **SUCCESS**; le test dédié `validate_natal_input.mjs` a passé. Le premier run avait échoué uniquement sur deux assertions de cache ancien restées à 1.5.23; elles ont été mises à jour à 1.5.24, puis les workflows complets ont réussi.
+- Deploy GitHub Pages #108 : **SUCCESS**. Pages build & deployment #269 : build, report-build-status et deploy **SUCCESS**.
+- Status check Vercel Preview : **success** (target disponible via check). Les navigateurs de contrôle ne peuvent pas ouvrir directement l'URL Pages ni l'URL Preview; publication confirmée par Actions et status checks, sans inspection visuelle.
+- Commit de correction fixture : `ef2dd18e51ef164d8bcb998afc0b380225173836`.
