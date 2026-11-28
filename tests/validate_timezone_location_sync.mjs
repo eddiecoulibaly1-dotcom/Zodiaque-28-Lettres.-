@@ -17,7 +17,7 @@ assert.ok(localisation.includes('parseCoordinates($("#z28Lat").value,$("#z28Lon"
 
 const validation=fs.readFileSync(new URL("profil_natal_validation.js",root),"utf8");
 function makeRuntime(shared){
-  const context={document:{documentElement:{lang:"fr"},querySelector(){return null;},addEventListener(){}},localStorage:{getItem(){return null;},setItem(){}},MutationObserver:class{observe(){}},setTimeout(){},Intl,Date,Number,String,JSON,Error};
+  const context={document:{documentElement:{lang:"fr"},querySelector(){return null;},addEventListener(){}},localStorage:{getItem(){return null;},setItem(){}},MutationObserver:class{observe(){}},addEventListener(){},setTimeout(){},Intl,Date,Number,String,JSON,Error};
   context.window=context;
   if(shared)vm.runInNewContext(validation,context,{filename:"profil_natal_validation.js"});
   vm.runInNewContext(localisation,context,{filename:"localisation.js"});
