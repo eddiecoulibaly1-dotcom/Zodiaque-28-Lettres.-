@@ -221,3 +221,13 @@ Le premier run PR (#139/#180) a échoué au test `validate_astronomy_profile.mjs
 
 ### CI follow-up — fixture cache précédent
 Le second run (#141/#182) a passé les tests de localisation (y compris le nouveau formateur), mais échoué dans `validate_sw_offline_runtime.mjs` : une assertion de conservation du cache précédent restait à **1.5.25**, malgré le cache courant 1.5.27 et l'ancien cache attendu 1.5.26. Toutes les occurrences du fixture/assertion sont maintenant synchronisées à 1.5.26. Le test est relancé; aucun test n'est supprimé ni contourné.
+
+
+### Résultats finaux — PR #2 / version 1.5.27
+- PR #2 fusionnée par squash : commit main `b084378bda6910da67016a488a0c2f062401887d`.
+- CI de la PR, après corrections des assertions/fixtures : Quality Gate #142 **SUCCESS**, Validate #183 **SUCCESS**.
+- CI post-merge main : Quality Gate #143 **SUCCESS**, Validate #184 **SUCCESS**.
+- Deploy GitHub Pages #115 **SUCCESS**; Pages build/deployment #276 **SUCCESS** (build, status-report et deploy).
+- Vercel Preview status **SUCCESS** sur le commit main.
+- Les deux échecs de CI intermédiaires ont été diagnostiqués et corrigés : assertion d'export Z28Location mise à jour; toutes les assertions du cache précédent alignées sur 1.5.26. Aucun test n'a été contourné.
+- L'app est publiée en 1.5.27. La vérification visuelle navigateur et les tests physiques Android restent hors de portée de cette exécution.
