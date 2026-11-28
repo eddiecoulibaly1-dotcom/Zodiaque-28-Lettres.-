@@ -37,3 +37,16 @@ Les tests couvrent :
 - synchronisation du module lunaire avec les coordonnées actuelles du profil.
 
 Les interprétations astrologiques restent traditionnelles/symboliques et non scientifiques.
+
+
+## Audit des transitions DST — 28 novembre 2026
+
+Le runtime `timezone.js` a été exécuté en test isolé (Node/Intl) pour vérifier les heures civiles ambiguës ou inexistantes, et non uniquement la présence du code :
+
+- New York, 10 mars 2024 : 01:59 résout à 06:59 UTC, 02:00 et 02:30 sont rejetées comme inexistantes, 03:00 résout à 07:00 UTC.
+- New York, 3 novembre 2024 : 01:00 et 01:30 sont rejetées comme ambiguës; 02:00 résout à 07:00 UTC.
+- Paris : 02:30 le 31 mars 2024 est rejetée (heure inexistante); 02:30 le 27 octobre 2024 est rejetée (heure ambiguë).
+- Abidjan : 12:00 reste 12:00 UTC, sans DST.
+- Katmandou : 12:00 résout à 06:15 UTC, ce qui vérifie les décalages de 15 minutes.
+
+Le test exécute réellement `timezone.js` dans un environnement Node isolé via `vm` et vérifie les résultats/erreurs du parseur. Il est inclus dans `npm run validate` par le script `validate_timezone_birth.mjs` existant. Le code runtime n'a pas été modifié : l'audit a confirmé que ces transitions sont correctement rejetées/converties. Les limites restantes sont la dépendance à la base IANA disponible dans le runtime du navigateur et les cas historiques/politiques non explicitement couverts par ces fixtures.
