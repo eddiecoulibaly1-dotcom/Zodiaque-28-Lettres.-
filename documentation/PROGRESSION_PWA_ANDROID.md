@@ -26,12 +26,15 @@ Correction :
 
 `sw.js`, `tests/validate_pwa.mjs`, `tests/validate_sw_offline_runtime.mjs`, `package.json`, `VERSION`, `FINAL_MANIFEST.json`, `README.md`, `index.html`.
 
-## Validation
+## Validation et déploiement
 
 - Test runtime local simulé avec API Cache stricte : succès, y compris mise à jour partielle, conservation du cache antérieur, navigation offline, 503 et cache complet.
-- GitHub Actions Quality Gate, validation et Pages : à vérifier sur le commit 1.5.21.
+- GitHub Actions commit `48127fc61750b17202324a56248aa998cf953687`: **Quality Gate #121 SUCCESS**, **Validate #162 SUCCESS**, et le job **Deploy #97 a terminé le step Deploy to GitHub Pages en SUCCESS**.
+- Le build Pages automatique #258 a terminé son step Build en SUCCESS ; le déploiement auto était encore en attente lors du dernier contrôle.
+- Le commit 1.5.20 précédent avait échoué uniquement dans le test runtime : le faux CacheStorage réutilisait une Response consommée. Le test a été corrigé en retournant `Response.clone()` comme Cache API le fait.
+
 - Appareil Android réel : installation, cache complet, mode avion, fermeture/réouverture et parcours Accueil, Lettres, Abjad, Profil, Astronomie, Lune à confirmer.
 
 ## Risque restant
 
-Le test runtime est une simulation Node du cycle Service Worker/CacheStorage ; il ne remplace pas un test réel de Chrome Android et ne vérifie pas les règles installabilité spécifiques de chaque navigateur. Le cache initial peut rester partiel si le réseau échoue ; le diagnostic PWA liste alors les ressources manquantes.
+Le test runtime est une simulation Node du cycle Service Worker/CacheStorage ; il ne remplace pas un test réel de Chrome Android et ne vérifie pas les règles installabilité spécifiques de chaque navigateur. Le cache initial peut rester partiel si le réseau échoue ; le diagnostic PWA liste alors les ressources manquantes. Le navigateur Web direct n'est pas accessible depuis le connecteur de cette exécution, donc la réussite Pages est confirmée par Actions, pas par un chargement visuel du site.
