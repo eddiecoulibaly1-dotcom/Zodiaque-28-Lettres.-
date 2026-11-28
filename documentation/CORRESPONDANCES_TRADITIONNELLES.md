@@ -51,3 +51,8 @@ Aucune correspondance lettre → signe ou lettre → planète ne sera déduite p
 - Référentiel de comparaison : *Manāzil al-Qamar — The 28 Lunar Mansions & the Arabic Letters*, qui distingue explicitement la séquence al-Būnī des attributions propres à Ibn 'Arabī.
 
 **Statut :** couche traditionnelle symbolique, non scientifique.
+
+
+## Table configurée — 1.5.29
+
+La rubrique UI « Correspondance traditionnelle » utilise désormais `traditional_table_rows` du JSON. Cette table de 28 lignes reproduit les valeurs transmises par l'utilisateur pour Abjad, élément, demeure, secteur, planète/jour classique, statut linguistique, signe configuré et planète configurée. Elle est affichée comme référentiel traditionnel/configuré et non comme validation scientifique ou historique indépendante. Les secteurs contenant deux segments sont rendus sur deux lignes. Les notes de chevauchement sont conservées.
