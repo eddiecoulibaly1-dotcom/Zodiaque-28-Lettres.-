@@ -148,3 +148,8 @@ The first CI run on commit `a748661` passed the new natal-input tests, profile i
 - Deploy GitHub Pages #108 : **SUCCESS**. Pages build & deployment #269 : build, report-build-status et deploy **SUCCESS**.
 - Status check Vercel Preview : **success** (target disponible via check). Les navigateurs de contrôle ne peuvent pas ouvrir directement l'URL Pages ni l'URL Preview; publication confirmée par Actions et status checks, sans inspection visuelle.
 - Commit de correction fixture : `ef2dd18e51ef164d8bcb998afc0b380225173836`.
+
+
+## 1.5.26 — confirmation explicite des profils natals hérités
+
+La revue de sécurité fonctionnelle après 1.5.25 a identifié une limite de migration : un profil ancien dont les champs vides avaient déjà été enregistrés comme `0` pouvait encore être recalculé manuellement après l'avertissement. Pour éviter que l'ancien `0/0` soit interprété comme intentionnel sans confirmation, une case dédiée est maintenant affichée. Le calcul et l'enregistrement de profils hérités sont bloqués tant que l'utilisateur n'a pas coché cette confirmation; les coordonnées restent ensuite soumises à validation numérique et bornes. Une sauvegarde validée ajoute `locationConfirmed:true` et les prochains calculs automatiques peuvent reprendre. Cache PWA/version synchronisés à **1.5.26**; fixture offline courant/précédent mise à jour.
