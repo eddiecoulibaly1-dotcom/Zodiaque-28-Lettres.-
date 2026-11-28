@@ -19,10 +19,11 @@
   const validTZ=zone=>window.Z28Time?.validZone(zone) ?? (()=>{try{new Intl.DateTimeFormat("en-US",{timeZone:zone}).format();return true}catch(_){return false;}})();
   const resolveCivil=(value,zone)=>window.Z28Time?.parseCivil?.(value,zone)||new Date(NaN);
   const offsetFor=(date,zone)=>window.Z28Time?.offsetFor(date,zone) ?? (()=>{throw Error(t("tzInvalid"));})();
+  const formatUtcOffset=minutes=>{if(!Number.isInteger(minutes)||Math.abs(minutes)>840)return "UTC—";const absolute=Math.abs(minutes),sign=minutes<0?"-":"+";return `UTC${sign}${String(Math.floor(absolute/60)).padStart(2,"0")}:${String(absolute%60).padStart(2,"0")}`;};
   function birthDate(){const v=$("#pBirth")?.value||"";const m=/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})$/.exec(v);if(!m)return null;const a=m.slice(1).map(Number);return new Date(Date.UTC(a[0],a[1]-1,a[2],a[3],a[4]));}
   function updateOffset(){
     const zone=$("#z28Timezone")?.value?.trim(),local=$("#pBirth")?.value||"",out=$("#z28UtcOffset"); if(!zone||!local){if(out)out.textContent="";return;}
-    try{const instant=resolveCivil(local,zone);if(!Number.isFinite(instant.getTime()))throw Error(t("tzInvalid"));const off=offsetFor(instant,zone),h=off/60;if($("#pOffset"))$("#pOffset").value=off;if(out)out.textContent=`${t("utc")} : UTC${off>=0?"+":""}${h.toFixed(1)}`;}catch(e){if(out)out.textContent=e.message;}
+    try{const instant=resolveCivil(local,zone);if(!Number.isFinite(instant.getTime()))throw Error(t("tzInvalid"));const off=offsetFor(instant,zone);if($("#pOffset"))$("#pOffset").value=off;if(out)out.textContent=`${t("utc")} : ${formatUtcOffset(off)}`;}catch(e){if(out)out.textContent=e.message;}
   }
   function render(){
     const root=$("#app"); if(!root||!$("#pLat"))return;
@@ -52,5 +53,5 @@
   const observer=new MutationObserver(refresh);
   document.addEventListener("DOMContentLoaded",()=>{const root=$("#app");if(root)observer.observe(root,{childList:true,subtree:true});setTimeout(refresh,0);});
   window.addEventListener("z28:languagechange",()=>{const p=$("#z28LocationPanel");if(p){p.remove();render();}});
-  window.Z28Location={load,offsetFor,render};
+  window.Z28Location={load,offsetFor,formatUtcOffset,render};
 })();
