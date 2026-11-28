@@ -213,3 +213,7 @@ Le panneau localisation affichait les décalages UTC sous forme d'heures décima
 
 ### Prochaine priorité
 Tester la synchronisation de sélection du catalogue de lieux vers les champs du profil natal en runtime, puis vérifier les erreurs de fuseau et l'installation/offline Android sur appareil réel.
+
+
+### CI follow-up — assertion d'API profil
+Le premier run PR (#139/#180) a échoué au test `validate_astronomy_profile.mjs` : l'assertion statique attendait exactement l'ancien export `Z28Location` sans le nouveau formatter. Le code du profil n'était pas cassé; l'assertion de contrat d'API devait être élargie. Mise à jour vers l'export `load, offsetFor, formatUtcOffset, render`. Relance CI requise avant merge.
