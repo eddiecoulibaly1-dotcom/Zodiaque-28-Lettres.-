@@ -316,11 +316,11 @@ Les premières exécutions Quality/Validate ont échoué dans le test runtime Se
 - Version et cache PWA synchronisés **1.5.31**, fixture offline courant/précédent **1.5.31 / 1.5.30**.
 
 ### Fichiers
-`localisation.js`, `tests/validate_timezone_location_sync.mjs`, `package.json`, `VERSION`, `FINAL_MANIFEST.json`, `index.html`, `sw.js`, `tests/validate_sw_offline_runtime.mjs`, `README.md`.
+`localisation.js`, `tests/validate_timezone_location_sync.mjs`, `tests/validate_astronomy_profile.mjs`, `package.json`, `VERSION`, `FINAL_MANIFEST.json`, `index.html`, `sw.js`, `tests/validate_sw_offline_runtime.mjs`, `README.md`.
 
 ### Validation / déploiement
-- Audit statique de l'ancien comportement et test runtime du parseur: prévu dans Quality Gate/Validate.
-- CI, Preview et déploiement post-merge restent à confirmer; aucun test n'est contourné.
+- Audit statique et test runtime des parseurs: **Validate #196 SUCCESS** et **Quality Gate #155 SUCCESS** sur le head PR `406fd124b72b10a8e740924b134ac6c84b9ab28d`.
+- Preview PR READY. Après merge, Vercel sur le commit main `9c6bc30b29fb44f520dd46b2d06c62a852d8109e` est **READY / status SUCCESS**. Les runs Actions post-merge ne sont pas exposés séparément par le connecteur; la CI PR complète est confirmée. Aucun test n'a été contourné.
 - Aucun référentiel astronomique/Abjad, secret, paiement ou backend n'est modifié.
 
 ### Risque et prochaine priorité
