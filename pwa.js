@@ -90,9 +90,12 @@
         try { report = await reportResponse.json(); } catch {}
       }
       if (missing.length) {
-        status.textContent = `Cache incomplet : ${results.length - missing.length}/${results.length} ressources essentielles présentes (cache ${cacheName}). Les éléments manquants sont listés ci-dessous.`;
+        const waiting = report?.failed?.length
+          ? " La mise à jour est en attente et le cache précédent est conservé."
+          : "";
+        status.textContent = `Cache incomplet : ${results.length - missing.length}/${results.length} ressources essentielles présentes (cache ${cacheName}). Les éléments manquants sont listés ci-dessous.${waiting}`;
       } else if (report?.failed?.length) {
-        status.textContent = `Les ${results.length} ressources essentielles sont présentes, mais le rapport du service worker signale ${report.failed.length} autre(s) ressource(s) non mises en cache.`;
+        status.textContent = `Les ${results.length} ressources essentielles sont présentes, mais le rapport du service worker signale ${report.failed.length} autre(s) ressource(s) non mises en cache. Le cache précédent est conservé.`;
       } else {
         status.textContent = `Cache vérifié : ${results.length}/${results.length} ressources essentielles présentes (cache ${cacheName}). Pour confirmer le fonctionnement réel, activez le mode avion puis fermez et rouvrez l’application.`;
       }

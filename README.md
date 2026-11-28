@@ -4,7 +4,7 @@ Application fondée sur le référentiel **Abjad Maghrébin**, les 28 lettres ar
 
 ## État actuel
 
-**Version 1.5.19 — PWA hors ligne renforcée, icônes PNG Android 192/512 dont une maskable, diagnostic de cache, service worker enregistré, validation astronomique renforcée, longitudes géocentriques ECT, gestion IANA/DST du temps natal, thème natal visuel et recherche locale de lieux.**
+**Version 1.5.20 — PWA Android avec icônes PNG 192/512 (512 maskable), mises à jour offline sûres qui préservent le cache précédent en cas d'échec, diagnostic de cache, service worker enregistré, calculs astronomiques renforcés, gestion IANA/DST, thème natal et recherche locale de lieux.**
 
 Le dépôt contient notamment :
 
@@ -35,6 +35,7 @@ Le dépôt contient notamment :
 - PWA / service worker enregistré et cache versionné ;
 - diagnostic visible de l'installation Android et des ressources hors connexion ;
 - icônes d'installation PNG 192 × 192 et 512 × 512 (512 maskable), avec variantes SVG ;
+- mise à jour partielle mise en attente, ancien cache conservé jusqu'à ce que le nouveau soit complet ;
 - repli sur la page d'accueil mise en cache lors d'une navigation hors connexion.
 
 ## Astronomie
@@ -53,7 +54,7 @@ Le profil astronomique utilise les longitudes géocentriques ECT, puis applique 
 
 ## PWA
 
-Le manifeste définit explicitement la langue, le sens, l'identité et le périmètre de l'application. Les icônes PNG 192/512 améliorent la compatibilité Android (l'icône 512 est déclarée maskable); les SVG restent en repli. Le service worker utilise un cache versionné incluant les icônes PNG, le runtime astronomique local et les référentiels. La carte PWA vérifie les ressources mises en cache et liste les manquantes. Le test runtime automatise les scénarios cache-first, navigation offline, cache incomplet et réponse 503.
+Le manifeste définit explicitement la langue, le sens, l'identité et le périmètre de l'application. Les icônes PNG 192/512 améliorent la compatibilité Android (l'icône 512 est déclarée maskable); les SVG restent en repli. Le service worker utilise un cache versionné incluant les icônes PNG, le runtime astronomique local et les référentiels. La carte PWA vérifie les ressources mises en cache et liste les manquantes. En cas de cache incomplet lors d'une mise à jour, le nouveau worker reste en attente et les caches précédents ne sont pas supprimés. Le test runtime automatise cache complet/partiel, rotation de cache, cache-first, navigation offline et réponse 503.
 
 ## Règles fondamentales
 
@@ -63,4 +64,4 @@ Les interprétations astrologiques sont présentées comme **traditionnelles/sym
 
 ## Validation
 
-`npm run validate` prépare le runtime Astronomy Engine local à partir de la version 2.1.19 puis vérifie le référentiel, la structure, le profil astronomique, les longitudes géocentriques ECT, l'analyse Abjad, la roue visuelle, la localisation, les fuseaux IANA/DST, le module lunaire, le runtime local, la PWA et la syntaxe des modules JavaScript.
+`npm run validate` prépare le runtime Astronomy Engine local à partir de la version 2.1.19 puis vérifie le référentiel, la structure, le profil astronomique, les longitudes géocentriques ECT, l'analyse Abjad, la roue visuelle, la localisation, les fuseaux IANA/DST, le module lunaire, le runtime local, la PWA, les scénarios hors connexion et la syntaxe des modules JavaScript.
