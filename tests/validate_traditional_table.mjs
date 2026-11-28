@@ -19,4 +19,9 @@ for(const row of rows){
  assert.ok(["Solaire linguistique","Lunaire linguistique"].includes(row.solar_lunar_status),`Statut linguistique invalide pour ${row.letter}`);
 }
 assert.equal(seen.size,28);
-console.log("OK — table traditionnelle 1.5.29: 28 lettres uniques, Abjad/éléments cohérents et 9 colonnes complètes.");
+const app=fs.readFileSync(new URL("app.js",root),"utf8");
+const css=fs.readFileSync(new URL("styles.css",root),"utf8");
+assert.match(app,/<div class="table-wrap" role="region" tabindex="0" aria-label="[^"]*défilement horizontal[^"]*">/,"Le tableau doit exposer une région accessible, focusable et annoncée pour le défilement horizontal.");
+assert.match(css,/\.table-wrap\{[^}]*overflow:auto/,"Le tableau doit conserver son défilement horizontal.");
+assert.match(css,/\.table-wrap:focus-visible\{[^}]*outline:/,"La zone de défilement doit avoir un indicateur de focus visible.");
+console.log("OK — table 1.5.30: 28 lignes cohérentes, scroll mobile et accessibilité clavier vérifiés.");
