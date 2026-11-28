@@ -304,3 +304,24 @@ Les premières exécutions Quality/Validate ont échoué dans le test runtime Se
 - Version PWA synchronisée: `VERSION`, `package.json`, `FINAL_MANIFEST.json`, pied de page, README et cache Service Worker `1.5.30`; fixture runtime passe de cache courant 1.5.29 à 1.5.30.
 - Validation locale complète impossible dans cet environnement (accès réseau GitHub/npm absent); CI Quality/Validate est requise avant merge. Aucun calcul, correspondance, donnée Abjad ni backend n'est modifié.
 - Risque restant: vérifier le rendu/lecture assistée en viewport mobile et RTL sur appareil réel. Prochaine priorité: parcours de localisation → coordonnées → fuseau → thème natal, puis test Android hors connexion.
+
+
+## 1.5.31 — Validation stricte des coordonnées au transfert vers le profil (28 novembre 2026)
+
+### Audit et correction
+- Le bouton « Appliquer au profil » utilisait `Number(champ)`; en JavaScript, `Number("")` et `Number("   ")` valent `0`. Des coordonnées laissées vides pouvaient donc être acceptées comme latitude/longitude 0°, contrairement à la validation stricte du thème natal.
+- Les champs bruts sont désormais validés via le helper natif `Z28NatalInput.parseCoordinates` (avec fallback strict si le helper n'est pas chargé). La latitude/longitude vide ou blanche est rejetée, mais 0 explicite reste valide.
+- L'altitude vide reste facultative (0 m); une valeur négative ou non numérique est rejetée avec un message localisé FR/AR/EN.
+- Test runtime ajouté au contrôle localisation/fuseau pour valider les champs vides, limites, zéros explicites et altitude, avec et sans helper partagé.
+- Version et cache PWA synchronisés **1.5.31**, fixture offline courant/précédent **1.5.31 / 1.5.30**.
+
+### Fichiers
+`localisation.js`, `tests/validate_timezone_location_sync.mjs`, `package.json`, `VERSION`, `FINAL_MANIFEST.json`, `index.html`, `sw.js`, `tests/validate_sw_offline_runtime.mjs`, `README.md`.
+
+### Validation / déploiement
+- Audit statique de l'ancien comportement et test runtime du parseur: prévu dans Quality Gate/Validate.
+- CI, Preview et déploiement post-merge restent à confirmer; aucun test n'est contourné.
+- Aucun référentiel astronomique/Abjad, secret, paiement ou backend n'est modifié.
+
+### Risque et prochaine priorité
+Le test runtime du helper ne simule pas encore l'intégralité du clic « Appliquer » avec DOM réel. Vérifier la cohérence catalogue → champs de localisation → profil, puis poursuivre l'essai Chrome Android installation et mode avion.

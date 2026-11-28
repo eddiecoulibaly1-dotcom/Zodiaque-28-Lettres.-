@@ -8,9 +8,9 @@
   const $=s=>document.querySelector(s);
   const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
   const T={
-    fr:{title:"Localisation et fuseau horaire",lead:"Lieu de naissance, coordonnées et fuseau horaire sont gérés séparément pour éviter toute confusion entre heure civile, UTC et position géographique.",city:"Ville",country:"Pays",tz:"Fuseau horaire IANA",lat:"Latitude",lon:"Longitude",elev:"Altitude (m)",detectTZ:"Détecter le fuseau du navigateur",geo:"Utiliser ma position (avec consentement)",apply:"Appliquer au profil",saved:"Localisation enregistrée sur cet appareil.",geoDenied:"La géolocalisation a été refusée ou est indisponible.",geoUnsupported:"La géolocalisation n'est pas disponible dans ce navigateur.",tzInvalid:"Fuseau horaire invalide.",needCoords:"Renseignez des coordonnées valides avant d'appliquer.",manual:"Les champs ville et pays sont descriptifs : aucune adresse n'est déduite des coordonnées.",utc:"Décalage UTC calculé pour la date de naissance",permission:"Votre navigateur demandera explicitement l'autorisation d'accéder à la position.",browserTZ:"Fuseau détecté",noTZ:"Non détecté",profileSync:"Les coordonnées et le décalage UTC sont synchronisés avec le calcul du thème natal."},
-    ar:{title:"الموقع والمنطقة الزمنية",lead:"تُدار مدينة الميلاد والإحداثيات والمنطقة الزمنية بشكل منفصل لتجنب الخلط بين الوقت المدني وUTC والموقع الجغرافي.",city:"المدينة",country:"البلد",tz:"المنطقة الزمنية IANA",lat:"خط العرض",lon:"خط الطول",elev:"الارتفاع (م)",detectTZ:"اكتشاف المنطقة الزمنية للمتصفح",geo:"استخدام موقعي (بموافقتي)",apply:"تطبيق على الملف",saved:"تم حفظ الموقع على هذا الجهاز.",geoDenied:"تم رفض تحديد الموقع أو أنه غير متاح.",geoUnsupported:"تحديد الموقع غير متاح في هذا المتصفح.",tzInvalid:"المنطقة الزمنية غير صالحة.",needCoords:"أدخل إحداثيات صحيحة قبل التطبيق.",manual:"حقلا المدينة والبلد وصفيان: لا يتم استنتاج عنوان من الإحداثيات.",utc:"إزاحة UTC المحسوبة لتاريخ الميلاد",permission:"سيطلب المتصفح إذنًا صريحًا للوصول إلى الموقع.",browserTZ:"المنطقة المكتشفة",noTZ:"غير مكتشفة",profileSync:"تتم مزامنة الإحداثيات وإزاحة UTC مع حساب الخريطة الولادية."},
-    en:{title:"Location and time zone",lead:"Birthplace, coordinates and time zone are managed separately to avoid confusing civil time, UTC and geographic position.",city:"City",country:"Country",tz:"IANA time zone",lat:"Latitude",lon:"Longitude",elev:"Elevation (m)",detectTZ:"Detect browser time zone",geo:"Use my location (with consent)",apply:"Apply to profile",saved:"Location saved on this device.",geoDenied:"Geolocation was denied or is unavailable.",geoUnsupported:"Geolocation is not available in this browser.",tzInvalid:"Invalid time zone.",needCoords:"Enter valid coordinates before applying.",manual:"City and country are descriptive fields: no address is inferred from coordinates.",utc:"UTC offset calculated for birth date",permission:"Your browser will explicitly ask for permission to access your location.",browserTZ:"Detected zone",noTZ:"Not detected",profileSync:"Coordinates and UTC offset are synchronized with the natal-chart calculation."}
+    fr:{title:"Localisation et fuseau horaire",lead:"Lieu de naissance, coordonnées et fuseau horaire sont gérés séparément pour éviter toute confusion entre heure civile, UTC et position géographique.",city:"Ville",country:"Pays",tz:"Fuseau horaire IANA",lat:"Latitude",lon:"Longitude",elev:"Altitude (m)",detectTZ:"Détecter le fuseau du navigateur",geo:"Utiliser ma position (avec consentement)",apply:"Appliquer au profil",saved:"Localisation enregistrée sur cet appareil.",geoDenied:"La géolocalisation a été refusée ou est indisponible.",geoUnsupported:"La géolocalisation n'est pas disponible dans ce navigateur.",tzInvalid:"Fuseau horaire invalide.",needCoords:"Renseignez des coordonnées valides avant d'appliquer.",invalidElevation:"Altitude invalide : valeur numérique positive ou nulle attendue.",manual:"Les champs ville et pays sont descriptifs : aucune adresse n'est déduite des coordonnées.",utc:"Décalage UTC calculé pour la date de naissance",permission:"Votre navigateur demandera explicitement l'autorisation d'accéder à la position.",browserTZ:"Fuseau détecté",noTZ:"Non détecté",profileSync:"Les coordonnées et le décalage UTC sont synchronisés avec le calcul du thème natal."},
+    ar:{title:"الموقع والمنطقة الزمنية",lead:"تُدار مدينة الميلاد والإحداثيات والمنطقة الزمنية بشكل منفصل لتجنب الخلط بين الوقت المدني وUTC والموقع الجغرافي.",city:"المدينة",country:"البلد",tz:"المنطقة الزمنية IANA",lat:"خط العرض",lon:"خط الطول",elev:"الارتفاع (م)",detectTZ:"اكتشاف المنطقة الزمنية للمتصفح",geo:"استخدام موقعي (بموافقتي)",apply:"تطبيق على الملف",saved:"تم حفظ الموقع على هذا الجهاز.",geoDenied:"تم رفض تحديد الموقع أو أنه غير متاح.",geoUnsupported:"تحديد الموقع غير متاح في هذا المتصفح.",tzInvalid:"المنطقة الزمنية غير صالحة.",needCoords:"أدخل إحداثيات صحيحة قبل التطبيق.",invalidElevation:"الارتفاع غير صالح؛ يجب أن يكون رقمًا موجبًا أو صفرًا.",manual:"حقلا المدينة والبلد وصفيان: لا يتم استنتاج عنوان من الإحداثيات.",utc:"إزاحة UTC المحسوبة لتاريخ الميلاد",permission:"سيطلب المتصفح إذنًا صريحًا للوصول إلى الموقع.",browserTZ:"المنطقة المكتشفة",noTZ:"غير مكتشفة",profileSync:"تتم مزامنة الإحداثيات وإزاحة UTC مع حساب الخريطة الولادية."},
+    en:{title:"Location and time zone",lead:"Birthplace, coordinates and time zone are managed separately to avoid confusing civil time, UTC and geographic position.",city:"City",country:"Country",tz:"IANA time zone",lat:"Latitude",lon:"Longitude",elev:"Elevation (m)",detectTZ:"Detect browser time zone",geo:"Use my location (with consent)",apply:"Apply to profile",saved:"Location saved on this device.",geoDenied:"Geolocation was denied or is unavailable.",geoUnsupported:"Geolocation is not available in this browser.",tzInvalid:"Invalid time zone.",needCoords:"Enter valid coordinates before applying.",invalidElevation:"Invalid elevation: enter a non-negative number.",manual:"City and country are descriptive fields: no address is inferred from coordinates.",utc:"UTC offset calculated for birth date",permission:"Your browser will explicitly ask for permission to access your location.",browserTZ:"Detected zone",noTZ:"Not detected",profileSync:"Coordinates and UTC offset are synchronized with the natal-chart calculation."}
   };
   const lang=()=>window.Z28I18n?.get?.()||document.documentElement.lang||"fr";
   const t=k=>T[lang()]?.[k]??T.fr[k]??k;
@@ -20,6 +20,25 @@
   const resolveCivil=(value,zone)=>window.Z28Time?.parseCivil?.(value,zone)||new Date(NaN);
   const offsetFor=(date,zone)=>window.Z28Time?.offsetFor(date,zone) ?? (()=>{throw Error(t("tzInvalid"));})();
   const formatUtcOffset=minutes=>{if(!Number.isInteger(minutes)||Math.abs(minutes)>840)return "UTC—";const absolute=Math.abs(minutes),sign=minutes<0?"-":"+";return `UTC${sign}${String(Math.floor(absolute/60)).padStart(2,"0")}:${String(absolute%60).padStart(2,"0")}`;};
+  function parseCoordinates(latRaw,lonRaw){
+    const validator=window.Z28NatalInput;
+    if(validator?.parseCoordinates)return validator.parseCoordinates(latRaw,lonRaw);
+    const parse=(raw,label,min,max)=>{
+      const value=String(raw??"").trim();
+      if(value==="")throw new Error(label+" obligatoire : renseignez un lieu de naissance.");
+      const number=Number(value);
+      if(!Number.isFinite(number)||number<min||number>max)throw new Error(label+" invalide : valeur attendue entre "+min+" et "+max+".");
+      return number;
+    };
+    return {lat:parse(latRaw,"Latitude",-90,90),lon:parse(lonRaw,"Longitude",-180,180)};
+  }
+  function parseElevation(raw){
+    const value=String(raw??"").trim();
+    if(value==="")return 0;
+    const number=Number(value);
+    if(!Number.isFinite(number)||number<0)throw new Error(t("invalidElevation"));
+    return number;
+  }
   function birthDate(){const v=$("#pBirth")?.value||"";const m=/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})$/.exec(v);if(!m)return null;const a=m.slice(1).map(Number);return new Date(Date.UTC(a[0],a[1]-1,a[2],a[3],a[4]));}
   function updateOffset(){
     const zone=$("#z28Timezone")?.value?.trim(),local=$("#pBirth")?.value||"",out=$("#z28UtcOffset"); if(!zone||!local){if(out)out.textContent="";return;}
@@ -40,8 +59,7 @@
     };
     $("#z28Timezone").addEventListener("input",updateOffset); $("#pBirth")?.addEventListener("change",updateOffset);
     $("#z28Apply").onclick=()=>{
-      const lat=Number($("#z28Lat").value),lon=Number($("#z28Lon").value),elev=Number($("#z28Elev").value||0),timezone=$("#z28Timezone").value.trim(),local=$("#pBirth")?.value||"";
-      if(!Number.isFinite(lat)||lat<-90||lat>90||!Number.isFinite(lon)||lon<-180||lon>180){$("#z28LocationStatus").textContent=t("needCoords");return;}
+      const {lat,lon}=parseCoordinates($("#z28Lat").value,$("#z28Lon").value),elev=parseElevation($("#z28Elev").value),timezone=$("#z28Timezone").value.trim(),local=$("#pBirth")?.value||"";
       if(!validTZ(timezone)){$("#z28LocationStatus").textContent=t("tzInvalid");return;}
       let offset=0;if(local){const instant=resolveCivil(local,timezone);if(!Number.isFinite(instant.getTime())){$("#z28LocationStatus").textContent=t("tzInvalid");return;}offset=offsetFor(instant,timezone);}
       $("#pLat").value=lat;$("#pLon").value=lon;$("#pElev").value=Math.max(0,elev);$("#pOffset").value=offset;
@@ -53,5 +71,5 @@
   const observer=new MutationObserver(refresh);
   document.addEventListener("DOMContentLoaded",()=>{const root=$("#app");if(root)observer.observe(root,{childList:true,subtree:true});setTimeout(refresh,0);});
   window.addEventListener("z28:languagechange",()=>{const p=$("#z28LocationPanel");if(p){p.remove();render();}});
-  window.Z28Location={load,offsetFor,formatUtcOffset,render};
+  window.Z28Location={load,offsetFor,formatUtcOffset,parseCoordinates,parseElevation,render};
 })();
