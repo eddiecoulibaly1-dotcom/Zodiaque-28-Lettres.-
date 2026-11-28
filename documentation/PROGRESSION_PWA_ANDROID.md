@@ -136,3 +136,7 @@ Audit du profil natal : empêcher les coordonnées vides d'être converties sile
 - CI et Pages doivent être vérifiés après le commit. Le navigateur de cette exécution ne permet pas un rendu visuel direct; Android réel reste à confirmer.
 - Le choix de maisons en signes entiers reste une convention déclarée. L'Ascendant dépend du lieu, de l'instant et de l'heure/fuseau correctement résolus.
 - Priorité suivante : audit du traitement de l'heure civile/fuseau IANA du profil, puis validation mobile réelle (installation, offline, modules et menu tactile).
+
+
+### CI fixture follow-up — 1.5.25
+The first CI run on commit `a748661` passed the new natal-input tests, profile integration checks, PWA manifest/cache checks, and earlier validation modules. It then failed in `validate_sw_offline_runtime.mjs`: the test cache was updated to old-cache `1.5.24`, but two preservation/rotation assertions still referenced `1.5.23`. This is a test-fixture version mismatch; no application failure was observed in those earlier steps. Both assertions are aligned to the previous cache `1.5.24`, while the current cache remains `1.5.25`. Re-run CI before considering the release validated.
