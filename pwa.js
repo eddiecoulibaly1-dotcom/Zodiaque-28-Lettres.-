@@ -15,6 +15,27 @@
     "./referentiel/reference-manifest.json"
   ];
   let installPrompt = null;
+  function parseCacheVersion(name) {
+    const match = /^zodiaque-28-lettres-(\\d+(?:\\.\\d+)*)$/.exec(name);
+    return match ? match[1].split(".").map(Number) : null;
+  }
+
+  function compareCacheVersions(a, b) {
+    const av = parseCacheVersion(a), bv = parseCacheVersion(b);
+    if (!av || !bv) return a.localeCompare(b);
+    for (let i = 0; i < Math.max(av.length, bv.length); i++) {
+      const difference = (av[i] || 0) - (bv[i] || 0);
+      if (difference) return difference;
+    }
+    return a.localeCompare(b);
+  }
+
+  function selectLatestCacheName(names) {
+    return [...names].filter(name => parseCacheVersion(name)).sort(compareCacheVersions).at(-1) || null;
+  }
+
+  window.Z28PwaDiagnostics = { compareCacheVersions, selectLatestCacheName };
+
   const $ = selector => document.querySelector(selector);
   const localUrl = path => new URL(path, document.baseURI).href;
 
@@ -67,8 +88,8 @@
         status.textContent = "Service worker non enregistré. Ouvrez le site en HTTPS, avec une connexion Internet, puis rechargez la page.";
         return;
       }
-      const cacheNames = (await caches.keys()).filter(name => /^zodiaque-28-lettres-/.test(name)).sort();
-      const cacheName = cacheNames.at(-1);
+      const cacheNames = (await caches.keys()).filter(name => /^zodiaque-28-lettres-\\d+(?:\\.\\d+)*$/.test(name));
+      const cacheName = selectLatestCacheName(cacheNames);
       if (!cacheName) {
         status.textContent = "Le cache local n’a pas encore été créé. Gardez la page ouverte en ligne, attendez quelques secondes puis relancez la vérification.";
         return;

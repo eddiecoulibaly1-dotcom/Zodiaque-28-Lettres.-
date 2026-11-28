@@ -38,3 +38,32 @@ Correction :
 ## Risque restant
 
 Le test runtime est une simulation Node du cycle Service Worker/CacheStorage ; il ne remplace pas un test réel de Chrome Android et ne vérifie pas les règles installabilité spécifiques de chaque navigateur. Le cache initial peut rester partiel si le réseau échoue ; le diagnostic PWA liste alors les ressources manquantes. Le navigateur Web direct n'est pas accessible depuis le connecteur de cette exécution, donc la réussite Pages est confirmée par Actions, pas par un chargement visuel du site.
+
+
+## 1.5.22 — sélection numérique du cache PWA
+
+### Audit
+
+Le diagnostic hors connexion choisissait le cache via un tri lexical des noms. Cela peut sélectionner une version plus ancienne après les évolutions semver (par exemple, le nom 1.5.9 tri lexicalement après 1.5.21). L'affichage du diagnostic pouvait donc examiner le cache ancien et donner une conclusion trompeuse.
+
+### Correction
+
+- Comparaison des versions du cache par segments numériques, avec comparaison lexicale seulement comme départage.
+- Sélection ignore les noms de cache non conformes au format versionné.
+- Exposition d'un helper de diagnostic testable.
+- Test dédié couvrant 1.5.9 vs 1.5.21, 1.5.22 vs 1.5.21, 1.10.0 vs 1.9.99, versions invalides et liste vide.
+- Synchronisation version application/cache/manifest : **1.5.22**.
+
+### Fichiers
+
+`pwa.js`, `tests/validate_pwa_cache_selection.mjs`, `package.json`, `VERSION`, `FINAL_MANIFEST.json`, `README.md`, `index.html`, `sw.js`.
+
+### Validation
+
+- Le test de sélection du cache est ajouté à `npm run validate`.
+- CI et Pages doivent être confirmés après le commit.
+- Installation et mode avion sur Android restent à confirmer physiquement.
+
+### Priorité suivante
+
+Après validation CI/Pages : tester les parcours d'installation et offline sur Android réel, puis auditer la cohérence du profil natal et les états d'erreur de modules chargés hors connexion.
