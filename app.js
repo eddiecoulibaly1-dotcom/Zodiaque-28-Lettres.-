@@ -181,22 +181,12 @@ function viewPlanets(){
 }
 
 function viewCorrespondences(){
- const t=DATA.traditionalCorrespondences||{};
- const zmap=new Map(DATA.zodiac.signs.map(x=>[x.id,x])); const pmap=new Map(DATA.planets.planets.map(x=>[x.id,x]));
- const rows=DATA.letters.letters.map(l=>{
-   const c=DATA.correspondences.records.find(x=>x.letter_id===l.id);
-   const tr=traditionalForLetter(l.letter);
-   const z=c?.zodiac_sign_id?zmap.get(c.zodiac_sign_id):null;
-   const p=c?.planet_id?pmap.get(c.planet_id):null;
-   return `<tr><td class="arabic">${esc(l.letter)}</td><td>${l.abjad_maghribi}</td><td>${esc(l.element)}</td><td>${tr.mansion?`${esc(tr.mansion.mansion)}<br><span class="small">${esc(tr.mansion.mansion_ar)}</span>`:undefinedText}</td><td>${tr.mansion?.zodiac_segments?.length?arr(tr.mansion.zodiac_segments).map(esc).join("<br>"):undefinedText}</td><td>${tr.planetary?`${esc(tr.planetary.planet)}<br><span class="small">${esc(tr.planetary.day)}</span>`:undefinedText}</td><td>${tr.solar?"Solaire linguistique":tr.lunar?"Lunaire linguistique":undefinedText}</td><td>${esc(z?.name_fr||undefinedText)}</td><td>${esc(p?.name_fr||undefinedText)}</td></tr>`;
- });
- return `<h2>Correspondances traditionnelles</h2>
- <div class="warning"><b>Couche distincte :</b> les données ci-dessous proviennent du référentiel traditionnel documenté. Elles ne sont ni des calculs astronomiques ni des correspondances déduites. Une donnée absente reste : <i>${undefinedText}</i></div>
- <div class="card"><h3>28 lettres · 28 demeures · secteurs zodiacaux · 7 lettres planétaires</h3>
- <p class="small muted">La distinction solaire/lunaire est linguistique (assimilation ou non du lām de l'article al-), et ne constitue pas une attribution astronomique au Soleil ou à la Lune.</p>
- <p class="small">${esc(t.planetary_assignment_rule||"")}</p></div>
- <div class="table-wrap"><table><thead><tr><th>Lettre</th><th>Abjad</th><th>Élément</th><th>Demeure lunaire</th><th>Secteur zodiacal traditionnel</th><th>Planète classique</th><th>Statut solaire/lunaire</th><th>Signe configuré</th><th>Planète configurée</th></tr></thead><tbody>${rows.join("")}</tbody></table></div>
- <div class="card" style="margin-top:15px"><h3>Sources de cette couche</h3><p class="small">${traditionalSourceHtml()}</p><p class="tiny muted">Statut : tradition symbolique/ésotérique, non scientifique. Les positions astronomiques calculées par l'application restent séparées.</p></div>`;
+ const rows=arr(DATA.traditionalCorrespondences?.traditional_table_rows);
+ const tableRows=rows.map(r=>`<tr><td class="arabic">${esc(r.letter)}</td><td>${r.abjad}</td><td>${esc(r.element)}</td><td>${esc(r.mansion)}<br><span class="small">${esc(r.mansion_ar)}</span></td><td>${esc(r.sector).replace(/; /g,"<br>")}</td><td>${esc(r.classic_planet)}<br><span class="small">${esc(r.classic_day)}</span></td><td>${esc(r.solar_lunar_status)}</td><td>${esc(r.configured_sign)}${r.notes?'<br><span class="small muted">'+esc(r.notes.split(';')[0])+'</span>':''}</td><td>${esc(r.configured_planet)}${r.notes?'<br><span class="small muted">'+esc(r.notes.split(';').slice(1).join(';'))+'</span>':''}</td></tr>`);
+ return `<h2>Correspondance traditionnelle</h2>
+ <div class="warning"><b>Référentiel traditionnel/configuré :</b> ce tableau reprend les données communiquées par l'utilisateur. Il s'agit d'une couche symbolique et traditionnelle, non scientifique, distincte des calculs astronomiques.</div>
+ <div class="table-wrap"><table><thead><tr><th>Lettre</th><th>Abjad</th><th>Élément</th><th>Demeure lunaire</th><th>Secteur zodiacal traditionnel</th><th>Planète classique</th><th>Statut solaire/lunaire</th><th>Signe configuré</th><th>Planète configurée</th></tr></thead><tbody>${tableRows.join("")}</tbody></table></div>
+ <div class="card" style="margin-top:15px"><h3>Précisions</h3><p class="small">« Solaire linguistique » et « Lunaire linguistique » désignent les catégories linguistiques arabes, non des affiliations astronomiques. Les champs configurés et les secteurs traditionnels sont reproduits tels que fournis. Les données astronomiques calculées restent séparées.</p><p class="small muted">${traditionalSourceHtml()}</p></div>`;
 }
 
 function viewMoon(){
