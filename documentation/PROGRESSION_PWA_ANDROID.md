@@ -231,3 +231,25 @@ Le second run (#141/#182) a passé les tests de localisation (y compris le nouve
 - Vercel Preview status **SUCCESS** sur le commit main.
 - Les deux échecs de CI intermédiaires ont été diagnostiqués et corrigés : assertion d'export Z28Location mise à jour; toutes les assertions du cache précédent alignées sur 1.5.26. Aucun test n'a été contourné.
 - L'app est publiée en 1.5.27. La vérification visuelle navigateur et les tests physiques Android restent hors de portée de cette exécution.
+
+
+## 1.5.28 — Affichage UTC exact dans le profil natal (28 novembre 2026)
+
+### Audit et correction
+Le panneau de localisation utilisait déjà le formateur UTC exact, mais le panneau du thème natal affichait encore les offsets en heures décimales à une décimale (ex. UTC+5.8). Cette présentation est fausse pour les fuseaux à 45 minutes et peut induire en erreur sur l'instant utilisé pour le thème.
+
+- Réutilisation du formateur `Z28Location.formatUtcOffset` pour afficher UTC±HH:MM dans le profil.
+- Fallback local strict en cas d'absence de l'API de localisation; offsets invalides affichés UTC—.
+- Champ offset natal avec `step=1` afin d'accepter les offsets en minutes, y compris les zones à 45 minutes et les offsets historiques.
+- Test d'intégration profil vérifiant l'appel au formateur et le pas du champ; le test runtime de localisation couvre les valeurs +05:45, -05:30, ±14:00 et les offsets invalides.
+- Synchronisation version/cache PWA à **1.5.28**, cache précédent **1.5.27**.
+
+### Fichiers
+`profil_astronomique.js`, `tests/validate_astronomy_profile.mjs`, `package.json`, `VERSION`, `FINAL_MANIFEST.json`, `README.md`, `index.html`, `sw.js`, `tests/validate_sw_offline_runtime.mjs`, ce rapport.
+
+### Validation
+- Validation locale via GitHub Actions requise avant merge (outillage de cette exécution ne dispose pas d'un clone local exécutable du dépôt).
+- PR de correction dédiée; les workflows Quality Gate, Validate et Pages doivent tous réussir. Le test Android réel demeure à confirmer.
+
+### Prochaine priorité
+- Audit runtime de la sélection du catalogue de lieux et confirmation de la synchronisation ville/coordonnées/altitude/fuseau vers le profil; en parallèle, test physique Android installation et mode avion.

@@ -20,6 +20,8 @@ assert.ok(profile.includes("Le moteur de fuseau IANA n'est pas chargé"),"Le fus
 assert.ok(profile.includes("SiderealTime")&&profile.includes("e_tilt"),"Temps sidéral et obliquité vraie absents du calcul des angles");
 assert.ok(profile.includes("houses")&&profile.includes("calcAspects"),"Maisons et aspects absents");
 assert.ok(profile.includes("pOffset"),"Décalage UTC absent");
+assert.ok(profile.includes("formatUtcOffset(v.offset)"),"Le profil doit afficher le décalage UTC exact au format HH:MM, sans arrondi décimal.");
+assert.ok(profile.includes('step="1" min="-840" max="840"'),"Le champ UTC doit accepter les décalages à la minute, dont les fuseaux à 45 minutes.");
 assert.ok(profile.includes("Sun")&&profile.includes("Moon")&&profile.includes("Mercury"),"Corps principaux absents");
 assert.ok(profile.includes("GeoVector")&&profile.includes("Rotation_EQJ_ECT"),"Longitude géocentrique ECT absente");
 assert.ok(profile.includes("Z28Location?.load?.()"),"Le profil ne récupère pas le fuseau IANA enregistré");
