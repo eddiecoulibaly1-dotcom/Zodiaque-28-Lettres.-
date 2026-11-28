@@ -4,7 +4,7 @@ Application fondée sur le référentiel **Abjad Maghrébin**, les 28 lettres ar
 
 ## État actuel
 
-**Version 1.5.30 — PWA Android avec icônes PNG 192/512 (512 maskable), mises à jour offline sûres qui préservent le cache précédent en cas d'échec, rapport de cache conforme à l'API Cache, diagnostic PWA, menu mobile accessible FR/AR/EN, calculs astronomiques renforcés, gestion IANA/DST, thème natal, validation stricte des coordonnées obligatoires, confirmation des profils anciens et recherche locale de lieux et affichage UTC exact en heures/minutes (sans arrondi décimal), y compris dans le profil natal.**
+**Version 1.5.31 — PWA Android avec icônes PNG 192/512 (512 maskable), mises à jour offline sûres qui préservent le cache précédent en cas d'échec, rapport de cache conforme à l'API Cache, diagnostic PWA, menu mobile accessible FR/AR/EN, calculs astronomiques renforcés, gestion IANA/DST, thème natal, validation stricte des coordonnées obligatoires, confirmation des profils anciens et recherche locale de lieux et affichage UTC exact en heures/minutes (sans arrondi décimal), y compris dans le profil natal.**
 
 Le dépôt contient notamment :
 
@@ -47,7 +47,7 @@ Le moteur de production est Astronomy Engine **2.1.19** et le runtime navigateur
 
 ## Localisation et heure
 
-Le module sépare lieu descriptif, coordonnées, fuseau IANA, heure civile et instant UTC. Les règles historiques/DST sont fournies par `Intl`. Les heures civiles inexistantes ou ambiguës lors d'une transition sont signalées plutôt que résolues silencieusement.
+Le module sépare lieu descriptif, coordonnées, fuseau IANA, heure civile et instant UTC. Les règles historiques/DST sont fournies par `Intl`. Les heures civiles inexistantes ou ambiguës lors d'une transition sont signalées plutôt que résolues silencieusement. Les champs latitude/longitude vides ne sont jamais convertis en 0° : seuls les zéros explicitement saisis sont acceptés. L'altitude est facultative (0 m par défaut), mais toute valeur saisie doit être numérique et non négative.
 
 ## Thème natal
 
