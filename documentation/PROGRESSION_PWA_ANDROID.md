@@ -153,3 +153,11 @@ The first CI run on commit `a748661` passed the new natal-input tests, profile i
 ## 1.5.26 — confirmation explicite des profils natals hérités
 
 La revue de sécurité fonctionnelle après 1.5.25 a identifié une limite de migration : un profil ancien dont les champs vides avaient déjà été enregistrés comme `0` pouvait encore être recalculé manuellement après l'avertissement. Pour éviter que l'ancien `0/0` soit interprété comme intentionnel sans confirmation, une case dédiée est maintenant affichée. Le calcul et l'enregistrement de profils hérités sont bloqués tant que l'utilisateur n'a pas coché cette confirmation; les coordonnées restent ensuite soumises à validation numérique et bornes. Une sauvegarde validée ajoute `locationConfirmed:true` et les prochains calculs automatiques peuvent reprendre. Cache PWA/version synchronisés à **1.5.26**; fixture offline courant/précédent mise à jour.
+
+
+### CI et publication — 1.5.26
+- Commit fonctionnel : `7e9f85e27c850562b03656a4a503c1da918adae9`.
+- Quality Gate **#134 SUCCESS**, Validate **#175 SUCCESS**, Deploy GitHub Pages **#110 SUCCESS**.
+- Pages build & deployment **#271 SUCCESS** (build, status report et deploy).
+- Vercel Preview status **SUCCESS**. Le navigateur de contrôle n'a pas pu ouvrir directement le site Pages ni la Preview; confirmation basée sur workflows/status checks, pas sur rendu visuel.
+- Risque restant : test Android réel non effectué. Priorité suivante : audit DST/heures ambiguës et test appareil (install, offline, relancement, modules). Firebase PR #1 reste ouverte et non fusionnée; aucun backend, secret ou service payant touché.
