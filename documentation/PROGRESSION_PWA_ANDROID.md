@@ -267,3 +267,25 @@ Le panneau de localisation utilisait déjà le formateur UTC exact, mais le pann
 
 ### Priorité suivante
 - Ajouter une vraie validation runtime du parcours de sélection local du catalogue vers le profil (ville, coordonnées, altitude, fuseau), en examinant notamment les valeurs héritées et les erreurs; ensuite, poursuivre le test physique Android install/offline.
+
+
+## 1.5.29 — Remplacement de la table « Correspondance traditionnelle »
+
+### Demande
+Remplacer la table UI existante par la table utilisateur complète à 28 lettres et 9 colonnes, avec demeures, secteurs zodiacaux, planète classique/jour, statut linguistique, signe et planète configurés.
+
+### Modifications
+- `referentiel/correspondances_traditionnelles.json`: ajout `traditional_table_rows` (28 lignes), données configurées conservées telles que fournies, notes de chevauchement.
+- `app.js`: `viewCorrespondences()` rend cette nouvelle table; les champs configurés ne sont plus dérivés du référentiel astrologique générique.
+- `tests/validate_traditional_table.mjs`: validation des 28 lettres uniques, colonnes requises, Abjad, éléments, statuts et champs configurés.
+- Version/cache PWA synchronisés en 1.5.29.
+- README et documentation de correspondances actualisés.
+
+### Tests/CI
+Test dédié ajouté à `npm run validate`; syntaxe app.js et cohérence version/cache vérifiées via CI. La table est explicitement étiquetée comme données fournies par l'utilisateur, traditionnelles/configurées, symboliques et non scientifiques. Aucun calcul astronomique ou référentiel Abjad fondamental modifié.
+
+### Risques / points de revue
+Les valeurs de secteur zodiacal et certains placements configurés sont reproduits fidèlement, sans audit historique/astronomique indépendant. Une revue ultérieure peut être demandée pour valider la cohérence des limites de mansions, sans écraser cette configuration.
+
+### Prochaine priorité
+Après CI et Preview: vérifier le tableau en viewport mobile (scroll horizontal, RTL des glyphes arabes, lisibilité des cellules) et poursuivre l'audit de synchronisation lieu/fuseau/profil natal.
