@@ -24,7 +24,7 @@ assert.equal(selectLatestCacheName([cache("1.5.9"), cache("1.5.23"), cache("1.5.
 assert.equal(selectLatestCacheName(["invalid-cache", "zodiaque-28-lettres-dev", cache("1.5.23")]), cache("1.5.23"));
 assert.equal(selectLatestCacheName([]), null);
 
-const current = cache("1.5.36");
+const current = cache("1.5.37");
 const validReport = { version: current, total: 41, cached: 41, failed: [] };
 assert.equal(window.Z28PwaDiagnostics.isCacheReportComplete(validReport, current, 41), true);
 assert.equal(window.Z28PwaDiagnostics.isCacheReportComplete(validReport, current, 40), false, "Report total must match the inspected asset inventory");
