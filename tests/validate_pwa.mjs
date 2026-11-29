@@ -3,6 +3,8 @@ const index=fs.readFileSync("index.html","utf8"),app=fs.readFileSync("app.js","u
 if(!app.includes('navigator.serviceWorker.register("./sw.js")'))throw new Error("app.js doit enregistrer le service worker local.");
 if(index.includes("navigator.serviceWorker.register"))throw new Error("index.html ne doit pas enregistrer une seconde fois le service worker.");
 if(!index.includes('href="manifest.webmanifest"'))throw new Error("index.html doit déclarer le manifeste PWA.");
+if(!index.includes('<link rel="apple-touch-icon" href="./icons/icon-192.png">'))throw new Error("L’icône Apple Home Screen doit être déclarée.");
+if(!sw.includes('"./icons/icon-192.png"'))throw new Error("L’icône Apple touch doit rester précachée hors connexion.");
 if(manifest.start_url!=="./"||manifest.scope!=="./"||manifest.id!=="./")throw new Error("L'identité et le périmètre PWA doivent être stables.");
 if(manifest.lang!=="fr"||manifest.dir!=="ltr")throw new Error("Les métadonnées linguistiques PWA doivent être explicites.");
 const png192=manifest.icons?.find(i=>i.src==="icons/icon-192.png"),png512=manifest.icons?.find(i=>i.src==="icons/icon-512.png");
