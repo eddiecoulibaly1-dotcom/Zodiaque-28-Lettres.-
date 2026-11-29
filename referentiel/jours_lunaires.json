@@ -1,287 +1,919 @@
 {
-  "schema_version": "2.0.0",
-  "status": "SYMBOLIC_STRUCTURE_COMPLETE",
-  "warning": "Il n'existe pas une signification universelle unique des 28 jours lunaires; aucune signification n'est inventée.",
+  "schema_version": "3.0.0",
+  "status": "TRADITIONAL_ATTRIBUTIONS_WITH_SOURCE_AND_CAVEAT",
+  "warning": "Les 28 manāzil al-qamar sont des repères astronomiques historiques. Les attributions favorables et adverses proviennent de traditions astrologiques/talismaniques médiévales, notamment Picatrix et sources apparentées, et varient selon les sources. Elles ne sont ni scientifiquement démontrées ni garanties religieusement ou pratiquement. Les thèmes destructifs sont documentés comme histoire des idées, sans mode opératoire ni encouragement à nuire.",
   "lunar_cycle_days": [
     {
       "day": 1,
-      "name_fr": "Jour lunaire 1",
-      "definition": "Unité symbolique numérotée utilisée par l'application; ce numéro ne constitue pas à lui seul une mesure astronomique universelle.",
-      "symbolic_meaning": null,
+      "name_fr": "Al-Sharatayn",
+      "definition": "Départs, initiative, voyages, ouverture et protection du déplacement; remèdes selon certaines traditions.",
+      "symbolic_meaning": "Ouverture et commencement",
       "keywords": [],
-      "source_ids": [],
-      "status": "symbolic_tradition_not_universal",
-      "note": "Aucune signification universelle unique n'est attribuée sans sélection explicite d'une tradition et d'une source."
+      "source_ids": [
+        "SRC_PICATRIX_MANSIONS",
+        "SRC_SAMSO_LUNAR_MANSIONS",
+        "SRC_ASTROLOGICAL_MAGIC_MANSIONS"
+      ],
+      "status": "traditional_attribution_historical_not_guaranteed",
+      "note": "Attribution variable selon les sources. Symbolique historique, non scientifique et non garantie religieusement. Les attributions destructives sont contextualisées, non recommandées.",
+      "name_ar": "الشَّرَطَيْن",
+      "traditional_attributions": {
+        "favorable": "Départs, initiative, voyages, ouverture et protection du déplacement; remèdes selon certaines traditions.",
+        "adverse_or_destructive": "Discorde et séparation figurent dans les textes talismaniques historiques; non recommandées."
+      },
+      "categories": [
+        "Rizq",
+        "Mahaba",
+        "Djalb",
+        "Dafʿ",
+        "Défense/contre-action",
+        "Élévation",
+        "Voyage",
+        "Protection",
+        "Savoir",
+        "Agriculture",
+        "Découverte",
+        "Libération"
+      ]
     },
     {
       "day": 2,
-      "name_fr": "Jour lunaire 2",
-      "definition": "Unité symbolique numérotée utilisée par l'application; ce numéro ne constitue pas à lui seul une mesure astronomique universelle.",
-      "symbolic_meaning": null,
+      "name_fr": "Al-Butayn",
+      "definition": "Recherche de ressources, puits, trésors, semailles et réserves.",
+      "symbolic_meaning": "Recherche et accumulation",
       "keywords": [],
-      "source_ids": [],
-      "status": "symbolic_tradition_not_universal",
-      "note": "Aucune signification universelle unique n'est attribuée sans sélection explicite d'une tradition et d'une source."
+      "source_ids": [
+        "SRC_PICATRIX_MANSIONS",
+        "SRC_SAMSO_LUNAR_MANSIONS",
+        "SRC_ASTROLOGICAL_MAGIC_MANSIONS"
+      ],
+      "status": "traditional_attribution_historical_not_guaranteed",
+      "note": "Attribution variable selon les sources. Symbolique historique, non scientifique et non garantie religieusement. Les attributions destructives sont contextualisées, non recommandées.",
+      "name_ar": "البُطَيْن",
+      "traditional_attributions": {
+        "favorable": "Recherche de ressources, puits, trésors, semailles et réserves.",
+        "adverse_or_destructive": "Entraves à la construction, conflit ou captivité dans certaines variantes."
+      },
+      "categories": [
+        "Rizq",
+        "Djalb",
+        "Commerce",
+        "Agriculture",
+        "Découverte",
+        "Protection",
+        "Construction",
+        "Libération"
+      ]
     },
     {
       "day": 3,
-      "name_fr": "Jour lunaire 3",
-      "definition": "Unité symbolique numérotée utilisée par l'application; ce numéro ne constitue pas à lui seul une mesure astronomique universelle.",
-      "symbolic_meaning": null,
+      "name_fr": "Al-Thurayya",
+      "definition": "Abondance, navigation, rassemblement, récolte et réconciliation.",
+      "symbolic_meaning": "Abondance et rassemblement",
       "keywords": [],
-      "source_ids": [],
-      "status": "symbolic_tradition_not_universal",
-      "note": "Aucune signification universelle unique n'est attribuée sans sélection explicite d'une tradition et d'une source."
+      "source_ids": [
+        "SRC_PICATRIX_MANSIONS",
+        "SRC_SAMSO_LUNAR_MANSIONS",
+        "SRC_ASTROLOGICAL_MAGIC_MANSIONS"
+      ],
+      "status": "traditional_attribution_historical_not_guaranteed",
+      "note": "Attribution variable selon les sources. Symbolique historique, non scientifique et non garantie religieusement. Les attributions destructives sont contextualisées, non recommandées.",
+      "name_ar": "الثُّرَيَّا",
+      "traditional_attributions": {
+        "favorable": "Abondance, navigation, rassemblement, récolte et réconciliation.",
+        "adverse_or_destructive": "Rupture de groupes ou captivité dans certaines versions."
+      },
+      "categories": [
+        "Rizq",
+        "Mahaba",
+        "Djalb",
+        "Commerce",
+        "Agriculture",
+        "Voyage",
+        "Réconciliation",
+        "Victoire"
+      ]
     },
     {
       "day": 4,
-      "name_fr": "Jour lunaire 4",
-      "definition": "Unité symbolique numérotée utilisée par l'application; ce numéro ne constitue pas à lui seul une mesure astronomique universelle.",
-      "symbolic_meaning": null,
+      "name_fr": "Al-Dabaran",
+      "definition": "Vigilance, résistance, confrontation; tradition ambivalente.",
+      "symbolic_meaning": "Confrontation et vigilance",
       "keywords": [],
-      "source_ids": [],
-      "status": "symbolic_tradition_not_universal",
-      "note": "Aucune signification universelle unique n'est attribuée sans sélection explicite d'une tradition et d'une source."
+      "source_ids": [
+        "SRC_PICATRIX_MANSIONS",
+        "SRC_SAMSO_LUNAR_MANSIONS",
+        "SRC_ASTROLOGICAL_MAGIC_MANSIONS"
+      ],
+      "status": "traditional_attribution_historical_not_guaranteed",
+      "note": "Attribution variable selon les sources. Symbolique historique, non scientifique et non garantie religieusement. Les attributions destructives sont contextualisées, non recommandées.",
+      "name_ar": "الدَّبَرَان",
+      "traditional_attributions": {
+        "favorable": "Vigilance, résistance, confrontation; tradition ambivalente.",
+        "adverse_or_destructive": "Discordes, destructions et conflits dans certaines sources."
+      },
+      "categories": [
+        "Dafʿ",
+        "Défense/contre-action",
+        "Confrontation",
+        "Justice",
+        "Protection",
+        "Déclin d'influence (historique)"
+      ]
     },
     {
       "day": 5,
-      "name_fr": "Jour lunaire 5",
-      "definition": "Unité symbolique numérotée utilisée par l'application; ce numéro ne constitue pas à lui seul une mesure astronomique universelle.",
-      "symbolic_meaning": null,
+      "name_fr": "Al-Haqʿah",
+      "definition": "Étude, enseignement, métiers, voyages, retour, reconnaissance.",
+      "symbolic_meaning": "Savoir et reconnaissance",
       "keywords": [],
-      "source_ids": [],
-      "status": "symbolic_tradition_not_universal",
-      "note": "Aucune signification universelle unique n'est attribuée sans sélection explicite d'une tradition et d'une source."
+      "source_ids": [
+        "SRC_PICATRIX_MANSIONS",
+        "SRC_SAMSO_LUNAR_MANSIONS",
+        "SRC_ASTROLOGICAL_MAGIC_MANSIONS"
+      ],
+      "status": "traditional_attribution_historical_not_guaranteed",
+      "note": "Attribution variable selon les sources. Symbolique historique, non scientifique et non garantie religieusement. Les attributions destructives sont contextualisées, non recommandées.",
+      "name_ar": "الهَقْعَة",
+      "traditional_attributions": {
+        "favorable": "Étude, enseignement, métiers, voyages, retour, reconnaissance.",
+        "adverse_or_destructive": "Captivité ou entraves dans certaines variantes."
+      },
+      "categories": [
+        "Élévation",
+        "Savoir",
+        "Djalb",
+        "Taskhīr éthique",
+        "Voyage",
+        "Protection",
+        "Construction",
+        "Guérison",
+        "Autorité"
+      ]
     },
     {
       "day": 6,
-      "name_fr": "Jour lunaire 6",
-      "definition": "Unité symbolique numérotée utilisée par l'application; ce numéro ne constitue pas à lui seul une mesure astronomique universelle.",
-      "symbolic_meaning": null,
+      "name_fr": "Al-Hanʿah",
+      "definition": "Amitié, rapprochement, alliance et réconciliation.",
+      "symbolic_meaning": "Alliance et rapprochement",
       "keywords": [],
-      "source_ids": [],
-      "status": "symbolic_tradition_not_universal",
-      "note": "Aucune signification universelle unique n'est attribuée sans sélection explicite d'une tradition et d'une source."
+      "source_ids": [
+        "SRC_PICATRIX_MANSIONS",
+        "SRC_SAMSO_LUNAR_MANSIONS",
+        "SRC_ASTROLOGICAL_MAGIC_MANSIONS"
+      ],
+      "status": "traditional_attribution_historical_not_guaranteed",
+      "note": "Attribution variable selon les sources. Symbolique historique, non scientifique et non garantie religieusement. Les attributions destructives sont contextualisées, non recommandées.",
+      "name_ar": "الهَنْعَة",
+      "traditional_attributions": {
+        "favorable": "Amitié, rapprochement, alliance et réconciliation.",
+        "adverse_or_destructive": "Siège, vengeance ou destruction dans certaines versions."
+      },
+      "categories": [
+        "Mahaba",
+        "Djalb",
+        "Réconciliation",
+        "Taskhīr éthique",
+        "Alliance",
+        "Protection"
+      ]
     },
     {
       "day": 7,
-      "name_fr": "Jour lunaire 7",
-      "definition": "Unité symbolique numérotée utilisée par l'application; ce numéro ne constitue pas à lui seul une mesure astronomique universelle.",
-      "symbolic_meaning": null,
+      "name_fr": "Al-Dhirāʿ",
+      "definition": "Commerce, profit, revenus, acquisition, soutien et faveur.",
+      "symbolic_meaning": "Acquisition et appui",
       "keywords": [],
-      "source_ids": [],
-      "status": "symbolic_tradition_not_universal",
-      "note": "Aucune signification universelle unique n'est attribuée sans sélection explicite d'une tradition et d'une source."
+      "source_ids": [
+        "SRC_PICATRIX_MANSIONS",
+        "SRC_SAMSO_LUNAR_MANSIONS",
+        "SRC_ASTROLOGICAL_MAGIC_MANSIONS"
+      ],
+      "status": "traditional_attribution_historical_not_guaranteed",
+      "note": "Attribution variable selon les sources. Symbolique historique, non scientifique et non garantie religieusement. Les attributions destructives sont contextualisées, non recommandées.",
+      "name_ar": "الذِّرَاع",
+      "traditional_attributions": {
+        "favorable": "Commerce, profit, revenus, acquisition, soutien et faveur.",
+        "adverse_or_destructive": "Entraves envers autorités dans certaines variantes."
+      },
+      "categories": [
+        "Rizq",
+        "Djalb",
+        "Taskhīr éthique",
+        "Commerce",
+        "Élévation",
+        "Voyage",
+        "Autorité",
+        "Protection"
+      ]
     },
     {
       "day": 8,
-      "name_fr": "Jour lunaire 8",
-      "definition": "Unité symbolique numérotée utilisée par l'application; ce numéro ne constitue pas à lui seul une mesure astronomique universelle.",
-      "symbolic_meaning": null,
+      "name_fr": "Al-Nathrah",
+      "definition": "Amour, amitié, cohésion et protection.",
+      "symbolic_meaning": "Cohésion et protection",
       "keywords": [],
-      "source_ids": [],
-      "status": "symbolic_tradition_not_universal",
-      "note": "Aucune signification universelle unique n'est attribuée sans sélection explicite d'une tradition et d'une source."
+      "source_ids": [
+        "SRC_PICATRIX_MANSIONS",
+        "SRC_SAMSO_LUNAR_MANSIONS",
+        "SRC_ASTROLOGICAL_MAGIC_MANSIONS"
+      ],
+      "status": "traditional_attribution_historical_not_guaranteed",
+      "note": "Attribution variable selon les sources. Symbolique historique, non scientifique et non garantie religieusement. Les attributions destructives sont contextualisées, non recommandées.",
+      "name_ar": "النَّثْرَة",
+      "traditional_attributions": {
+        "favorable": "Amour, amitié, cohésion et protection.",
+        "adverse_or_destructive": "Captivité ou discordes dans certaines versions."
+      },
+      "categories": [
+        "Mahaba",
+        "Djalb",
+        "Réconciliation",
+        "Protection",
+        "Voyage"
+      ]
     },
     {
       "day": 9,
-      "name_fr": "Jour lunaire 9",
-      "definition": "Unité symbolique numérotée utilisée par l'application; ce numéro ne constitue pas à lui seul une mesure astronomique universelle.",
-      "symbolic_meaning": null,
+      "name_fr": "Al-Tarf",
+      "definition": "Défense, vigilance, prévention et observation.",
+      "symbolic_meaning": "Vigilance et défense",
       "keywords": [],
-      "source_ids": [],
-      "status": "symbolic_tradition_not_universal",
-      "note": "Aucune signification universelle unique n'est attribuée sans sélection explicite d'une tradition et d'une source."
+      "source_ids": [
+        "SRC_PICATRIX_MANSIONS",
+        "SRC_SAMSO_LUNAR_MANSIONS",
+        "SRC_ASTROLOGICAL_MAGIC_MANSIONS"
+      ],
+      "status": "traditional_attribution_historical_not_guaranteed",
+      "note": "Attribution variable selon les sources. Symbolique historique, non scientifique et non garantie religieusement. Les attributions destructives sont contextualisées, non recommandées.",
+      "name_ar": "الطَّرْف",
+      "traditional_attributions": {
+        "favorable": "Défense, vigilance, prévention et observation.",
+        "adverse_or_destructive": "Pertes, voyages difficiles ou discorde dans certaines variantes."
+      },
+      "categories": [
+        "Dafʿ",
+        "Défense/contre-action",
+        "Protection",
+        "Justice",
+        "Voyage"
+      ]
     },
     {
       "day": 10,
-      "name_fr": "Jour lunaire 10",
-      "definition": "Unité symbolique numérotée utilisée par l'application; ce numéro ne constitue pas à lui seul une mesure astronomique universelle.",
-      "symbolic_meaning": null,
+      "name_fr": "Al-Jabhah",
+      "definition": "Autorité, prestige, stabilité, construction, protection et harmonie.",
+      "symbolic_meaning": "Autorité et stabilité",
       "keywords": [],
-      "source_ids": [],
-      "status": "symbolic_tradition_not_universal",
-      "note": "Aucune signification universelle unique n'est attribuée sans sélection explicite d'une tradition et d'une source."
+      "source_ids": [
+        "SRC_PICATRIX_MANSIONS",
+        "SRC_SAMSO_LUNAR_MANSIONS",
+        "SRC_ASTROLOGICAL_MAGIC_MANSIONS"
+      ],
+      "status": "traditional_attribution_historical_not_guaranteed",
+      "note": "Attribution variable selon les sources. Symbolique historique, non scientifique et non garantie religieusement. Les attributions destructives sont contextualisées, non recommandées.",
+      "name_ar": "الجَبْهَة",
+      "traditional_attributions": {
+        "favorable": "Autorité, prestige, stabilité, construction, protection et harmonie.",
+        "adverse_or_destructive": "Captivité, destruction ou conflit dans certaines variantes."
+      },
+      "categories": [
+        "Élévation",
+        "Taskhīr éthique",
+        "Autorité",
+        "Construction",
+        "Protection",
+        "Mahaba",
+        "Guérison"
+      ]
     },
     {
       "day": 11,
-      "name_fr": "Jour lunaire 11",
-      "definition": "Unité symbolique numérotée utilisée par l'application; ce numéro ne constitue pas à lui seul une mesure astronomique universelle.",
-      "symbolic_meaning": null,
+      "name_fr": "Al-Zubrah",
+      "definition": "Commerce, profit, expansion, voyage et appui.",
+      "symbolic_meaning": "Expansion et soutien",
       "keywords": [],
-      "source_ids": [],
-      "status": "symbolic_tradition_not_universal",
-      "note": "Aucune signification universelle unique n'est attribuée sans sélection explicite d'une tradition et d'une source."
+      "source_ids": [
+        "SRC_PICATRIX_MANSIONS",
+        "SRC_SAMSO_LUNAR_MANSIONS",
+        "SRC_ASTROLOGICAL_MAGIC_MANSIONS"
+      ],
+      "status": "traditional_attribution_historical_not_guaranteed",
+      "note": "Attribution variable selon les sources. Symbolique historique, non scientifique et non garantie religieusement. Les attributions destructives sont contextualisées, non recommandées.",
+      "name_ar": "الزُّبْرَة",
+      "traditional_attributions": {
+        "favorable": "Commerce, profit, expansion, voyage et appui.",
+        "adverse_or_destructive": "Rupture, captivité ou destruction dans certaines versions."
+      },
+      "categories": [
+        "Rizq",
+        "Djalb",
+        "Commerce",
+        "Élévation",
+        "Voyage",
+        "Protection",
+        "Libération"
+      ]
     },
     {
       "day": 12,
-      "name_fr": "Jour lunaire 12",
-      "definition": "Unité symbolique numérotée utilisée par l'application; ce numéro ne constitue pas à lui seul une mesure astronomique universelle.",
-      "symbolic_meaning": null,
+      "name_fr": "Al-Sarfah",
+      "definition": "Récoltes, transition, réorientation et réorganisation.",
+      "symbolic_meaning": "Transition et réorientation",
       "keywords": [],
-      "source_ids": [],
-      "status": "symbolic_tradition_not_universal",
-      "note": "Aucune signification universelle unique n'est attribuée sans sélection explicite d'une tradition et d'une source."
+      "source_ids": [
+        "SRC_PICATRIX_MANSIONS",
+        "SRC_SAMSO_LUNAR_MANSIONS",
+        "SRC_ASTROLOGICAL_MAGIC_MANSIONS"
+      ],
+      "status": "traditional_attribution_historical_not_guaranteed",
+      "note": "Attribution variable selon les sources. Symbolique historique, non scientifique et non garantie religieusement. Les attributions destructives sont contextualisées, non recommandées.",
+      "name_ar": "الصَّرْفَة",
+      "traditional_attributions": {
+        "favorable": "Récoltes, transition, réorientation et réorganisation.",
+        "adverse_or_destructive": "Perte, séparation ou destruction de biens dans certaines variantes."
+      },
+      "categories": [
+        "Rizq",
+        "Agriculture",
+        "Transition",
+        "Réorganisation",
+        "Dafʿ"
+      ]
     },
     {
       "day": 13,
-      "name_fr": "Jour lunaire 13",
-      "definition": "Unité symbolique numérotée utilisée par l'application; ce numéro ne constitue pas à lui seul une mesure astronomique universelle.",
-      "symbolic_meaning": null,
+      "name_fr": "Al-ʿAwwāʾ",
+      "definition": "Progression, générosité, profit, récoltes et accomplissement.",
+      "symbolic_meaning": "Progression et accomplissement",
       "keywords": [],
-      "source_ids": [],
-      "status": "symbolic_tradition_not_universal",
-      "note": "Aucune signification universelle unique n'est attribuée sans sélection explicite d'une tradition et d'une source."
+      "source_ids": [
+        "SRC_PICATRIX_MANSIONS",
+        "SRC_SAMSO_LUNAR_MANSIONS",
+        "SRC_ASTROLOGICAL_MAGIC_MANSIONS"
+      ],
+      "status": "traditional_attribution_historical_not_guaranteed",
+      "note": "Attribution variable selon les sources. Symbolique historique, non scientifique et non garantie religieusement. Les attributions destructives sont contextualisées, non recommandées.",
+      "name_ar": "العَوَّاء",
+      "traditional_attributions": {
+        "favorable": "Progression, générosité, profit, récoltes et accomplissement.",
+        "adverse_or_destructive": "Entraves ou difficultés dans certaines versions."
+      },
+      "categories": [
+        "Rizq",
+        "Djalb",
+        "Élévation",
+        "Commerce",
+        "Agriculture",
+        "Libération",
+        "Victoire"
+      ]
     },
     {
       "day": 14,
-      "name_fr": "Jour lunaire 14",
-      "definition": "Unité symbolique numérotée utilisée par l'application; ce numéro ne constitue pas à lui seul une mesure astronomique universelle.",
-      "symbolic_meaning": null,
+      "name_fr": "Al-Simak",
+      "definition": "Union, harmonie, partenariat, soin symbolique et protection.",
+      "symbolic_meaning": "Union et restauration",
       "keywords": [],
-      "source_ids": [],
-      "status": "symbolic_tradition_not_universal",
-      "note": "Aucune signification universelle unique n'est attribuée sans sélection explicite d'une tradition et d'une source."
+      "source_ids": [
+        "SRC_PICATRIX_MANSIONS",
+        "SRC_SAMSO_LUNAR_MANSIONS",
+        "SRC_ASTROLOGICAL_MAGIC_MANSIONS"
+      ],
+      "status": "traditional_attribution_historical_not_guaranteed",
+      "note": "Attribution variable selon les sources. Symbolique historique, non scientifique et non garantie religieusement. Les attributions destructives sont contextualisées, non recommandées.",
+      "name_ar": "السِّمَاك",
+      "traditional_attributions": {
+        "favorable": "Union, harmonie, partenariat, soin symbolique et protection.",
+        "adverse_or_destructive": "Voyage difficile, récolte perturbée ou séparation."
+      },
+      "categories": [
+        "Mahaba",
+        "Réconciliation",
+        "Guérison",
+        "Partenariat",
+        "Protection",
+        "Voyage"
+      ]
     },
     {
       "day": 15,
-      "name_fr": "Jour lunaire 15",
-      "definition": "Unité symbolique numérotée utilisée par l'application; ce numéro ne constitue pas à lui seul une mesure astronomique universelle.",
-      "symbolic_meaning": null,
+      "name_fr": "Al-Ghafr",
+      "definition": "Protection, ressources cachées, découverte et résolution.",
+      "symbolic_meaning": "Protection et découverte",
       "keywords": [],
-      "source_ids": [],
-      "status": "symbolic_tradition_not_universal",
-      "note": "Aucune signification universelle unique n'est attribuée sans sélection explicite d'une tradition et d'une source."
+      "source_ids": [
+        "SRC_PICATRIX_MANSIONS",
+        "SRC_SAMSO_LUNAR_MANSIONS",
+        "SRC_ASTROLOGICAL_MAGIC_MANSIONS"
+      ],
+      "status": "traditional_attribution_historical_not_guaranteed",
+      "note": "Attribution variable selon les sources. Symbolique historique, non scientifique et non garantie religieusement. Les attributions destructives sont contextualisées, non recommandées.",
+      "name_ar": "الغَفْر",
+      "traditional_attributions": {
+        "favorable": "Protection, ressources cachées, découverte et résolution.",
+        "adverse_or_destructive": "Conflit, voyage entravé, ruine ou séparation."
+      },
+      "categories": [
+        "Dafʿ",
+        "Protection",
+        "Djalb",
+        "Découverte",
+        "Rizq",
+        "Réconciliation"
+      ]
     },
     {
       "day": 16,
-      "name_fr": "Jour lunaire 16",
-      "definition": "Unité symbolique numérotée utilisée par l'application; ce numéro ne constitue pas à lui seul une mesure astronomique universelle.",
-      "symbolic_meaning": null,
+      "name_fr": "Al-Zubana",
+      "definition": "Justice, libération, revendication légitime et équilibre.",
+      "symbolic_meaning": "Justice et libération",
       "keywords": [],
-      "source_ids": [],
-      "status": "symbolic_tradition_not_universal",
-      "note": "Aucune signification universelle unique n'est attribuée sans sélection explicite d'une tradition et d'une source."
+      "source_ids": [
+        "SRC_PICATRIX_MANSIONS",
+        "SRC_SAMSO_LUNAR_MANSIONS",
+        "SRC_ASTROLOGICAL_MAGIC_MANSIONS"
+      ],
+      "status": "traditional_attribution_historical_not_guaranteed",
+      "note": "Attribution variable selon les sources. Symbolique historique, non scientifique et non garantie religieusement. Les attributions destructives sont contextualisées, non recommandées.",
+      "name_ar": "الزُّبَانَى",
+      "traditional_attributions": {
+        "favorable": "Justice, libération, revendication légitime et équilibre.",
+        "adverse_or_destructive": "Discorde, perturbation commerciale ou voyage difficile."
+      },
+      "categories": [
+        "Dafʿ",
+        "Justice",
+        "Libération",
+        "Défense/contre-action",
+        "Commerce",
+        "Élévation"
+      ]
     },
     {
       "day": 17,
-      "name_fr": "Jour lunaire 17",
-      "definition": "Unité symbolique numérotée utilisée par l'application; ce numéro ne constitue pas à lui seul une mesure astronomique universelle.",
-      "symbolic_meaning": null,
+      "name_fr": "Al-Iklil",
+      "definition": "Prestige, stabilité, fidélité, union durable et sécurité.",
+      "symbolic_meaning": "Stabilité et couronnement",
       "keywords": [],
-      "source_ids": [],
-      "status": "symbolic_tradition_not_universal",
-      "note": "Aucune signification universelle unique n'est attribuée sans sélection explicite d'une tradition et d'une source."
+      "source_ids": [
+        "SRC_PICATRIX_MANSIONS",
+        "SRC_SAMSO_LUNAR_MANSIONS",
+        "SRC_ASTROLOGICAL_MAGIC_MANSIONS"
+      ],
+      "status": "traditional_attribution_historical_not_guaranteed",
+      "note": "Attribution variable selon les sources. Symbolique historique, non scientifique et non garantie religieusement. Les attributions destructives sont contextualisées, non recommandées.",
+      "name_ar": "الإِكْلِيل",
+      "traditional_attributions": {
+        "favorable": "Prestige, stabilité, fidélité, union durable et sécurité.",
+        "adverse_or_destructive": "Siège, tromperie ou restriction."
+      },
+      "categories": [
+        "Mahaba",
+        "Élévation",
+        "Protection",
+        "Construction",
+        "Taskhīr éthique"
+      ]
     },
     {
       "day": 18,
-      "name_fr": "Jour lunaire 18",
-      "definition": "Unité symbolique numérotée utilisée par l'application; ce numéro ne constitue pas à lui seul une mesure astronomique universelle.",
-      "symbolic_meaning": null,
+      "name_fr": "Al-Qalb",
+      "definition": "Courage, force intérieure, protection du foyer et rétablissement.",
+      "symbolic_meaning": "Courage et protection",
       "keywords": [],
-      "source_ids": [],
-      "status": "symbolic_tradition_not_universal",
-      "note": "Aucune signification universelle unique n'est attribuée sans sélection explicite d'une tradition et d'une source."
+      "source_ids": [
+        "SRC_PICATRIX_MANSIONS",
+        "SRC_SAMSO_LUNAR_MANSIONS",
+        "SRC_ASTROLOGICAL_MAGIC_MANSIONS"
+      ],
+      "status": "traditional_attribution_historical_not_guaranteed",
+      "note": "Attribution variable selon les sources. Symbolique historique, non scientifique et non garantie religieusement. Les attributions destructives sont contextualisées, non recommandées.",
+      "name_ar": "القَلْب",
+      "traditional_attributions": {
+        "favorable": "Courage, force intérieure, protection du foyer et rétablissement.",
+        "adverse_or_destructive": "Vengeance, hostilité ou séparation dans certains textes occultes."
+      },
+      "categories": [
+        "Dafʿ",
+        "Défense/contre-action",
+        "Protection",
+        "Courage",
+        "Libération",
+        "Guérison"
+      ]
     },
     {
       "day": 19,
-      "name_fr": "Jour lunaire 19",
-      "definition": "Unité symbolique numérotée utilisée par l'application; ce numéro ne constitue pas à lui seul une mesure astronomique universelle.",
-      "symbolic_meaning": null,
+      "name_fr": "Al-Shawlah",
+      "definition": "Décision, déblocage, protection et libération.",
+      "symbolic_meaning": "Décision et déblocage",
       "keywords": [],
-      "source_ids": [],
-      "status": "symbolic_tradition_not_universal",
-      "note": "Aucune signification universelle unique n'est attribuée sans sélection explicite d'une tradition et d'une source."
+      "source_ids": [
+        "SRC_PICATRIX_MANSIONS",
+        "SRC_SAMSO_LUNAR_MANSIONS",
+        "SRC_ASTROLOGICAL_MAGIC_MANSIONS"
+      ],
+      "status": "traditional_attribution_historical_not_guaranteed",
+      "note": "Attribution variable selon les sources. Symbolique historique, non scientifique et non garantie religieusement. Les attributions destructives sont contextualisées, non recommandées.",
+      "name_ar": "الشَّوْلَة",
+      "traditional_attributions": {
+        "favorable": "Décision, déblocage, protection et libération.",
+        "adverse_or_destructive": "Siège, expulsion, destruction de biens ou danger maritime."
+      },
+      "categories": [
+        "Dafʿ",
+        "Défense/contre-action",
+        "Libération",
+        "Voyage",
+        "Agriculture",
+        "Victoire"
+      ]
     },
     {
       "day": 20,
-      "name_fr": "Jour lunaire 20",
-      "definition": "Unité symbolique numérotée utilisée par l'application; ce numéro ne constitue pas à lui seul une mesure astronomique universelle.",
-      "symbolic_meaning": null,
+      "name_fr": "Al-Naʿāʾim",
+      "definition": "Coordination, discipline, maîtrise de situation et rassemblement.",
+      "symbolic_meaning": "Maîtrise et organisation",
       "keywords": [],
-      "source_ids": [],
-      "status": "symbolic_tradition_not_universal",
-      "note": "Aucune signification universelle unique n'est attribuée sans sélection explicite d'une tradition et d'une source."
+      "source_ids": [
+        "SRC_PICATRIX_MANSIONS",
+        "SRC_SAMSO_LUNAR_MANSIONS",
+        "SRC_ASTROLOGICAL_MAGIC_MANSIONS"
+      ],
+      "status": "traditional_attribution_historical_not_guaranteed",
+      "note": "Attribution variable selon les sources. Symbolique historique, non scientifique et non garantie religieusement. Les attributions destructives sont contextualisées, non recommandées.",
+      "name_ar": "النَّعَائِم",
+      "traditional_attributions": {
+        "favorable": "Coordination, discipline, maîtrise de situation et rassemblement.",
+        "adverse_or_destructive": "Captivité ou dommages aux biens alliés."
+      },
+      "categories": [
+        "Taskhīr éthique",
+        "Coordination",
+        "Djalb",
+        "Communication",
+        "Protection",
+        "Voyage"
+      ]
     },
     {
       "day": 21,
-      "name_fr": "Jour lunaire 21",
-      "definition": "Unité symbolique numérotée utilisée par l'application; ce numéro ne constitue pas à lui seul une mesure astronomique universelle.",
-      "symbolic_meaning": null,
+      "name_fr": "Al-Baldah",
+      "definition": "Réserve, sécurité, stabilité, conservation et construction.",
+      "symbolic_meaning": "Réserve et stabilité",
       "keywords": [],
-      "source_ids": [],
-      "status": "symbolic_tradition_not_universal",
-      "note": "Aucune signification universelle unique n'est attribuée sans sélection explicite d'une tradition et d'une source."
+      "source_ids": [
+        "SRC_PICATRIX_MANSIONS",
+        "SRC_SAMSO_LUNAR_MANSIONS",
+        "SRC_ASTROLOGICAL_MAGIC_MANSIONS"
+      ],
+      "status": "traditional_attribution_historical_not_guaranteed",
+      "note": "Attribution variable selon les sources. Symbolique historique, non scientifique et non garantie religieusement. Les attributions destructives sont contextualisées, non recommandées.",
+      "name_ar": "البَلْدَة",
+      "traditional_attributions": {
+        "favorable": "Réserve, sécurité, stabilité, conservation et construction.",
+        "adverse_or_destructive": "Divorce ou séparation dans certaines variantes."
+      },
+      "categories": [
+        "Rizq",
+        "Protection",
+        "Construction",
+        "Voyage",
+        "Agriculture"
+      ]
     },
     {
       "day": 22,
-      "name_fr": "Jour lunaire 22",
-      "definition": "Unité symbolique numérotée utilisée par l'application; ce numéro ne constitue pas à lui seul une mesure astronomique universelle.",
-      "symbolic_meaning": null,
+      "name_fr": "Saʿd al-Dhābiḥ",
+      "definition": "Délivrance, soin symbolique, protection et sortie d'épreuve.",
+      "symbolic_meaning": "Délivrance et réparation",
       "keywords": [],
-      "source_ids": [],
-      "status": "symbolic_tradition_not_universal",
-      "note": "Aucune signification universelle unique n'est attribuée sans sélection explicite d'une tradition et d'une source."
+      "source_ids": [
+        "SRC_PICATRIX_MANSIONS",
+        "SRC_SAMSO_LUNAR_MANSIONS",
+        "SRC_ASTROLOGICAL_MAGIC_MANSIONS"
+      ],
+      "status": "traditional_attribution_historical_not_guaranteed",
+      "note": "Attribution variable selon les sources. Symbolique historique, non scientifique et non garantie religieusement. Les attributions destructives sont contextualisées, non recommandées.",
+      "name_ar": "سَعْد الذَّابِح",
+      "traditional_attributions": {
+        "favorable": "Délivrance, soin symbolique, protection et sortie d'épreuve.",
+        "adverse_or_destructive": "Discorde ou fuite de serviteurs dans certains textes."
+      },
+      "categories": [
+        "Dafʿ",
+        "Guérison",
+        "Libération",
+        "Protection",
+        "Réconciliation"
+      ]
     },
     {
       "day": 23,
-      "name_fr": "Jour lunaire 23",
-      "definition": "Unité symbolique numérotée utilisée par l'application; ce numéro ne constitue pas à lui seul une mesure astronomique universelle.",
-      "symbolic_meaning": null,
+      "name_fr": "Saʿd Bulaʿ",
+      "definition": "Rapprochement, restauration, réconciliation et libération.",
+      "symbolic_meaning": "Rapprochement et restauration",
       "keywords": [],
-      "source_ids": [],
-      "status": "symbolic_tradition_not_universal",
-      "note": "Aucune signification universelle unique n'est attribuée sans sélection explicite d'une tradition et d'une source."
+      "source_ids": [
+        "SRC_PICATRIX_MANSIONS",
+        "SRC_SAMSO_LUNAR_MANSIONS",
+        "SRC_ASTROLOGICAL_MAGIC_MANSIONS"
+      ],
+      "status": "traditional_attribution_historical_not_guaranteed",
+      "note": "Attribution variable selon les sources. Symbolique historique, non scientifique et non garantie religieusement. Les attributions destructives sont contextualisées, non recommandées.",
+      "name_ar": "سَعْد بُلَع",
+      "traditional_attributions": {
+        "favorable": "Rapprochement, restauration, réconciliation et libération.",
+        "adverse_or_destructive": "Divorce, destruction ou dispersion."
+      },
+      "categories": [
+        "Mahaba",
+        "Réconciliation",
+        "Guérison",
+        "Libération",
+        "Djalb"
+      ]
     },
     {
       "day": 24,
-      "name_fr": "Jour lunaire 24",
-      "definition": "Unité symbolique numérotée utilisée par l'application; ce numéro ne constitue pas à lui seul une mesure astronomique universelle.",
-      "symbolic_meaning": null,
+      "name_fr": "Saʿd al-Suʿūd",
+      "definition": "Prospérité, commerce, profit, victoire symbolique et élévation.",
+      "symbolic_meaning": "Prospérité et réussite",
       "keywords": [],
-      "source_ids": [],
-      "status": "symbolic_tradition_not_universal",
-      "note": "Aucune signification universelle unique n'est attribuée sans sélection explicite d'une tradition et d'une source."
+      "source_ids": [
+        "SRC_PICATRIX_MANSIONS",
+        "SRC_SAMSO_LUNAR_MANSIONS",
+        "SRC_ASTROLOGICAL_MAGIC_MANSIONS"
+      ],
+      "status": "traditional_attribution_historical_not_guaranteed",
+      "note": "Attribution variable selon les sources. Symbolique historique, non scientifique et non garantie religieusement. Les attributions destructives sont contextualisées, non recommandées.",
+      "name_ar": "سَعْد السُّعُود",
+      "traditional_attributions": {
+        "favorable": "Prospérité, commerce, profit, victoire symbolique et élévation.",
+        "adverse_or_destructive": "Entraves d'autorité ou pertes chez les alliés."
+      },
+      "categories": [
+        "Rizq",
+        "Djalb",
+        "Élévation",
+        "Commerce",
+        "Victoire",
+        "Mahaba",
+        "Agriculture"
+      ]
     },
     {
       "day": 25,
-      "name_fr": "Jour lunaire 25",
-      "definition": "Unité symbolique numérotée utilisée par l'application; ce numéro ne constitue pas à lui seul une mesure astronomique universelle.",
-      "symbolic_meaning": null,
+      "name_fr": "Saʿd al-Akhbiyah",
+      "definition": "Abri, protection, réserve, sécurisation et communications.",
+      "symbolic_meaning": "Abri et sécurisation",
       "keywords": [],
-      "source_ids": [],
-      "status": "symbolic_tradition_not_universal",
-      "note": "Aucune signification universelle unique n'est attribuée sans sélection explicite d'une tradition et d'une source."
+      "source_ids": [
+        "SRC_PICATRIX_MANSIONS",
+        "SRC_SAMSO_LUNAR_MANSIONS",
+        "SRC_ASTROLOGICAL_MAGIC_MANSIONS"
+      ],
+      "status": "traditional_attribution_historical_not_guaranteed",
+      "note": "Attribution variable selon les sources. Symbolique historique, non scientifique et non garantie religieusement. Les attributions destructives sont contextualisées, non recommandées.",
+      "name_ar": "سَعْد الأَخْبِيَة",
+      "traditional_attributions": {
+        "favorable": "Abri, protection, réserve, sécurisation et communications.",
+        "adverse_or_destructive": "Siège, capture, vengeance, séparation et destruction (historique)."
+      },
+      "categories": [
+        "Dafʿ",
+        "Protection",
+        "Rizq",
+        "Construction",
+        "Agriculture",
+        "Communication"
+      ]
     },
     {
       "day": 26,
-      "name_fr": "Jour lunaire 26",
-      "definition": "Unité symbolique numérotée utilisée par l'application; ce numéro ne constitue pas à lui seul une mesure astronomique universelle.",
-      "symbolic_meaning": null,
+      "name_fr": "Al-Fargh al-Muqaddam",
+      "definition": "Mahaba, lien, union, coopération et protection.",
+      "symbolic_meaning": "Lien et coopération",
       "keywords": [],
-      "source_ids": [],
-      "status": "symbolic_tradition_not_universal",
-      "note": "Aucune signification universelle unique n'est attribuée sans sélection explicite d'une tradition et d'une source."
+      "source_ids": [
+        "SRC_PICATRIX_MANSIONS",
+        "SRC_SAMSO_LUNAR_MANSIONS",
+        "SRC_ASTROLOGICAL_MAGIC_MANSIONS"
+      ],
+      "status": "traditional_attribution_historical_not_guaranteed",
+      "note": "Attribution variable selon les sources. Symbolique historique, non scientifique et non garantie religieusement. Les attributions destructives sont contextualisées, non recommandées.",
+      "name_ar": "الفَرْغ المُقَدَّم",
+      "traditional_attributions": {
+        "favorable": "Mahaba, lien, union, coopération et protection.",
+        "adverse_or_destructive": "Captivité, entraves ou dommage aux captifs."
+      },
+      "categories": [
+        "Mahaba",
+        "Djalb",
+        "Réconciliation",
+        "Partenariat",
+        "Protection",
+        "Construction"
+      ]
     },
     {
       "day": 27,
-      "name_fr": "Jour lunaire 27",
-      "definition": "Unité symbolique numérotée utilisée par l'application; ce numéro ne constitue pas à lui seul une mesure astronomique universelle.",
-      "symbolic_meaning": null,
+      "name_fr": "Al-Fargh al-Muʾakhkhar",
+      "definition": "Revenus, bénéfice, commerce, récolte et finalisation.",
+      "symbolic_meaning": "Bénéfice et finalisation",
       "keywords": [],
-      "source_ids": [],
-      "status": "symbolic_tradition_not_universal",
-      "note": "Aucune signification universelle unique n'est attribuée sans sélection explicite d'une tradition et d'une source."
+      "source_ids": [
+        "SRC_PICATRIX_MANSIONS",
+        "SRC_SAMSO_LUNAR_MANSIONS",
+        "SRC_ASTROLOGICAL_MAGIC_MANSIONS"
+      ],
+      "status": "traditional_attribution_historical_not_guaranteed",
+      "note": "Attribution variable selon les sources. Symbolique historique, non scientifique et non garantie religieusement. Les attributions destructives sont contextualisées, non recommandées.",
+      "name_ar": "الفَرْغ المُؤَخَّر",
+      "traditional_attributions": {
+        "favorable": "Revenus, bénéfice, commerce, récolte et finalisation.",
+        "adverse_or_destructive": "Entrave à la construction, danger maritime ou captivité."
+      },
+      "categories": [
+        "Rizq",
+        "Djalb",
+        "Commerce",
+        "Agriculture",
+        "Guérison",
+        "Finalisation",
+        "Communication"
+      ]
     },
     {
       "day": 28,
-      "name_fr": "Jour lunaire 28",
-      "definition": "Unité symbolique numérotée utilisée par l'application; ce numéro ne constitue pas à lui seul une mesure astronomique universelle.",
-      "symbolic_meaning": null,
+      "name_fr": "Baṭn al-Ḥūt",
+      "definition": "Rizq, commerce, récolte, retour, conservation et clôture.",
+      "symbolic_meaning": "Clôture et conservation",
       "keywords": [],
-      "source_ids": [],
-      "status": "symbolic_tradition_not_universal",
-      "note": "Aucune signification universelle unique n'est attribuée sans sélection explicite d'une tradition et d'une source."
+      "source_ids": [
+        "SRC_PICATRIX_MANSIONS",
+        "SRC_SAMSO_LUNAR_MANSIONS",
+        "SRC_ASTROLOGICAL_MAGIC_MANSIONS"
+      ],
+      "status": "traditional_attribution_historical_not_guaranteed",
+      "note": "Attribution variable selon les sources. Symbolique historique, non scientifique et non garantie religieusement. Les attributions destructives sont contextualisées, non recommandées.",
+      "name_ar": "بَطْن الحُوت",
+      "traditional_attributions": {
+        "favorable": "Rizq, commerce, récolte, retour, conservation et clôture.",
+        "adverse_or_destructive": "Perte de biens, danger maritime, destruction ou captivité."
+      },
+      "categories": [
+        "Rizq",
+        "Djalb",
+        "Commerce",
+        "Agriculture",
+        "Protection",
+        "Voyage",
+        "Clôture"
+      ]
+    }
+  ],
+  "categories": [
+    {
+      "id": "axis_0",
+      "label": "Rizq — رزق",
+      "description": "Revenus, commerce, profit, abondance, récoltes et moyens de subsistance."
+    },
+    {
+      "id": "axis_1",
+      "label": "Mahaba — محبة",
+      "description": "Amour, affection, harmonie, rapprochement et réconciliation."
+    },
+    {
+      "id": "axis_2",
+      "label": "Djalb — جلب",
+      "description": "Attraction symbolique d'opportunités, ressources, faveurs ou rapprochements."
+    },
+    {
+      "id": "axis_3",
+      "label": "Taskhīr — تسخير (éthique)",
+      "description": "Facilitation, coordination, influence et maîtrise d'une situation; pas coercition d'une personne."
+    },
+    {
+      "id": "axis_4",
+      "label": "Dafʿ — دفع",
+      "description": "Repousser, prévenir, éloigner les nuisances et protéger."
+    },
+    {
+      "id": "axis_5",
+      "label": "Défense / contre-action",
+      "description": "Protection renforcée, neutralisation d'une nuisance et rétablissement de l'équilibre; sans garantie occulte ni conseil de vengeance."
+    },
+    {
+      "id": "axis_6",
+      "label": "Élévation — رفعة",
+      "description": "Prestige, rang, promotion, reconnaissance et autorité."
+    },
+    {
+      "id": "axis_7",
+      "label": "Déclin d'influence (historique)",
+      "description": "Symbolique du recul d'une influence injuste; aucune méthode pour nuire à une personne réelle."
+    },
+    {
+      "id": "axis_8",
+      "label": "Guérison / rétablissement",
+      "description": "Attributions de soins; ne remplace pas la médecine."
+    },
+    {
+      "id": "axis_9",
+      "label": "Mariage / union",
+      "description": "Harmonie conjugale, union et engagement."
+    },
+    {
+      "id": "axis_10",
+      "label": "Réconciliation",
+      "description": "Apaisement, réparation de liens et coopération."
+    },
+    {
+      "id": "axis_11",
+      "label": "Justice / revendication",
+      "description": "Équité, défense de droits et résolution de différends."
+    },
+    {
+      "id": "axis_12",
+      "label": "Victoire / réussite",
+      "description": "Succès, dépassement d'obstacles et accomplissement."
+    },
+    {
+      "id": "axis_13",
+      "label": "Protection / sécurité",
+      "description": "Foyer, biens, déplacements, récoltes et personnes."
+    },
+    {
+      "id": "axis_14",
+      "label": "Voyage / déplacement",
+      "description": "Mobilité, départ, navigation et retour."
+    },
+    {
+      "id": "axis_15",
+      "label": "Savoir / étude",
+      "description": "Apprentissage, enseignement, métier et recherche."
+    },
+    {
+      "id": "axis_16",
+      "label": "Commerce / contrats",
+      "description": "Transactions, clientèle, profit et partenariats."
+    },
+    {
+      "id": "axis_17",
+      "label": "Agriculture / récolte",
+      "description": "Plantation, fertilité, récolte et protection des cultures."
+    },
+    {
+      "id": "axis_18",
+      "label": "Construction / stabilité",
+      "description": "Bâtiments, projets durables et consolidation."
+    },
+    {
+      "id": "axis_19",
+      "label": "Découverte / choses cachées",
+      "description": "Recherche, enquête et découverte symbolique."
+    },
+    {
+      "id": "axis_20",
+      "label": "Libération / déblocage",
+      "description": "Sortie de contrainte, dénouement et liberté."
+    },
+    {
+      "id": "axis_21",
+      "label": "Autorité / audience",
+      "description": "Faveur institutionnelle, audience, leadership et reconnaissance."
+    },
+    {
+      "id": "axis_22",
+      "label": "Communication",
+      "description": "Messages, négociation et transmission."
+    },
+    {
+      "id": "axis_23",
+      "label": "Rupture / conflit (historique)",
+      "description": "Attributions destructives affichées pour contextualisation uniquement."
+    }
+  ],
+  "sources": [
+    {
+      "id": "SRC_PICATRIX_MANSIONS",
+      "title": "Picatrix, Livre I, chapitre 4 — attributions des 28 mansions",
+      "url": "https://static1.squarespace.com/static/5f6e1fb02827913871797e3b/t/65986aa1e91b3e386dda4f99/1704487590772/Picatrix%20-%20Warnock.pdf",
+      "scope": "Source historique des attributions; variantes manuscrites et de traduction."
+    },
+    {
+      "id": "SRC_SAMSO_LUNAR_MANSIONS",
+      "title": "Julio Samsó — Lunar mansions and Timekeeping in Western Islam, Suhayl 8 (2008)",
+      "url": "https://www.ub.edu/arab/suhayl/volums/volum8/paper%204.pdf",
+      "scope": "Étude académique des mansions comme repères astronomiques et usages historiques."
+    },
+    {
+      "id": "SRC_ASTROLOGICAL_MAGIC_MANSIONS",
+      "title": "The 28 Lunar Mansions — Astrological Magic",
+      "url": "https://www.astrologicalmagic.com/library/lunar-mansions.html",
+      "scope": "Comparaison Picatrix, Ibn Hātim et Agrippa; divergences traditionnelles."
     }
   ]
 }
