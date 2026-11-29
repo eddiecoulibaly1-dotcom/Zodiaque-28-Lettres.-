@@ -21,5 +21,5 @@
   function watch(){enhance();}
   document.addEventListener("DOMContentLoaded",()=>{const root=$("#app");if(root)new MutationObserver(watch).observe(root,{childList:true,subtree:true});setTimeout(enhance,0);});
   window.addEventListener("z28:languagechange",()=>{const p=$("#z28LocationPanel");if(p){p.querySelector(".z28-place-search")?.remove();enhance();}});
-  window.Z28LocationPlaces={load,search:q=>locations.filter(x=>[x.city,x.country,x.timezone].join(" ").toLowerCase().includes(String(q||"").toLowerCase()))};
+  window.Z28LocationPlaces={load,select,search:q=>locations.filter(x=>[x.city,x.country,x.timezone].join(" ").toLowerCase().includes(String(q||"").toLowerCase()))};
 })();
