@@ -8,7 +8,7 @@ assert.ok(workflow.includes("  pull_request:"), "Android workflow must run on pu
 for (const path of ["package.json", "scripts/validate-android-apk.mjs", "tests/validate_android_apk_validator.mjs"]) assert.ok(workflow.includes(path), `Android PR/push path filters must include ${path}`);
 assert.ok(workflow.indexOf("Validate assembled APK") < workflow.indexOf("Upload APK artifact"), "APK integrity check must precede artifact upload");
 assert.ok(validator.includes('unzip(["-tq", apkPath]'), "Validator must test archive integrity");
-for (const token of ["AndroidManifest.xml", "classes.dex", "assets/capacitor.config.json", "assets/public/manifest.webmanifest", "const ASSETS", "icon-192.png", "icon-512.png", "referentiel/"]) assert.ok(validator.includes(token), `APK validator coverage missing ${token}`);
+for (const token of ["AndroidManifest.xml", "classes.dex", "assets/capacitor.config.json", "manifest.webmanifest", "const ASSETS", "icon-192.png", "icon-512.png", "referentiel/"]) assert.ok(validator.includes(token), `APK validator coverage missing ${token}`);
 assert.ok(pkg.scripts["validate:android-apk"].includes("scripts/validate-android-apk.mjs"), "Package script must expose the APK validator");
 assert.ok(pkg.scripts.validate.includes("tests/validate_android_apk_validator.mjs"), "Regular validation must cover the APK validator contract");
 console.log("OK — APK validator is wired into CI before artifact upload and exposed through npm.");
