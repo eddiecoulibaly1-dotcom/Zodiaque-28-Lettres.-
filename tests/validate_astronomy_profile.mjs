@@ -25,6 +25,6 @@ assert.ok(profile.includes('step="1" min="-840" max="840"'),"Le champ UTC doit a
 assert.ok(profile.includes("Sun")&&profile.includes("Moon")&&profile.includes("Mercury"),"Corps principaux absents");
 assert.ok(profile.includes("GeoVector")&&profile.includes("Rotation_EQJ_ECT"),"Longitude géocentrique ECT absente");
 assert.ok(profile.includes("Z28Location?.load?.()"),"Le profil ne récupère pas le fuseau IANA enregistré");
-assert.ok(localisation.includes("window.Z28Location={load,offsetFor,formatUtcOffset,parseCoordinates,parseElevation,render}"),"API Z28Location avec validateurs de coordonnées/altitude absente");
+assert.ok(localisation.includes("window.Z28Location={load,offsetFor,formatUtcOffset,parseCoordinates,parseElevation,applyToProfile,updateOffset,render}"),"API Z28Location avec validateurs et handler Apply testable absente");
 assert.ok(adapter.includes("SearchRiseSet")&&adapter.includes("SearchMoonQuarter"),"Fonctions astronomiques attendues absentes");
 console.log("OK — thème natal, runtime astronomique local, angles, maisons, aspects, fuseau IANA et API de localisation validés.");

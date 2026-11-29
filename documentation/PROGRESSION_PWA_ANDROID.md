@@ -325,3 +325,38 @@ Les premières exécutions Quality/Validate ont échoué dans le test runtime Se
 
 ### Risque et prochaine priorité
 Le test runtime du helper ne simule pas encore l'intégralité du clic « Appliquer » avec DOM réel. Vérifier la cohérence catalogue → champs de localisation → profil, puis poursuivre l'essai Chrome Android installation et mode avion.
+
+
+## 1.5.32 — transfert catalogue → profil natal : validation runtime et erreurs visibles (29 novembre 2026)
+
+### Audit de départ
+- HEAD main observé : `14f5bce41d7e64fb23fa2b1ab71887064b8376f0` (documentation de validation 1.5.31).
+- Version de base : **1.5.31**; Vercel status check success sur le commit fonctionnel `9c6bc30b29fb44f520dd46b2d06c62a852d8109e`; les Actions post-merge ne sont pas exposées via le connecteur pour ce commit.
+- Aucune issue ouverte. PR #1 « Firebase accounts and saved profiles » demeure draft; non fusionnée et non touchée.
+
+### Tâche et correction
+Le test runtime précédent contrôlait uniquement les parseurs, pas le bouton « Appliquer au profil ». Le handler UI exécutait la validation des coordonnées et altitude avant tout `try/catch` : une saisie invalide pouvait déclencher une exception non capturée et laisser l'utilisateur sans message d'état. Le transfert de sélection catalogue n'était pas vérifié de bout en bout.
+- Refactor du handler vers `applyToProfile()`, validation/conversion enveloppée et erreurs reportées dans les statuts localisation et profil; échec ne modifie pas les champs du profil ni ne sauvegarde.
+- API de test expose le handler et `updateOffset` via `Z28Location`; le module catalogue expose `select` (sans réseau, géocodage ou source externe).
+- Test runtime VM étendu : sélection Abidjan, ville/pays/coordonnées/altitude/fuseau synchronisés, UTC; application/sauvegarde; latitude/longitude vides ou blanches, altitude négative, fuseau invalide, heure DST inexistante/ambiguë; Paris UTC+01 en hiver / UTC+02 en été; 0°/0° explicites et altitude vide.
+- Tests en mode validateur partagé et fallback strict.
+
+### Fichiers
+`localisation.js`, `localisation_lieux.js`, `tests/validate_timezone_location_sync.mjs`, `package.json`, `VERSION`, `FINAL_MANIFEST.json`, `README.md`, `index.html`, `sw.js`, `tests/validate_sw_offline_runtime.mjs`, ce rapport.
+
+### Version/cache
+Version et cache PWA synchronisés **1.5.32**; fixture runtime Service Worker courant/précédent **1.5.32 / 1.5.31**. La PR est sur branche `fix/location-apply-runtime-sync-v1.5.32`; commits intermédiaires ont été créés sur cette branche via l'API Contents.
+
+### CI, Preview, risques
+- Tests locaux complets non exécutables dans cette session faute de clone/installation npm locale; les nouveaux tests sont intégrés à `npm run validate` et CI GitHub est requise.
+- Aucun déploiement Preview de cette branche n'est encore confirmé; aucune production/backend/secrets/paiement n'a été touché.
+- Risque : le test VM utilise des mocks DOM et ne remplace pas une session Chrome Android réelle. L'application utilise le catalogue de centres-villes, pas une géolocalisation d'adresse exacte.
+
+### Prochaine priorité
+CI Quality Gate et Validate de PR, diagnostique/correction de tout échec puis Preview READY; ensuite validation Android install/offline et test réel du parcours profil.
+
+
+### CI follow-up — corrections d'assertions et harness runtime (PR #7)
+- Run Validate #200 / Quality Gate #159 : échec initial sur le contrat statique de l'API `Z28Location`, qui attendait l'ancienne liste d'exports. Assertion mise à jour pour le handler `applyToProfile` et `updateOffset`.
+- Run Validate #200 après cette correction : les validations précédentes ont passé jusqu'au nouveau test runtime; celui-ci échouait parce que le DOM simulé ne pré-créait pas les champs utilisés par la sélection du catalogue. Le harness initialise maintenant tous les sélecteurs nécessaires et modélise `input.value` comme une chaîne, comme un vrai navigateur.
+- Ces échecs étaient des contrats/fixtures de test, pas des tests supprimés. CI est relancée sur le commit suivant; ne pas fusionner avant Quality Gate et Validate SUCCESS.
