@@ -231,8 +231,12 @@ function astroOutput(date,lat,lon,elev){
 }
 
 function viewLunarDays(){
- return `<h2>Les 28 jours lunaires</h2><div class="warning">${esc(DATA.lunarDays.warning)}</div>
- <div class="grid">${DATA.lunarDays.lunar_cycle_days.map(d=>`<article class="card"><h3>Jour ${d.day}</h3><p><b>${esc(d.name_fr)}</b></p><p class="small">${esc(d.definition)}</p><p>${esc(d.symbolic_meaning||"Aucune signification universelle attribuée.")}</p></article>`).join("")}</div>`;
+ const categories=arr(DATA.lunarDays.categories);
+ return `<h2>Les 28 jours lunaires</h2>
+ <div class="warning">${esc(DATA.lunarDays.warning)}</div>
+ <div class="card"><h3>Axes traditionnels</h3><div class="grid wide">${categories.map(c=>`<article class="card soft"><h4>${esc(c.label)}</h4><p>${esc(c.description)}</p></article>`).join("")}</div></div>
+ <div class="grid wide">${DATA.lunarDays.lunar_cycle_days.map(d=>`<article class="card"><h3>Jour ${d.day} — ${esc(d.name_fr)}</h3><p dir="rtl" class="arabic">${esc(d.name_ar||"")}</p><p><b>Thème :</b> ${esc(d.symbolic_meaning||"")}</p><p>${esc(d.definition)}</p><h4>Attributions traditionnelles</h4><p><b>Favorables :</b> ${esc(d.traditional_attributions?.favorable||"")}</p><p><b>Adverses/destructives (historique) :</b> ${esc(d.traditional_attributions?.adverse_or_destructive||"")}</p><p><b>Axes associés :</b> ${esc((d.categories||[]).join(" · "))}</p><p class="small muted">${esc(d.note||"")}</p></article>`).join("")}</div>
+ <div class="card"><h3>Sources</h3>${DATA.lunarDays.sources.map(s=>`<p><a class="source-link" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.title)}</a><br><span class="small muted">${esc(s.scope)}</span></p>`).join("")}</div>`;
 }
 
 function viewProfile(){
