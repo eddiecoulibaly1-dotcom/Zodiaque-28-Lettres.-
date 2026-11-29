@@ -6,7 +6,7 @@ Date: 2026-11-29
 - Default branch: `main`; latest verified commit before this task: `4a0a745170f28846b4abb40b643d4916d1465c67`.
 - App version: `1.5.38`; no open issues.
 - Open PR #1 is the Firebase account/profile draft and remains untouched.
-- Vercel combined status on main was successful. GitHub Actions run listing for main returned no PR-triggered runs through the connector (the wrapper filters PR runs only); this is not treated as a CI pass for main.
+- Vercel combined status on main was successful. The GitHub Actions run wrapper returned no runs for the PR head or main (it exposes PR-triggered runs only); this is not treated as a CI pass.
 
 ## Priority and work
 Continued the Android/PWA installability audit. Existing manifest already had relative identity/scope/start URL, standalone display, PNG 192/512 icons and 512 maskable purpose. The existing PWA test verified several values but did not guard all install-critical metadata.
@@ -16,9 +16,11 @@ Updated `tests/validate_pwa.mjs` to require:
 - `display: standalone`;
 - explicit valid six-digit theme/background colors and HTML theme-color parity;
 - deployment-relative identity/start_url/scope;
-- unique, relative icon paths and existing icon assets;
+- unique icon sources, relative/non-absolute paths and existing icon assets;
 - 512px PNG purpose includes both `any` and `maskable`;
 - existing PNG header/dimension and SVG fallback checks remain.
+
+Self-review caught and fixed an overly strict initial assertion that required icon paths to begin `./`; manifest-valid paths such as `icons/icon-192.png` are now accepted while absolute paths and URL schemes are rejected.
 
 No application runtime, assets, manifest values, version, cache inventory, backend, secrets, paid services, payments or production data were changed.
 
@@ -27,11 +29,11 @@ No application runtime, assets, manifest values, version, cache inventory, backe
 - This note: task, validation and limits.
 
 ## Validation
-- Local clone/runtime not available in this automation context; local test execution is not claimed.
-- CI will run through the PR and must pass before merge.
-- Vercel Preview will be checked on the PR head. Visual browser inspection may remain unavailable.
-- GitHub Pages status is not yet confirmed.
+- Local clone attempt failed: `git clone` could not resolve `github.com` (DNS). No local test results are claimed.
+- GitHub Actions run listing returned empty for both the code commit and PR head; only the Vercel check was available. CI therefore remains unverified, and PR #15 is intentionally not merged.
+- Vercel status for code commit `db8901978b9c79f2c4c19051454f84ca3fbbc5ae` was SUCCESS. The latest branch-head Vercel status for `257c17248758283f588061b57422bcf0c5e04b7c` is PENDING at the time of this note.
+- GitHub Pages is not deployed for this unmerged branch and its post-merge status cannot be checked yet.
 
 ## Risks / next
-- Automated manifest checks are static; they cannot prove Chrome Android's install prompt, launcher crop, standalone launch, forced-close relaunch or offline behavior on a physical device.
-- Next priority: verify installability against Android/Chrome device or browser emulation, then exercise offline navigation and primary modules; Pages deployment status remains an open verification item.
+- Static manifest tests cannot prove Chrome Android's install prompt, launcher crop, standalone launch, forced-close relaunch or offline behavior on a physical device.
+- Next priority: recover CI visibility and verify the Preview status, then run Android/Chrome installability and offline navigation/primary-module tests. Keep PR #15 open until required CI is green.
