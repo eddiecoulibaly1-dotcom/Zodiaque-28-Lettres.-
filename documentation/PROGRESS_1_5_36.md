@@ -6,7 +6,8 @@
 - **Tests :** régression runtime des messages de cache FR/AR/EN, fallback vers le français pour langue inconnue, vérification de la parité des clés de traduction et des hooks UI localisables. Les tests Service Worker et PWA mettent à jour les fixtures de cache vers 1.5.36 (cache précédent 1.5.35).
 - **Fichiers :** `pwa.js`, `tests/validate_pwa_cache_selection.mjs`, `tests/validate_pwa_ui.mjs`, `tests/validate_sw_offline_runtime.mjs`, `sw.js`, `VERSION`, `package.json`, `FINAL_MANIFEST.json`, `index.html`, `README.md`.
 - **Version/cache :** 1.5.36; inventaire toujours 41 ressources; cache précédent 1.5.35.
-- **CI :** en attente d’exécution sur la PR. Le clone local n’est pas disponible via les outils GitHub de cet environnement; aucune validation locale complète n’est revendiquée.
-- **Déploiement :** en attente de CI et Preview. Aucun merge tant que les checks requis ne sont pas verts.
+- **CI :** le statut combiné accessible ne retourne que Vercel SUCCESS; l’outil GitHub de runs PR retourne une liste vide et ne permet pas de confirmer Quality/Validate. Le clone local est bloqué par DNS GitHub (`Could not resolve host`). Aucun test complet local ou CI vert n’est revendiqué.
+- **Preview :** Vercel READY sur la tête PR `98128627f5561e18f132891fdd7d794c5ffd75bd`; status check Vercel SUCCESS. URL `https://zodiaque-28-lettres-preview-15t22mpkr-eddiecoulibaly1-dotcom.vercel.app`. Le navigateur web de vérification ne peut pas ouvrir cette URL, donc le contrôle visuel/live du contenu reste non confirmé.
+- **Merge :** PR #11 ouverte et mergeable; aucun merge tant que Quality/Validate ne sont pas vérifiables et verts.
 - **Risques restant :** test Android physique et mode avion réel indisponibles; le changement améliore le diagnostic et son accessibilité multilingue, mais ne certifie pas l’usage sur appareil.
 - **Prochaine priorité :** vérifier les critères d’installabilité et les ressources PWA, puis exécuter installation, fermeture/relance et mode avion sur Android lorsque l’appareil est accessible.
