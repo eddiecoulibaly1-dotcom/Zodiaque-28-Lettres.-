@@ -360,3 +360,15 @@ CI Quality Gate et Validate de PR, diagnostique/correction de tout échec puis P
 - Run Validate #200 / Quality Gate #159 : échec initial sur le contrat statique de l'API `Z28Location`, qui attendait l'ancienne liste d'exports. Assertion mise à jour pour le handler `applyToProfile` et `updateOffset`.
 - Run Validate #200 après cette correction : les validations précédentes ont passé jusqu'au nouveau test runtime; celui-ci échouait parce que le DOM simulé ne pré-créait pas les champs utilisés par la sélection du catalogue. Le harness initialise maintenant tous les sélecteurs nécessaires et modélise `input.value` comme une chaîne, comme un vrai navigateur.
 - Ces échecs étaient des contrats/fixtures de test, pas des tests supprimés. CI est relancée sur le commit suivant; ne pas fusionner avant Quality Gate et Validate SUCCESS.
+
+
+### Résultats finaux — PR #7 / Version 1.5.32 (29 novembre 2026)
+- PR #7 **MERGED** (squash) : commit main `5c2a3130b72fc5de9f847615b9accdb451820aa1`.
+- **Quality Gate #161 SUCCESS** et **Validate #202 SUCCESS** sur le head PR `a41c00187e5437ce94a755b6191b69c78f8fdd6f`; toutes les validations npm ont passé, y compris le test runtime catalogue→Apply→profil. Aucun test contourné.
+- Vercel Preview de la branche **READY**; Vercel main **READY**, check status **SUCCESS** sur le commit de merge. Projet Vercel dédié `zodiaque-28-lettres-preview`; alias public `https://zodiaque-28-lettres-preview.vercel.app/`. Le target « production » est celui du projet Preview dédié, pas une autre application/backend de production.
+- GitHub Pages : le workflow `pages.yml` déclenché par push main n'est pas consultable via le connecteur Actions disponible (il ne liste ici que les runs PR). La tentative d'ouverture du site Pages par navigateur échoue également. **Publication Pages non confirmée visuellement ni par run ID**; ne pas la déclarer validée.
+- Les deux échecs CI ont été corrigés : assertion d'API de localisation mise à jour; harness DOM runtime a initialisé les champs et simulé `input.value` comme chaînes. Le run final Quality/Validate a réussi.
+- Risques restants : test runtime VM, pas navigateur physique; Android Chrome install/offline, relancement, lecteur d'écran et vérification Pages visuelle restent à effectuer. Aucune donnée backend, secret, paiement, compte, service payant ou correspondance Abjad/astronomique n'a été modifiée.
+
+### Priorité suivante
+Test physique Android (installation PWA, icône, cache complet, mode avion, fermeture/réouverture, parcours Profil/Abjad/Astronomie/Lune), puis audit runtime des erreurs de modules hors connexion. Vérifier GitHub Pages lorsqu'un accès aux runs/deployment ou navigateur est disponible.
