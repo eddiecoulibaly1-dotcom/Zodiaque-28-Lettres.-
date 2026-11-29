@@ -7,15 +7,12 @@ const svg = fs.readFileSync("icons/icon-512.svg", "utf8");
 const SAFE_MIN = 512 * 0.1;
 const SAFE_MAX = 512 * 0.9;
 
-// Maskable icons reserve the central 80% square for essential artwork.
-// The full-bleed background is intentionally exempt.
 const maskable = manifest.icons.find(icon => icon.src === "icons/icon-512.png");
 assert.ok(maskable, "A 512px PNG maskable icon must be declared.");
 assert.equal(maskable.sizes, "512x512");
 assert.equal(maskable.type, "image/png");
 assert.ok(maskable.purpose.split(/\\s+/).includes("maskable"), "512px PNG must declare maskable purpose.");
 assert.ok(maskable.purpose.split(/\\s+/).includes("any"), "512px PNG must also serve ordinary icon use.");
-
 assert.deepEqual([...png.subarray(0, 8)], [137, 80, 78, 71, 13, 10, 26, 10], "Maskable icon must be a PNG.");
 assert.equal(png.readUInt32BE(16), 512, "Maskable PNG width must be 512.");
 assert.equal(png.readUInt32BE(20), 512, "Maskable PNG height must be 512.");
@@ -32,7 +29,6 @@ for (const circle of circles) {
     `Circle artwork exceeds maskable safe zone: ${JSON.stringify(circle)}`);
 }
 
-// The crosshair artwork must stay within the central 80% safe square.
 const cross = svg.match(/<path\\b([^>]*)\\/>/);
 assert.ok(cross, "Crosshair artwork must be present.");
 const crossAttrs = attributes(cross[1]);
@@ -40,8 +36,6 @@ assert.equal(crossAttrs.d, "M256 72v368M72 256h368");
 for (const coordinate of [72, 256, 440]) assert.ok(coordinate >= SAFE_MIN && coordinate <= SAFE_MAX,
   `Crosshair coordinate ${coordinate} exceeds maskable safe zone.`);
 
-// Conservative text bounds for the centered two-character glyph: 1.6 em width,
-// 1 em above baseline and 0.35 em below. This leaves padding in the safe square.
 const text = svg.match(/<text\\b([^>]*)>([^<]+)<\\/text>/);
 assert.ok(text, "The Arabic numeral glyph must be present.");
 const textAttrs = attributes(text[1]), fontSize = Number(textAttrs["font-size"]), centerX = Number(textAttrs.x), baseline = Number(textAttrs.y);
