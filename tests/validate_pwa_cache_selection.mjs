@@ -4,10 +4,12 @@ import assert from "node:assert/strict";
 
 const source = fs.readFileSync("pwa.js", "utf8");
 const window = { addEventListener() {} };
-const document = { baseURI: "https://example.test/app/", readyState: "loading", querySelector() { return null; }, addEventListener() {} };
+const document = { documentElement: { lang: "fr" }, baseURI: "https://example.test/app/", readyState: "loading", querySelector() { return null; }, addEventListener() {} };
 class MutationObserver { observe() {} }
 vm.runInNewContext(source, { window, document, navigator: { onLine: true }, MutationObserver, URL });
-const { compareCacheVersions, selectLatestCacheName } = window.Z28PwaDiagnostics;
+const { compareCacheVersions, selectLatestCacheName, messages } = window.Z28PwaDiagnostics;
+const messageKeys = Object.keys(messages.fr).sort();
+for (const locale of ["ar", "en"]) assert.deepEqual(Object.keys(messages[locale]).sort(), messageKeys, `PWA message keys must be complete for ${locale}`);
 const cache = version => `zodiaque-28-lettres-${version}`;
 assert.ok(compareCacheVersions(cache("1.5.9"), cache("1.5.21")) < 0, "1.5.21 must sort newer than 1.5.9 numerically");
 assert.ok(compareCacheVersions(cache("1.5.23"), cache("1.5.21")) > 0);
@@ -17,13 +19,13 @@ assert.equal(selectLatestCacheName([cache("1.5.9"), cache("1.5.23"), cache("1.5.
 assert.equal(selectLatestCacheName(["invalid-cache", "zodiaque-28-lettres-dev", cache("1.5.23")]), cache("1.5.23"));
 assert.equal(selectLatestCacheName([]), null);
 
-const current = cache("1.5.34");
+const current = cache("1.5.36");
 const validReport = { version: current, total: 41, cached: 41, failed: [] };
 assert.equal(window.Z28PwaDiagnostics.isCacheReportComplete(validReport, current, 41), true);
 assert.equal(window.Z28PwaDiagnostics.isCacheReportComplete(validReport, current, 40), false, "Report total must match the inspected asset inventory");
 assert.equal(window.Z28PwaDiagnostics.isCacheReportComplete(validReport, current), false, "An expected inventory size is required");
 assert.equal(window.Z28PwaDiagnostics.isCacheReportComplete(null, current, 41), false);
-assert.equal(window.Z28PwaDiagnostics.isCacheReportComplete({ ...validReport, version: cache("1.5.33") }, current, 41), false);
+assert.equal(window.Z28PwaDiagnostics.isCacheReportComplete({ ...validReport, version: cache("1.5.35") }, current, 41), false);
 assert.equal(window.Z28PwaDiagnostics.isCacheReportComplete({ ...validReport, cached: 40 }, current, 41), false);
 assert.equal(window.Z28PwaDiagnostics.isCacheReportComplete({ ...validReport, failed: ["./styles.css"] }, current, 41), false);
 
@@ -45,4 +47,11 @@ assert.match(staleReport.message, /périmé|incohérent/);
 const mismatchedTotal = window.Z28PwaDiagnostics.diagnoseCache({ missingRequired: [], report: { ...validReport, total: 40, cached: 40 }, cacheName: current, requiredTotal: 41 });
 assert.equal(mismatchedTotal.verified, false);
 assert.match(mismatchedTotal.message, /Cache non certifié/);
+document.documentElement.lang = "en";
+assert.match(window.Z28PwaDiagnostics.diagnoseCache({ missingRequired: [], report: validReport, cacheName: current, requiredTotal: 41 }).message, /Cache verified/);
+document.documentElement.lang = "ar";
+assert.match(window.Z28PwaDiagnostics.diagnoseCache({ missingRequired: [], report: validReport, cacheName: current, requiredTotal: 41 }).message, /التخزين متحقق/);
+document.documentElement.lang = "es";
+assert.equal(window.Z28PwaDiagnostics.getLanguage(), "fr");
+assert.match(window.Z28PwaDiagnostics.translate("install"), /Installer l’application/);
 console.log("OK — sélection numérique des caches et diagnostic strict (rapport absent, périmé, partiel, complet et total incohérent).");

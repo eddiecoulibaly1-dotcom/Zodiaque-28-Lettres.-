@@ -4,7 +4,7 @@ Application fondée sur le référentiel **Abjad Maghrébin**, les 28 lettres ar
 
 ## État actuel
 
-**Version 1.5.35 — PWA Android avec icônes PNG 192/512 (512 maskable), mises à jour offline sûres qui préservent le cache précédent en cas d'échec, rapport de cache conforme à l'API Cache, diagnostic PWA, menu mobile accessible FR/AR/EN, calculs astronomiques renforcés, gestion IANA/DST, thème natal, validation stricte des coordonnées obligatoires, transfert catalogue→profil runtime avec erreurs affichées, confirmation des profils anciens et recherche locale de lieux et affichage UTC exact en heures/minutes (sans arrondi décimal), y compris dans le profil natal.**
+**Version 1.5.36 — PWA Android avec icônes PNG 192/512 (512 maskable), mises à jour offline sûres qui préservent le cache précédent en cas d'échec, rapport de cache conforme à l'API Cache, diagnostic PWA, menu mobile accessible FR/AR/EN, calculs astronomiques renforcés, gestion IANA/DST, thème natal, validation stricte des coordonnées obligatoires, transfert catalogue→profil runtime avec erreurs affichées, confirmation des profils anciens et recherche locale de lieux et affichage UTC exact en heures/minutes (sans arrondi décimal), y compris dans le profil natal.**
 
 Le dépôt contient notamment :
 
@@ -33,7 +33,7 @@ Le dépôt contient notamment :
 - module lunaire unifié synchronisé avec les coordonnées du profil ;
 - interface FR / العربية / EN avec RTL arabe ;
 - PWA / service worker enregistré et cache versionné ;
-- diagnostic visible de l'installation Android et des ressources hors connexion ;
+- diagnostic visible de l'installation Android et des ressources hors connexion, traduit FR/AR/EN ;
 - icônes d'installation PNG 192 × 192 et 512 × 512 (512 maskable), avec variantes SVG ;
 - mise à jour partielle mise en attente, ancien cache conservé jusqu'à ce que le nouveau soit complet ;
 - rapport Cache API stocké avec un objet Request, vérifié à l'activation ;
