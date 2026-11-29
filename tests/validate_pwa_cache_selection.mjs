@@ -7,7 +7,9 @@ const window = { addEventListener() {} };
 const document = { documentElement: { lang: "fr" }, baseURI: "https://example.test/app/", readyState: "loading", querySelector() { return null; }, addEventListener() {} };
 class MutationObserver { observe() {} }
 vm.runInNewContext(source, { window, document, navigator: { onLine: true }, MutationObserver, URL });
-const { compareCacheVersions, selectLatestCacheName, messages } = window.Z28PwaDiagnostics;\nconst messageKeys = Object.keys(messages.fr).sort();\nfor (const locale of ["ar", "en"]) assert.deepEqual(Object.keys(messages[locale]).sort(), messageKeys, `PWA message keys must be complete for ${locale}`);
+const { compareCacheVersions, selectLatestCacheName, messages } = window.Z28PwaDiagnostics;
+const messageKeys = Object.keys(messages.fr).sort();
+for (const locale of ["ar", "en"]) assert.deepEqual(Object.keys(messages[locale]).sort(), messageKeys, `PWA message keys must be complete for ${locale}`);
 const cache = version => `zodiaque-28-lettres-${version}`;
 assert.ok(compareCacheVersions(cache("1.5.9"), cache("1.5.21")) < 0, "1.5.21 must sort newer than 1.5.9 numerically");
 assert.ok(compareCacheVersions(cache("1.5.23"), cache("1.5.21")) > 0);
