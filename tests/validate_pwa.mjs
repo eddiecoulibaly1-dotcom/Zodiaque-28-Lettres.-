@@ -43,20 +43,24 @@ if(missing.length)throw new Error("Fichiers cache manquants: "+missing.join(", "
 if(!fs.existsSync("vendor/astronomy/astronomy.browser.min.js"))throw new Error("Le runtime astronomique doit être préparé avant validation.");
 
 // Static HTML resource references must be covered by the offline precache.
-const siteOrigin = "https://z28.test/";
+const siteOrigin = "https://z28.test";
+const siteBase = new URL("/deployment-base/", siteOrigin);
 const precacheSet = new Set(cached);
 function localResourcePath(reference, baseFile = "") {
   if (/^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i.test(reference)) return null;
-  if (reference.startsWith("/")) throw new Error("PWA resource paths must be relative to the deployment base: " + reference);
-  if (reference.split(/[?#]/, 1)[0].split("/").includes("..")) throw new Error("PWA resource paths must not escape the deployment base: " + reference);
-  const base = baseFile ? new URL(baseFile, siteOrigin) : new URL(siteOrigin);
+  const base = baseFile ? new URL(baseFile, siteBase) : siteBase;
   const resolved = new URL(reference, base);
-  if (resolved.origin !== siteOrigin.slice(0, -1)) return null;
-  const pathname = resolved.pathname.replace(/^\/+/, "");
+  if (resolved.origin !== siteOrigin) return null;
+  if (!resolved.pathname.startsWith(siteBase.pathname)) throw new Error("PWA resource path escapes the deployment base: " + reference);
+  const pathname = resolved.pathname.slice(siteBase.pathname.length);
   return pathname ? "./" + pathname + resolved.search : "./";
 }
-const resourceTags = [...index.matchAll(/<(script|link)\b([^>]*)>/gi)];
-const getAttr = (attrs, name) => attrs.match(new RegExp("\\b" + name + "\\s*=\\s*[\\"']([^\\"']+)[\\"']", "i"))?.[1] ?? null;
+const resourceTags = [...index.matchAll(/<(script|link)\\b([^>]*)>/gi)];
+const getAttr = (attrs, name) => {
+  const match = [...attrs.matchAll(/([a-z][\\w-]*)\\s*=\\s*(?:"([^"]*)"|'([^']*)')/gi)]
+    .find(item => item[1].toLowerCase() === name.toLowerCase());
+  return match ? (match[2] ?? match[3]) : null;
+};
 const htmlResources = new Set();
 const scriptPaths = [];
 const cssPaths = [];
