@@ -20,7 +20,9 @@ assert.ok(localisation.includes('$("#z28Apply").onclick=applyToProfile'),"Le bou
 const validation=fs.readFileSync(new URL("profil_natal_validation.js",root),"utf8");
 function makeRuntime(shared){
   class Element{
-    constructor(id){this.id=id;this.value="";this.textContent="";this.innerHTML="";this.listeners={};this.attributes={};this.dataset={};this.hidden=false;}
+    constructor(id){this.id=id;this._value="";this.textContent="";this.innerHTML="";this.listeners={};this.attributes={};this.dataset={};this.hidden=false;}
+    get value(){return this._value;}
+    set value(v){this._value=String(v??"");}
     closest(){return null;}
     addEventListener(type,fn){(this.listeners[type]??=[]).push(fn);}
     dispatchEvent(event){event.target=this;for(const fn of this.listeners[event.type]||[])fn.call(this,event);return true;}
@@ -62,16 +64,18 @@ async function verifyApplyFlow(shared){
   assert.equal(get("#z28City").value,"Abidjan");
   assert.equal(get("#z28Country").value,"Côte d’Ivoire");
   assert.equal(get("#z28Timezone").value,"Africa/Abidjan");
-  assert.equal(get("#z28Lat").value,abidjan.latitude);
-  assert.equal(get("#z28Lon").value,abidjan.longitude);
-  assert.equal(get("#z28Elev").value,abidjan.elevation_m);
-  assert.equal(get("#pOffset").value,0,"Le fuseau Abidjan doit être synchronisé.");
-  const saved=context.Z28Location.applyToProfile();
+  assert.equal(get("#z28Lat").value,String(abidjan.latitude));
+  assert.equal(get("#z28Lon").value,String(abidjan.longitude));
+  assert.equal(get("#z28Elev").value,String(abidjan.elevation_m));
+  assert.equal(get("#pOffset").value,"0","Le fuseau Abidjan doit être synchronisé.");
+  const click=()=>get("#z28Apply").onclick();
+  assert.equal(typeof get("#z28Apply").onclick,"function","Le bouton Apply doit avoir son handler runtime.");
+  const saved=click();
   assert.ok(saved,"Le transfert catalogue → profil doit réussir.");
-  assert.equal(get("#pLat").value,abidjan.latitude);
-  assert.equal(get("#pLon").value,abidjan.longitude);
-  assert.equal(get("#pElev").value,abidjan.elevation_m);
-  assert.equal(get("#pOffset").value,0);
+  assert.equal(get("#pLat").value,String(abidjan.latitude));
+  assert.equal(get("#pLon").value,String(abidjan.longitude));
+  assert.equal(get("#pElev").value,String(abidjan.elevation_m));
+  assert.equal(get("#pOffset").value,"0");
   assert.equal(get("#z28LocationStatus").textContent,"Localisation enregistrée sur cet appareil.");
   const stored=JSON.parse(storage.get("z28_location_v1"));
   assert.deepEqual({city:stored.city,country:stored.country,timezone:stored.timezone,lat:stored.lat,lon:stored.lon,elev:stored.elev,offset:stored.offset},{city:"Abidjan",country:"Côte d’Ivoire",timezone:"Africa/Abidjan",lat:abidjan.latitude,lon:abidjan.longitude,elev:abidjan.elevation_m,offset:0});
@@ -79,7 +83,7 @@ async function verifyApplyFlow(shared){
   get("#pLat").value="91";get("#pLon").value="88";
   get("#z28Lat").value="";get("#z28Lon").value="0";
   const writesBefore=r.writes;
-  assert.equal(context.Z28Location.applyToProfile(),null,"Latitude vide doit être refusée sans exception hors UI.");
+  assert.equal(click(),null,"Latitude vide doit être refusée sans exception hors UI.");
   assert.match(get("#z28LocationStatus").textContent,/Latitude obligatoire/i);
   assert.equal(get("#pLat").value,"91","Un échec ne doit pas modifier le profil.");
   assert.equal(r.writes,writesBefore,"Un échec ne doit pas sauvegarder.");
@@ -118,7 +122,7 @@ async function verifyApplyFlow(shared){
   get("#pBirth").value="2026-01-15T12:00";
   const zero=context.Z28Location.applyToProfile();
   assert.ok(zero,"Zéros explicitement saisis doivent rester valides.");
-  assert.equal(get("#pLat").value,0);assert.equal(get("#pLon").value,0);assert.equal(get("#pElev").value,0);
+  assert.equal(get("#pLat").value,"0");assert.equal(get("#pLon").value,"0");assert.equal(get("#pElev").value,"0");
 }
 for(const shared of [true,false]){
   const location=makeRuntime(shared).context.Z28Location;
