@@ -17,4 +17,5 @@ for (const locale of ["fr", "ar", "en"]) {
 }
 if (!ui.includes('languageSelect.addEventListener("change"') || !ui.includes("refreshCardLabels")) throw new Error("Le panneau PWA doit actualiser ses libellés lors du changement de langue.");
 for (const id of ["pwaReadinessTitle", "pwaReadinessDescription", "pwaInstallButton", "pwaCheckButton", "pwaMissingSummary", "pwaInstallInstructions"]) if (!ui.includes(id)) throw new Error("Panneau PWA localisable : élément absent " + id);
-console.log("OK — diagnostic PWA FR/AR/EN, mise à jour locale et menu mobile accessible validés.");
+for (const token of ["matchMedia?.(\"(display-mode: standalone)\")", "navigator.standalone===true", "installedLabel", "installedInstructions", "installButton.disabled=installed", "installedEventReceived = true"]) if (!ui.includes(token)) throw new Error("État installé PWA absent : "+token);
+console.log("OK — diagnostic PWA FR/AR/EN, détection installed/standalone et menu mobile accessible validés.");
