@@ -6,7 +6,8 @@
 - **Tests :** tests de rapport complet, total attendu différent, expectedTotal absent, rapport absent/périmé, cache partiel et échec de ressources. Validation statique d’égalité des inventaires et absence de doublons. Fixture runtime cache précédent 1.5.33.
 - **Fichiers :** `pwa.js`, `tests/validate_pwa_cache_selection.mjs`, `tests/validate_pwa.mjs`, `tests/validate_sw_offline_runtime.mjs`, `VERSION`, `package.json`, `FINAL_MANIFEST.json`, `index.html`, `sw.js`, `README.md`.
 - **Version/cache :** 1.5.34; cache précédent 1.5.33.
-- **CI :** en attente de PR. Tests local complet non exécuté (pas de clone runtime/NPM dans cette exécution); aucune validation ne sera déclarée avant CI. Aucun test contourné.
-- **Déploiement :** aucun sur main; Preview à vérifier après PR/CI.
-- **Risques :** l’audit est statique/runtime VM; Android physique, mode avion et pages offline restent à confirmer. Une installation plus ancienne doit recevoir la nouvelle version en ligne.
-- **Prochaine priorité :** CI complète + Preview READY; ensuite parcours Chrome Android réel (installation, fermeture forcée, mode avion et modules principaux).
+- **CI :** Quality Gate run #167 **SUCCESS** et Validate run #208 **SUCCESS**; toutes les étapes, dont installation, runtime Astronomy Engine et `npm run validate`, sont réussies. Aucun test contourné. La validation complète a été exécutée par CI (pas de clone local complet dans cet environnement).
+- **Preview :** Vercel Preview **READY**, commit `93f22b2a69b5df27aa0af07743510f40ae2a2a09`; URL `https://zodiaque-28-lettres-preview-4ib2by8ps-eddiecoulibaly1-dotcom.vercel.app`.
+- **PR :** #9 ouverte, CI validée; merge à effectuer après vérification du head et de la Preview. Main n’a pas été modifiée dans ce chantier.
+- **Risques :** audit statique/runtime VM; Android physique, mode avion et pages offline restent à confirmer. Une installation plus ancienne doit recevoir la nouvelle version en ligne.
+- **Prochaine priorité :** finaliser la PR #9 et vérifier le déploiement main; ensuite parcours Chrome Android réel (installation, fermeture forcée, mode avion et modules principaux).
