@@ -20,7 +20,8 @@ if(!sw.includes("new Request(reportUrl)")||!sw.includes("currentCache.match(new 
 if(!sw.includes("if (failed.length)")||!sw.includes("Mise à jour partielle")||!sw.includes("await self.skipWaiting()"))throw new Error("Le cache partiel doit rester en attente.");
 if(!sw.includes("const complete = Boolean(report && Array.isArray(report.failed) && report.failed.length === 0)")||!sw.includes("caches.delete(key)"))throw new Error("L'ancien cache ne peut être supprimé qu'après validation complète.");
 if(!pwa.includes('new URL("./", document.baseURI).href')||!pwa.includes('"./pwa.js"'))throw new Error("Le diagnostic PWA doit utiliser les URL du site et vérifier son script.");
-if(!pwa.includes("Ressources manquantes")||!pwa.includes("Cache incomplet")||!pwa.includes("cache précédent est conservé"))throw new Error("Le diagnostic doit signaler les ressources manquantes et le cache précédent.");
+if(!pwa.includes("Ressources manquantes")||!pwa.includes("Cache incomplet")||!pwa.includes("Cache non certifié"))throw new Error("Le diagnostic doit signaler les ressources manquantes, les caches incomplets et les rapports non certifiés.");
+if(!pwa.includes("isCacheReportComplete")||!pwa.includes("Cache non certifié")||!pwa.includes("diagnoseCache"))throw new Error("Le diagnostic hors connexion doit refuser un rapport absent, périmé ou incohérent.");
 const parse=(source,marker)=>{const start=source.indexOf(marker);if(start<0)throw new Error("Liste de cache absente: "+marker);const tail=source.slice(start),body=tail.slice(tail.indexOf("[")+1,tail.indexOf("]"));return [...body.matchAll(/"([^"]+)"/g)].map(m=>m[1]);};
 const cached=parse(sw,"const ASSETS"),checked=parse(pwa,"const REQUIRED");
 for(const path of checked)if(!cached.includes(path))throw new Error("Ressource de diagnostic non précachée: "+path);

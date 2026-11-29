@@ -34,7 +34,35 @@
     return [...names].filter(name => parseCacheVersion(name)).sort(compareCacheVersions).at(-1) || null;
   }
 
-  window.Z28PwaDiagnostics = { compareCacheVersions, selectLatestCacheName };
+
+  function isCacheReportComplete(report, cacheName) {
+    return Boolean(report && typeof report === "object" &&
+      report.version === cacheName &&
+      Number.isInteger(report.total) && report.total > 0 &&
+      Number.isInteger(report.cached) && report.cached === report.total &&
+      Array.isArray(report.failed) && report.failed.length === 0);
+  }
+
+  function diagnoseCache({ missingRequired = [], report, cacheName, requiredTotal = missingRequired.length } = {}) {
+    const reportedFailures = Array.isArray(report?.failed)
+      ? report.failed.filter(path => typeof path === "string")
+      : [];
+    const missing = [...new Set([...missingRequired, ...reportedFailures])];
+    const reportComplete = isCacheReportComplete(report, cacheName);
+    const verified = missing.length === 0 && reportComplete;
+    let message;
+    if (missing.length) {
+      message = `Cache incomplet : ${Math.max(0, requiredTotal - missingRequired.length)}/${requiredTotal} ressources essentielles présentes (cache ${cacheName}). Les éléments manquants sont listés ci-dessous.`;
+      if (!reportComplete) message += " Le rapport du service worker est absent, invalide ou signale une mise à jour partielle.";
+    } else if (!reportComplete) {
+      message = `Cache non certifié : le rapport du service worker est absent, périmé ou incohérent (cache ${cacheName}). Les ressources essentielles répondent, mais la complétude du cache n'est pas confirmée.`;
+    } else {
+      message = `Cache vérifié : ${requiredTotal}/${requiredTotal} ressources essentielles présentes (cache ${cacheName}). Pour confirmer le fonctionnement réel, activez le mode avion puis fermez et rouvrez l’application.`;
+    }
+    return { missing, reportComplete, verified, message };
+  }
+
+  window.Z28PwaDiagnostics = { compareCacheVersions, selectLatestCacheName, isCacheReportComplete, diagnoseCache };
 
   const $ = selector => document.querySelector(selector);
   const localUrl = path => new URL(path, document.baseURI).href;
@@ -99,27 +127,22 @@
         path,
         ok: Boolean(await cache.match(localUrl(path)))
       })));
-      const missing = results.filter(item => !item.ok).map(item => item.path);
-      const details = $("#pwaMissingDetails");
-      const list = $("#pwaMissingList");
-      if (list) list.innerHTML = missing.map(path => `<li><code>${path.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}</code></li>`).join("");
-      if (details) details.hidden = missing.length === 0;
+      const missingRequired = results.filter(item => !item.ok).map(item => item.path);
 
       let report = null;
       const reportResponse = await cache.match(localUrl("./__z28_cache_report__.json"));
       if (reportResponse) {
         try { report = await reportResponse.json(); } catch {}
       }
-      if (missing.length) {
-        const waiting = report?.failed?.length
-          ? " La mise à jour est en attente et le cache précédent est conservé."
-          : "";
-        status.textContent = `Cache incomplet : ${results.length - missing.length}/${results.length} ressources essentielles présentes (cache ${cacheName}). Les éléments manquants sont listés ci-dessous.${waiting}`;
-      } else if (report?.failed?.length) {
-        status.textContent = `Les ${results.length} ressources essentielles sont présentes, mais le rapport du service worker signale ${report.failed.length} autre(s) ressource(s) non mises en cache. Le cache précédent est conservé.`;
-      } else {
-        status.textContent = `Cache vérifié : ${results.length}/${results.length} ressources essentielles présentes (cache ${cacheName}). Pour confirmer le fonctionnement réel, activez le mode avion puis fermez et rouvrez l’application.`;
-      }
+      const diagnostic = diagnoseCache({ missingRequired, report, cacheName, requiredTotal: results.length });
+      const details = $("#pwaMissingDetails");
+      const list = $("#pwaMissingList");
+      const detailEntries = [...diagnostic.missing];
+      if (!diagnostic.reportComplete) detailEntries.push("Rapport du cache absent, périmé ou incohérent : complétude non certifiée.");
+      const escapeHtml = value => String(value).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+      if (list) list.innerHTML = detailEntries.map(path => `<li><code>${escapeHtml(path)}</code></li>`).join("");
+      if (details) details.hidden = diagnostic.verified;
+      status.textContent = diagnostic.message;
     } catch (error) {
       status.textContent = "Impossible de vérifier le cache local : " + (error?.message || "erreur inconnue") + ".";
     }

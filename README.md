@@ -4,7 +4,7 @@ Application fondée sur le référentiel **Abjad Maghrébin**, les 28 lettres ar
 
 ## État actuel
 
-**Version 1.5.32 — PWA Android avec icônes PNG 192/512 (512 maskable), mises à jour offline sûres qui préservent le cache précédent en cas d'échec, rapport de cache conforme à l'API Cache, diagnostic PWA, menu mobile accessible FR/AR/EN, calculs astronomiques renforcés, gestion IANA/DST, thème natal, validation stricte des coordonnées obligatoires, transfert catalogue→profil runtime avec erreurs affichées, confirmation des profils anciens et recherche locale de lieux et affichage UTC exact en heures/minutes (sans arrondi décimal), y compris dans le profil natal.**
+**Version 1.5.33 — PWA Android avec icônes PNG 192/512 (512 maskable), mises à jour offline sûres qui préservent le cache précédent en cas d'échec, rapport de cache conforme à l'API Cache, diagnostic PWA, menu mobile accessible FR/AR/EN, calculs astronomiques renforcés, gestion IANA/DST, thème natal, validation stricte des coordonnées obligatoires, transfert catalogue→profil runtime avec erreurs affichées, confirmation des profils anciens et recherche locale de lieux et affichage UTC exact en heures/minutes (sans arrondi décimal), y compris dans le profil natal.**
 
 Le dépôt contient notamment :
 
@@ -71,3 +71,8 @@ Les interprétations astrologiques sont présentées comme **traditionnelles/sym
 ## Correspondance traditionnelle
 
 La rubrique « Correspondance traditionnelle » est navigable au clavier et défilable horizontalement sur mobile. Elle affiche désormais la table configurée par l'utilisateur (28 lignes et 9 colonnes), conservée dans `referentiel/correspondances_traditionnelles.json` sous `traditional_table_rows`. Les champs sont des données traditionnelles/configurées, symboliques et non scientifiques, et restent séparés des calculs astronomiques.
+
+
+### 1.5.33 — Vérification stricte de la complétude offline
+
+Le diagnostic PWA ne marque plus le cache comme « vérifié » uniquement parce que les ressources essentielles répondent. Il exige aussi un rapport Service Worker présent, associé à la version du cache, avec un total/cache cohérent et zéro ressource en échec. Un rapport absent, périmé, incohérent ou partiel est signalé comme non certifié/incomplet, et les chemins manquants remontent dans le diagnostic. Les tests runtime couvrent ces cas.
