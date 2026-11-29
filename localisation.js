@@ -44,6 +44,33 @@
     const zone=$("#z28Timezone")?.value?.trim(),local=$("#pBirth")?.value||"",out=$("#z28UtcOffset"); if(!zone||!local){if(out)out.textContent="";return;}
     try{const instant=resolveCivil(local,zone);if(!Number.isFinite(instant.getTime()))throw Error(t("tzInvalid"));const off=offsetFor(instant,zone);if($("#pOffset"))$("#pOffset").value=off;if(out)out.textContent=`${t("utc")} : ${formatUtcOffset(off)}`;}catch(e){if(out)out.textContent=e.message;}
   }
+  function applyToProfile(){
+    const status=$("#z28LocationStatus");
+    try{
+      const {lat,lon}=parseCoordinates($("#z28Lat")?.value,$("#z28Lon")?.value);
+      const elev=parseElevation($("#z28Elev")?.value);
+      const timezone=$("#z28Timezone")?.value?.trim()||"";
+      const local=$("#pBirth")?.value||"";
+      if(!validTZ(timezone))throw Error(t("tzInvalid"));
+      let offset=0;
+      if(local){
+        const instant=resolveCivil(local,timezone);
+        if(!Number.isFinite(instant.getTime()))throw Error(t("tzInvalid"));
+        offset=offsetFor(instant,timezone);
+      }
+      $("#pLat").value=lat;$("#pLon").value=lon;$("#pElev").value=elev;$("#pOffset").value=offset;
+      const value={city:$("#z28City")?.value?.trim()||"",country:$("#z28Country")?.value?.trim()||"",timezone,lat,lon,elev,offset,updatedAt:new Date().toISOString()};
+      save(value);
+      if(status)status.textContent=t("saved");
+      if($("#pStatus"))$("#pStatus").textContent=t("profileSync");
+      return value;
+    }catch(error){
+      const message=error?.message||t("needCoords");
+      if(status)status.textContent=message;
+      if($("#pStatus"))$("#pStatus").textContent=message;
+      return null;
+    }
+  }
   function render(){
     const root=$("#app"); if(!root||!$("#pLat"))return;
     if($("#z28LocationPanel"))return;
@@ -58,18 +85,12 @@
       navigator.geolocation.getCurrentPosition(pos=>{ $("#z28Lat").value=pos.coords.latitude.toFixed(6); $("#z28Lon").value=pos.coords.longitude.toFixed(6); $("#z28Elev").value=Number.isFinite(pos.coords.altitude)?Math.max(0,Math.round(pos.coords.altitude)):0; const zone=Intl.DateTimeFormat().resolvedOptions().timeZone; if(zone)$("#z28Timezone").value=zone; updateOffset(); $("#z28LocationStatus").textContent=t("saved"); },()=>{$("#z28LocationStatus").textContent=t("geoDenied");},{enableHighAccuracy:false,maximumAge:300000,timeout:10000});
     };
     $("#z28Timezone").addEventListener("input",updateOffset); $("#pBirth")?.addEventListener("change",updateOffset);
-    $("#z28Apply").onclick=()=>{
-      const {lat,lon}=parseCoordinates($("#z28Lat").value,$("#z28Lon").value),elev=parseElevation($("#z28Elev").value),timezone=$("#z28Timezone").value.trim(),local=$("#pBirth")?.value||"";
-      if(!validTZ(timezone)){$("#z28LocationStatus").textContent=t("tzInvalid");return;}
-      let offset=0;if(local){const instant=resolveCivil(local,timezone);if(!Number.isFinite(instant.getTime())){$("#z28LocationStatus").textContent=t("tzInvalid");return;}offset=offsetFor(instant,timezone);}
-      $("#pLat").value=lat;$("#pLon").value=lon;$("#pElev").value=Math.max(0,elev);$("#pOffset").value=offset;
-      const value={city:$("#z28City").value.trim(),country:$("#z28Country").value.trim(),timezone,lat,lon,elev:Math.max(0,elev),offset,updatedAt:new Date().toISOString()}; save(value); $("#z28LocationStatus").textContent=t("saved"); if($("#pStatus"))$("#pStatus").textContent=t("profileSync");
-    };
+    $("#z28Apply").onclick=applyToProfile;
     updateOffset();
   }
   function refresh(){if($("#pLat"))render();}
   const observer=new MutationObserver(refresh);
   document.addEventListener("DOMContentLoaded",()=>{const root=$("#app");if(root)observer.observe(root,{childList:true,subtree:true});setTimeout(refresh,0);});
   window.addEventListener("z28:languagechange",()=>{const p=$("#z28LocationPanel");if(p){p.remove();render();}});
-  window.Z28Location={load,offsetFor,formatUtcOffset,parseCoordinates,parseElevation,render};
+  window.Z28Location={load,offsetFor,formatUtcOffset,parseCoordinates,parseElevation,applyToProfile,updateOffset,render};
 })();
