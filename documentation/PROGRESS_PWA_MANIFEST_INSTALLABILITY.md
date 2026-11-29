@@ -3,10 +3,10 @@
 Date: 2026-11-29
 
 ## Repository state reviewed
-- Default branch: `main`; latest verified commit before this task: `4a0a745170f28846b4abb40b643d4916d1465c67`.
-- App version: `1.5.38`; no open issues.
-- Open PR #1 is the Firebase account/profile draft and remains untouched.
-- Vercel combined status on main was successful. The GitHub Actions run wrapper returned no runs for the PR head or main (it exposes PR-triggered runs only); this is not treated as a CI pass.
+- Default branch: `main`; base commit: `4a0a745170f28846b4abb40b643d4916d1465c67`.
+- App version remains `1.5.38`; no open issues.
+- PR #1 Firebase account/profile draft remains untouched.
+- PR #15 was squash-merged after both required PR workflows passed.
 
 ## Priority and work
 Continued the Android/PWA installability audit. Existing manifest already had relative identity/scope/start URL, standalone display, PNG 192/512 icons and 512 maskable purpose. The existing PWA test verified several values but did not guard all install-critical metadata.
@@ -26,14 +26,18 @@ No application runtime, assets, manifest values, version, cache inventory, backe
 
 ## Files
 - `tests/validate_pwa.mjs`: stronger installability regression guard.
-- This note: task, validation and limits.
+- `documentation/PROGRESS_PWA_MANIFEST_INSTALLABILITY.md`: this audit and results.
 
 ## Validation
-- Local clone attempt failed: `git clone` could not resolve `github.com` (DNS). No local test results are claimed.
-- GitHub Actions run listing returned empty for both the code commit and PR head; only the Vercel check was available. CI therefore remains unverified, and PR #15 is intentionally not merged.
-- Vercel status for code commit `db8901978b9c79f2c4c19051454f84ca3fbbc5ae` was SUCCESS. The latest branch-head deployment for `2575b21841b652e12a0064f5af005c2dc6b881b3` is now READY, verified via Vercel deployment lookup: `https://zodiaque-28-lettres-preview-1ju69l96e-eddiecoulibaly1-dotcom.vercel.app`.
-- GitHub Pages is not deployed for this unmerged branch and its post-merge status cannot be checked yet.
+- Local clone attempt failed: `git clone` could not resolve `github.com` (DNS); no local full validation is claimed.
+- Isolated `node --check` of the full updated test source: SUCCESS.
+- Synthetic manifest assertions: SUCCESS; valid relative icon paths (with or without `./`) accepted, absolute paths and URL schemes rejected.
+- GitHub Actions PR runs on head `93e1620d644edceb967cb3f66c98d892cbc7fbae`: Validate run **#232 SUCCESS** and Quality Gate **#191 SUCCESS**. Both jobs completed setup, dependency installation, Astronomy Engine preparation and the full `npm run validate` step successfully.
+- PR #15 was squash-merged; main commit `96a7c5c2906cd62ec14bdf92647ad93ebdd2794f`.
+- Vercel Preview READY on PR head: `https://zodiaque-28-lettres-preview-1ju69l96e-eddiecoulibaly1-dotcom.vercel.app`.
+- Vercel main deployment READY for merge commit `96a7c5c2906cd62ec14bdf92647ad93ebdd2794f`: `https://zodiaque-28-lettres-preview-qis3l9jpi-eddiecoulibaly1-dotcom.vercel.app`; aliases include `https://zodiaque-28-lettres-preview.vercel.app`.
+- GitHub Pages post-merge deployment is not confirmed through available tools. Visual inspection of Vercel/Pages in a browser was unavailable.
 
 ## Risks / next
 - Static manifest tests cannot prove Chrome Android's install prompt, launcher crop, standalone launch, forced-close relaunch or offline behavior on a physical device.
-- Next priority: recover CI visibility and verify the Preview status, then run Android/Chrome installability and offline navigation/primary-module tests. Keep PR #15 open until required CI is green.
+- Next priority: Android/Chrome installability and real offline navigation/primary-module tests, then confirm GitHub Pages deployment. No device test is claimed.
