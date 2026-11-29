@@ -4,6 +4,8 @@ const workflow = fs.readFileSync(".github/workflows/android-apk.yml", "utf8");
 const validator = fs.readFileSync("scripts/validate-android-apk.mjs", "utf8");
 const pkg = JSON.parse(fs.readFileSync("package.json", "utf8"));
 assert.ok(workflow.includes("node scripts/validate-android-apk.mjs android/app/build/outputs/apk/debug/app-debug.apk"), "Android workflow must validate the assembled APK before uploading");
+assert.ok(workflow.includes("  pull_request:"), "Android workflow must run on pull requests");
+for (const path of ["package.json", "scripts/validate-android-apk.mjs", "tests/validate_android_apk_validator.mjs"]) assert.ok(workflow.includes(path), `Android PR/push path filters must include ${path}`);
 assert.ok(workflow.indexOf("Validate assembled APK") < workflow.indexOf("Upload APK artifact"), "APK integrity check must precede artifact upload");
 assert.ok(validator.includes('unzip(["-tq", apkPath]'), "Validator must test archive integrity");
 for (const token of ["AndroidManifest.xml", "classes.dex", "assets/capacitor.config.json", "assets/public/manifest.webmanifest", "const ASSETS", "icon-192.png", "icon-512.png", "referentiel/"]) assert.ok(validator.includes(token), `APK validator coverage missing ${token}`);
