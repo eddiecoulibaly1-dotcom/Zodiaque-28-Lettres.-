@@ -32,7 +32,10 @@ Strengthen PWA offline-integrity checks against the actual static dependency gra
 - Both workflows ran the complete `npm run validate`; their logs contain the new dependency-graph success message.
 - PR #17 merged: [pull request](https://github.com/eddiecoulibaly1-dotcom/Zodiaque-28-Lettres.-/pull/17), merge SHA `4ff7a7be2ca603c62f0e74d22e0ef50789bab1e5`.
 - Vercel Preview for the PR head: READY — https://zodiaque-28-lettres-preview-nm1vpdsoy-eddiecoulibaly1-dotcom.vercel.app (commit `5ea14fdd`).
-- Post-merge main Validate #241, Quality Gate #200, GitHub Pages #142 and Pages build #303 were observed in progress at the time of this documentation update; final post-merge confirmation is pending.
+- Post-merge main code commit `4ff7a7be`: Validate #241 SUCCESS ([run](https://github.com/eddiecoulibaly1-dotcom/Zodiaque-28-Lettres.-/actions/runs/46250300948)), Quality Gate #200 SUCCESS ([run](https://github.com/eddiecoulibaly1-dotcom/Zodiaque-28-Lettres.-/actions/runs/46250300970)); the initial Pages runs #142/#303 were cancelled by the following documentation push.
+- Latest main documentation commit `7fcdcdf0`: Validate #242 SUCCESS ([run](https://github.com/eddiecoulibaly1-dotcom/Zodiaque-28-Lettres.-/actions/runs/46250332454)), Quality Gate #201 SUCCESS ([run](https://github.com/eddiecoulibaly1-dotcom/Zodiaque-28-Lettres.-/actions/runs/46250332366)), custom Pages deploy #143 SUCCESS ([run](https://github.com/eddiecoulibaly1-dotcom/Zodiaque-28-Lettres.-/actions/runs/46250332334)), and GitHub Pages build/deploy #304 SUCCESS ([run](https://github.com/eddiecoulibaly1-dotcom/Zodiaque-28-Lettres.-/actions/runs/46250332175)).
+- Vercel main deployment for `7fcdcdf0` is READY: https://zodiaque-28-lettres-preview-am8vuutcz-eddiecoulibaly1-dotcom.vercel.app.
+- GitHub Pages deployment status is SUCCESS, but direct browser inspection of the URL was unavailable; no visual validation is claimed.
 - Full local clone/test is not claimed because the GitHub clone/DNS route is unavailable in this environment; GitHub Actions provides the full validation evidence.
 
 ## Scope and risks
