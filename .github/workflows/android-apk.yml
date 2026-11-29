@@ -25,9 +25,39 @@ on:
       - "referentiel/**"
       - "vendor/**"
       - "capacitor.config.json"
+      - "package.json"
       - "scripts/build-android-web.mjs"
+      - "scripts/validate-android-apk.mjs"
+      - "tests/validate_android_apk_validator.mjs"
       - ".github/workflows/android-apk.yml"
-
+  pull_request:
+    branches: [main]
+    paths:
+      - "app.js"
+      - "index.html"
+      - "styles.css"
+      - "manifest.webmanifest"
+      - "sw.js"
+      - "i18n.js"
+      - "timezone.js"
+      - "astronomy.js"
+      - "profil*.js"
+      - "abjad*.js"
+      - "localisation*.js"
+      - "module_lunaire_unifie.js"
+      - "application_ui.js"
+      - "astronomie_diagnostics.js"
+      - "theme_synthese.js"
+      - "pwa.js"
+      - "icons/**"
+      - "referentiel/**"
+      - "vendor/**"
+      - "capacitor.config.json"
+      - "package.json"
+      - "scripts/build-android-web.mjs"
+      - "scripts/validate-android-apk.mjs"
+      - "tests/validate_android_apk_validator.mjs"
+      - ".github/workflows/android-apk.yml"
 permissions:
   contents: read
 
