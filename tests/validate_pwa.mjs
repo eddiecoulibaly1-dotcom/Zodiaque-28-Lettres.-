@@ -98,7 +98,7 @@ const scannedStyles = new Set();
 function scanStyles(path) {
   if (scannedStyles.has(path)) return;
   scannedStyles.add(path);
-  const sourcePath = path.replace(/^\.\//, "").split("?")[0];
+  const sourcePath = path.replace(/^\.\//, "").split(/[?#]/, 1)[0];
   if (!fs.existsSync(sourcePath)) throw new Error("Local stylesheet reference missing: " + path);
   const source = fs.readFileSync(sourcePath, "utf8");
   const references = [
