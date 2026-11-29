@@ -7,8 +7,17 @@ if(!index.includes('<link rel="apple-touch-icon" href="./icons/icon-192.png">'))
 if(!sw.includes('"./icons/icon-192.png"'))throw new Error("L’icône Apple touch doit rester précachée hors connexion.");
 if(manifest.start_url!=="./"||manifest.scope!=="./"||manifest.id!=="./")throw new Error("L'identité et le périmètre PWA doivent être stables.");
 if(manifest.lang!=="fr"||manifest.dir!=="ltr")throw new Error("Les métadonnées linguistiques PWA doivent être explicites.");
+for(const [field,label] of [["name","name"],["short_name","short_name"],["description","description"]])if(typeof manifest[field]!=="string"||!manifest[field].trim())throw new Error(`Le manifeste doit définir ${label} non vide.`);
+if(manifest.display!=="standalone")throw new Error("Le manifeste doit demander le mode standalone pour l'application installée.");
+const color=/^#[0-9a-fA-F]{6}$/;
+if(!color.test(manifest.theme_color)||!color.test(manifest.background_color))throw new Error("theme_color et background_color doivent être des couleurs hexadécimales explicites.");
+const themeMeta=index.match(/<meta name="theme-color" content="([^"]+)">/);
+if(!themeMeta||themeMeta[1]!==manifest.theme_color)throw new Error("La couleur theme-color HTML doit correspondre au manifeste.");
+if(!manifest.start_url.startsWith("./")||!manifest.scope.startsWith("./")||!manifest.id.startsWith("./"))throw new Error("Les URL PWA doivent rester relatives au déploiement.");
+if(!Array.isArray(manifest.icons)||new Set(manifest.icons.map(icon=>icon.src)).size!==manifest.icons.length)throw new Error("Les icônes du manifeste doivent être présentes et sans doublons.");
+for(const icon of manifest.icons)if(typeof icon.src!=="string"||!icon.src.startsWith("./")||!fs.existsSync(icon.src.replace(/^\.\//,"")))throw new Error("Icône manifest absente ou chemin non relatif : "+icon.src);
 const png192=manifest.icons?.find(i=>i.src==="icons/icon-192.png"),png512=manifest.icons?.find(i=>i.src==="icons/icon-512.png");
-if(!png192||png192.sizes!=="192x192"||png192.type!=="image/png"||png192.purpose!=="any"||!png512||png512.sizes!=="512x512"||png512.type!=="image/png"||!png512.purpose.includes("maskable"))throw new Error("Les icônes PNG Android 192 et 512 maskable doivent être déclarées.");
+if(!png192||png192.sizes!=="192x192"||png192.type!=="image/png"||png192.purpose!=="any"||!png512||png512.sizes!=="512x512"||png512.type!=="image/png"||!png512.purpose.split(" ").includes("maskable")||!png512.purpose.split(" ").includes("any"))throw new Error("Les icônes PNG Android 192 et 512 any/maskable doivent être déclarées.");
 for(const [path,size] of [["icons/icon-192.png",192],["icons/icon-512.png",512]]){const b=fs.readFileSync(path);if(!b.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10]))||b.readUInt32BE(16)!==size||b.readUInt32BE(20)!==size)throw new Error(`Icône PNG invalide ou taille incorrecte: ${path}`);}
 if(!manifest.icons?.some(i=>i.src==="icons/icon-192.svg"&&i.sizes==="192x192")||!manifest.icons?.some(i=>i.src==="icons/icon-512.svg"&&i.sizes==="512x512"))throw new Error("Les SVG de repli doivent rester déclarés.");
 if(pkg.version!==version||finalManifest.version!==pkg.version)throw new Error("Les versions package, VERSION et FINAL_MANIFEST doivent être synchronisées.");
@@ -32,4 +41,4 @@ for(const path of ["./icons/icon-192.png","./icons/icon-512.png"])if(!cached.inc
 const missing=cached.filter(path=>path!=="./"&&path!=="./vendor/astronomy/astronomy.browser.min.js").filter(path=>!fs.existsSync(path.replace(/^\.\//,"")));
 if(missing.length)throw new Error("Fichiers cache manquants: "+missing.join(", "));
 if(!fs.existsSync("vendor/astronomy/astronomy.browser.min.js"))throw new Error("Le runtime astronomique doit être préparé avant validation.");
-console.log(`OK — PWA ${pkg.version}, icônes PNG, Cache API conforme et cache précédent préservé lors d'une mise à jour partielle.`);
+console.log(`OK — PWA ${pkg.version}, manifest d’installation complet, icônes PNG, Cache API conforme et cache précédent préservé lors d'une mise à jour partielle.`);
