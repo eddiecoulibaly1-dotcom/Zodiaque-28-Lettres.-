@@ -1,4 +1,4 @@
-const CACHE = "zodiaque-28-lettres-1.5.36";
+const CACHE = "zodiaque-28-lettres-1.5.37";
 const ASSETS = [
   "./", "./index.html", "./styles.css", "./app.js", "./astronomy.js",
   "./profil.js", "./profil_natal_validation.js", "./profil_astronomique.js", "./abjad_normalisation.js", "./profil_abjad.js", "./profil_lunaire.js",
