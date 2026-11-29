@@ -37,6 +37,7 @@ function makeRuntime(shared){
   const elements=new Map();
   const get=s=>{if(!elements.has(s))elements.set(s,new Element(s));return elements.get(s);};
   const rootElement=get("#app");
+  ["#pBirth","#pLat","#pLon","#pElev","#pOffset","#pStatus","#z28City","#z28Country","#z28Timezone","#z28Lat","#z28Lon","#z28Elev","#z28PlaceSearch","#z28PlaceResults","#z28LocationStatus","#z28UtcOffset","#z28Apply","#z28DetectTZ","#z28Geo"].forEach(get);
   rootElement.querySelector=s=>get(s);
   rootElement.prepend=child=>elements.set("#"+child.id,child);
   const panel=new Element("#z28LocationPanel");
