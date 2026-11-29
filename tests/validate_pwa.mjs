@@ -113,4 +113,4 @@ function scanStyles(path) {
   }
 }
 for (const path of cssPaths) scanStyles(path);
-console.log(`OK — PWA ${pkg.version}, manifest d’installation complet, icônes PNG, Cache API conforme et cache précédent préservé lors d'une mise à jour partielle.`);
+console.log(`OK — PWA ${pkg.version}, manifest et graphe de dépendances statiques précachés, icônes PNG, Cache API conforme et cache précédent préservé lors d'une mise à jour partielle.`);
