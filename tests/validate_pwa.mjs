@@ -55,11 +55,11 @@ function localResourcePath(reference, baseFile = "") {
   const pathname = resolved.pathname.slice(siteBase.pathname.length);
   return pathname ? "./" + pathname + resolved.search : "./";
 }
-const resourceTags = [...index.matchAll(/<(script|link)\\b([^>]*)>/gi)];
+const resourceTags = [...index.matchAll(/<(script|link)\b([^>]*)>/gi)];
 const getAttr = (attrs, name) => {
-  const match = [...attrs.matchAll(/([a-z][\\w-]*)\\s*=\\s*(?:"([^"]*)"|'([^']*)')/gi)]
+  const match = [...attrs.matchAll(/([a-zA-Z][a-zA-Z0-9-]*)\s*=\s*("([^"]*)"|'([^']*)')/gi)]
     .find(item => item[1].toLowerCase() === name.toLowerCase());
-  return match ? (match[2] ?? match[3]) : null;
+  return match ? (match[3] ?? match[4]) : null;
 };
 const htmlResources = new Set();
 const scriptPaths = [];
@@ -79,7 +79,7 @@ const scannedScripts = new Set();
 function scanScript(path) {
   if (scannedScripts.has(path)) return;
   scannedScripts.add(path);
-  const sourcePath = path.replace(/^\.\//, "").split("?")[0];
+  const sourcePath = path.replace(/^\.\//, "").split(/[?#]/, 1)[0];
   if (!fs.existsSync(sourcePath)) throw new Error("Local script reference missing: " + path);
   const source = fs.readFileSync(sourcePath, "utf8");
   const references = [
