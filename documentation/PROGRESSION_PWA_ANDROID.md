@@ -354,3 +354,9 @@ Version et cache PWA synchronisés **1.5.32**; fixture runtime Service Worker co
 
 ### Prochaine priorité
 CI Quality Gate et Validate de PR, diagnostique/correction de tout échec puis Preview READY; ensuite validation Android install/offline et test réel du parcours profil.
+
+
+### CI follow-up — corrections d'assertions et harness runtime (PR #7)
+- Run Validate #200 / Quality Gate #159 : échec initial sur le contrat statique de l'API `Z28Location`, qui attendait l'ancienne liste d'exports. Assertion mise à jour pour le handler `applyToProfile` et `updateOffset`.
+- Run Validate #200 après cette correction : les validations précédentes ont passé jusqu'au nouveau test runtime; celui-ci échouait parce que le DOM simulé ne pré-créait pas les champs utilisés par la sélection du catalogue. Le harness initialise maintenant tous les sélecteurs nécessaires et modélise `input.value` comme une chaîne, comme un vrai navigateur.
+- Ces échecs étaient des contrats/fixtures de test, pas des tests supprimés. CI est relancée sur le commit suivant; ne pas fusionner avant Quality Gate et Validate SUCCESS.
