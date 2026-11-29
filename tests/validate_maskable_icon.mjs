@@ -21,7 +21,7 @@ assert.equal(png.readUInt32BE(16), 512, "Maskable PNG width must be 512.");
 assert.equal(png.readUInt32BE(20), 512, "Maskable PNG height must be 512.");
 
 function attributes(source) {
-  return Object.fromEntries([...source.matchAll(/([\\w-]+)=\"([^\"]*)\"/g)].map(match => [match[1], match[2]]));
+  return Object.fromEntries([...source.matchAll(/([\\w-]+)="([^"]*)"/g)].map(match => [match[1], match[2]]));
 }
 const circles = [...svg.matchAll(/<circle\\b([^>]*)\\/>/g)].map(match => attributes(match[1]));
 assert.ok(circles.length >= 2, "The SVG should contain the zodiac circles.");
