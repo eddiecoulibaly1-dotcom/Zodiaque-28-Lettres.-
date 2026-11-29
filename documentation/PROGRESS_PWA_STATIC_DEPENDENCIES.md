@@ -2,32 +2,44 @@
 
 Date: 2026-11-29
 
-## Snapshot
-- Repository: `eddiecoulibaly1-dotcom/Zodiaque-28-Lettres.-`
-- Main baseline: `8a41c5fc1e5b3829419b744f2dfbdf98fe8dc411` (version 1.5.38)
-- Main validation run #238 and Quality Gate #197 succeeded before this task.
-- Open draft PR #1 (Firebase profiles/accounts) remains untouched.
-- No issues are open; Android device validation and real airplane-mode validation remain outstanding.
+## Repository snapshot
+- Main merge commit: `4ff7a7be2ca603c62f0e74d22e0ef50789bab1e5` (PR #17, version 1.5.38).
+- Main baseline before this task: `8a41c5fc1e5b3829419b744f2dfbdf98fe8dc411`.
+- Open draft PR #1 (Firebase accounts/profiles) remains untouched.
+- No actionable issues are open; Android-device install and real airplane-mode validation remain outstanding.
 
-## Task
-Strengthen the PWA offline integrity validation so the offline cache inventory is checked against the actual static dependency graph, not only against the Service Worker and diagnostic inventory lists.
+## Task and change
+Strengthen PWA offline-integrity checks against the actual static dependency graph:
+- `tests/validate_pwa.mjs` extracts local script/link references from `index.html`.
+- Traverses JavaScript static imports and literal dynamic imports.
+- Traverses CSS `@import` and `url()` references.
+- Resolves resources relative to a simulated deployment subpath and rejects paths escaping that scope.
+- Requires local HTML/module/CSS resources to be precached and referenced scripts/styles to exist.
+- External schemes/hosts are not treated as local precache dependencies.
+- Documentation is this file.
 
-## Change
-- Extend `tests/validate_pwa.mjs` to extract local `script src` and `link href` resources from `index.html`.
-- Traverse static JavaScript module imports (including literal dynamic imports) and CSS `@import` / `url()` references.
-- Require every local resource to be relative to the deployment base and included in the precache inventory.
-- Verify referenced scripts and stylesheets exist before recursive inspection.
-- Keep external URLs outside the offline asset graph.
+## Audit findings
+- Service Worker `ASSETS` and diagnostic `REQUIRED` inventories each have 41 entries and are exactly identical.
+- 22 local script/link resources in `index.html` are present in the precache.
+- `app.js` imports `./astronomy.js`; this module is also precached.
+- No external font/import URL was found in `styles.css`.
+- Scanner syntax/regex review found and corrected an early malformed quote-regex before the final CI run.
 
-## Validation
-- The main inventories were audited through the GitHub file API: Service Worker `ASSETS` and PWA diagnostic `REQUIRED` contain exactly 41 entries with no difference.
-- The HTML dependency graph was inspected: all 22 local HTML `script/link` references are present in the cache; `app.js` has one static import, `./astronomy.js`, also cached. No external font/import URL was found in `styles.css`.
-- Full `npm run validate`, syntax checks and CI are required on this branch before merge. No local clone or full local run is claimed.
+## Validation and CI
+- PR #17 head: `5ea14fdd92325128b18f7183522ac16c3272a7ef`.
+- Validate #240: SUCCESS — [run 46250267485](https://github.com/eddiecoulibaly1-dotcom/Zodiaque-28-Lettres.-/actions/runs/46250267485).
+- Quality Gate #199: SUCCESS — [run 46250267528](https://github.com/eddiecoulibaly1-dotcom/Zodiaque-28-Lettres.-/actions/runs/46250267528).
+- Both workflows ran the complete `npm run validate`; their logs contain the new dependency-graph success message.
+- PR #17 merged: [pull request](https://github.com/eddiecoulibaly1-dotcom/Zodiaque-28-Lettres.-/pull/17), merge SHA `4ff7a7be2ca603c62f0e74d22e0ef50789bab1e5`.
+- Vercel Preview for the PR head: READY — https://zodiaque-28-lettres-preview-nm1vpdsoy-eddiecoulibaly1-dotcom.vercel.app (commit `5ea14fdd`).
+- Post-merge main Validate #241, Quality Gate #200, GitHub Pages #142 and Pages build #303 were observed in progress at the time of this documentation update; final post-merge confirmation is pending.
+- Full local clone/test is not claimed because the GitHub clone/DNS route is unavailable in this environment; GitHub Actions provides the full validation evidence.
 
-## Scope / risks
-- Test and documentation only; no application runtime, PWA cache version, assets, manifest, backend, secrets, accounts, paid services, payment or production data changes.
-- Static scanning does not discover resource paths assembled dynamically at runtime; such dependencies still need explicit inventory entries and dedicated tests.
+## Scope and risks
+- Tests/documentation only; application runtime, version/cache, assets, manifest, backend, secrets, accounts, paid services, payments and production data were not changed.
+- Static scanning does not discover dependencies whose URLs are assembled dynamically at runtime; those still need explicit inventory entries and tests.
+- No physical Android device or real airplane-mode session was available.
 
 ## Next priority
-- Android Chrome install/standalone and physical airplane-mode test, unavailable from this automation environment.
-- If no physical device is accessible, continue static/mobile accessibility audits without claiming on-device validation.
+1. Test install/standalone and offline operation on physical Android (including close/reopen in airplane mode).
+2. If no device is available, continue a static/mobile accessibility audit without claiming on-device validation.
