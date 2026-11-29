@@ -81,3 +81,8 @@ Le diagnostic PWA ne marque plus le cache comme « vérifié » uniquement parce
 ### 1.5.35 — validation stricte avant rotation du cache
 
 Le Service Worker ne supprime plus les anciens caches à l’activation sur la seule base d’un tableau `failed` vide. Le rapport doit correspondre exactement à la version du cache actif, à l’inventaire `ASSETS` (total et ressources mises en cache), et contenir une liste d’échecs vide. Le test runtime falsifie successivement le total, le compteur cached, la version et la liste failed, puis vérifie que le cache précédent est conservé. Les tests complets CI restent requis avant fusion.
+
+
+### 1.5.37 — Détection de l'application installée
+
+Le panneau PWA détecte les modes standalone Android/iOS et l'événement `appinstalled`. Lorsqu'elle est déjà installée, l'action d'installation est désactivée et remplacée par un état « Déjà installée » avec des instructions de lancement depuis l'écran d'accueil. Les tests couvrent les trois signaux d'installation.
