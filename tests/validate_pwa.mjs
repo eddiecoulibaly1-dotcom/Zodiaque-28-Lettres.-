@@ -41,4 +41,76 @@ for(const path of ["./icons/icon-192.png","./icons/icon-512.png"])if(!cached.inc
 const missing=cached.filter(path=>path!=="./"&&path!=="./vendor/astronomy/astronomy.browser.min.js").filter(path=>!fs.existsSync(path.replace(/^\.\//,"")));
 if(missing.length)throw new Error("Fichiers cache manquants: "+missing.join(", "));
 if(!fs.existsSync("vendor/astronomy/astronomy.browser.min.js"))throw new Error("Le runtime astronomique doit être préparé avant validation.");
-console.log(`OK — PWA ${pkg.version}, manifest d’installation complet, icônes PNG, Cache API conforme et cache précédent préservé lors d'une mise à jour partielle.`);
+
+// Static HTML resource references must be covered by the offline precache.
+const siteOrigin = "https://z28.test";
+const siteBase = new URL("/deployment-base/", siteOrigin);
+const precacheSet = new Set(cached);
+function localResourcePath(reference, baseFile = "") {
+  if (/^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i.test(reference)) return null;
+  const base = baseFile ? new URL(baseFile, siteBase) : siteBase;
+  const resolved = new URL(reference, base);
+  if (resolved.origin !== siteOrigin) return null;
+  if (!resolved.pathname.startsWith(siteBase.pathname)) throw new Error("PWA resource path escapes the deployment base: " + reference);
+  const pathname = resolved.pathname.slice(siteBase.pathname.length);
+  return pathname ? "./" + pathname + resolved.search : "./";
+}
+const resourceTags = [...index.matchAll(/<(script|link)\b([^>]*)>/gi)];
+const getAttr = (attrs, name) => {
+  const match = [...attrs.matchAll(/([a-zA-Z][a-zA-Z0-9-]*)\s*=\s*("([^"]*)"|'([^']*)')/gi)]
+    .find(item => item[1].toLowerCase() === name.toLowerCase());
+  return match ? (match[3] ?? match[4]) : null;
+};
+const htmlResources = new Set();
+const scriptPaths = [];
+const cssPaths = [];
+for (const [, tagName, attrs] of resourceTags) {
+  const attribute = tagName.toLowerCase() === "script" ? "src" : "href";
+  const value = getAttr(attrs, attribute);
+  if (!value) continue;
+  const local = localResourcePath(value);
+  if (!local) continue;
+  htmlResources.add(local);
+  if (tagName.toLowerCase() === "script" && /\.m?js(?:\?|$)/i.test(local)) scriptPaths.push(local);
+  if (tagName.toLowerCase() === "link" && /\bstylesheet\b/i.test(getAttr(attrs, "rel") || "") && /\.css(?:\?|$)/i.test(local)) cssPaths.push(local);
+}
+for (const path of htmlResources) if (!precacheSet.has(path)) throw new Error("HTML resource is not precached for offline use: " + path);
+const scannedScripts = new Set();
+function scanScript(path) {
+  if (scannedScripts.has(path)) return;
+  scannedScripts.add(path);
+  const sourcePath = path.replace(/^\.\//, "").split(/[?#]/, 1)[0];
+  if (!fs.existsSync(sourcePath)) throw new Error("Local script reference missing: " + path);
+  const source = fs.readFileSync(sourcePath, "utf8");
+  const references = [
+    ...[...source.matchAll(/\bimport\s+(?:[^'"]*?\s+from\s*)?["']([^"']+)["']/g)].map(match => match[1]),
+    ...[...source.matchAll(/\bimport\s*\(\s*["']([^"']+)["']\s*\)/g)].map(match => match[1])
+  ];
+  for (const reference of references) {
+    const local = localResourcePath(reference, path);
+    if (!local) continue;
+    if (!precacheSet.has(local)) throw new Error("JavaScript module import is not precached: " + path + " -> " + local);
+    scanScript(local);
+  }
+}
+for (const path of scriptPaths) scanScript(path);
+const scannedStyles = new Set();
+function scanStyles(path) {
+  if (scannedStyles.has(path)) return;
+  scannedStyles.add(path);
+  const sourcePath = path.replace(/^\.\//, "").split(/[?#]/, 1)[0];
+  if (!fs.existsSync(sourcePath)) throw new Error("Local stylesheet reference missing: " + path);
+  const source = fs.readFileSync(sourcePath, "utf8");
+  const references = [
+    ...[...source.matchAll(/@import\s+(?:url\()?["']?([^)"'\s;]+)["']?\)?\s*;?/gi)].map(match => match[1]),
+    ...[...source.matchAll(/url\(\s*["']?([^)"'\s]+)["']?\s*\)/gi)].map(match => match[1])
+  ];
+  for (const reference of references) {
+    const local = localResourcePath(reference, path);
+    if (!local) continue;
+    if (!precacheSet.has(local)) throw new Error("CSS resource is not precached: " + path + " -> " + local);
+    if (/\.css(?:\?|$)/i.test(local)) scanStyles(local);
+  }
+}
+for (const path of cssPaths) scanStyles(path);
+console.log(`OK — PWA ${pkg.version}, manifest et graphe de dépendances statiques précachés, icônes PNG, Cache API conforme et cache précédent préservé lors d'une mise à jour partielle.`);
