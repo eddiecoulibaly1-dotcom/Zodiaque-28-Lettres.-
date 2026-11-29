@@ -6,7 +6,11 @@
 - **Tests :** test runtime falsifie total, cached, version et failed et contrôle la conservation du cache précédent; validateur statique vérifie les critères d’activation.
 - **Fichiers :** `sw.js`, `tests/validate_sw_offline_runtime.mjs`, `tests/validate_pwa.mjs`, `VERSION`, `package.json`, `FINAL_MANIFEST.json`, `index.html`, `README.md`.
 - **Version/cache :** 1.5.35; cache précédent 1.5.34.
-- **CI :** en attente sur la PR; aucun test contourné. Le clone local n’est pas disponible via l’outil GitHub dans cet environnement.
-- **Déploiement :** en attente des checks PR et Preview.
-- **Risques restant :** Android physique et mode avion réel non testés; le rapport d’activation est généré à l’installation mais ce guard renforce la défense en profondeur.
-- **Prochaine priorité :** poursuivre l’audit installabilité/offline Android; vérifier les checks CI, Preview et Pages avant merge.
+- **CI PR #10 :** `quality` SUCCESS et `validate` SUCCESS sur head `afbcd8794cd6141432ce56027ebf34d18b4c34d2` (03:00:19 UTC); aucun test contourné. Le clone local n’a pas été disponible dans cet environnement.
+- **Fusion :** PR #10 squash-merged; main commit `31651bc417566264e5106c5849db3e165f830eba`.
+- **CI post-merge :** Quality SUCCESS (03:00:41 UTC), Validate SUCCESS (03:00:43 UTC), GitHub Pages Build SUCCESS (03:00:56 UTC), report-build-status SUCCESS (03:01:03 UTC), Pages Deploy SUCCESS (03:01:09 UTC); toutes les checks post-merge sont terminées.
+- **Vercel Preview :** READY sur `afbcd879`; URL `https://zodiaque-28-lettres-preview-aus6qpkxa-eddiecoulibaly1-dotcom.vercel.app`.
+- **Vercel main du projet dédié Preview :** READY sur `31651bc`; URL `https://zodiaque-28-lettres-preview-1jtgvnpri-eddiecoulibaly1-dotcom.vercel.app`. Il s’agit du projet Vercel dédié `zodiaque-28-lettres-preview`, pas du backend de production.
+- **GitHub Pages :** build et déploiement SUCCESS. Vérification navigateur de l’URL Pages non disponible.
+- **Risques restant :** Android physique et mode avion réel non testés; le guard renforce la défense en profondeur.
+- **Prochaine priorité :** audit installabilité/offline Android, tester installation, fermeture/relance, mode avion et modules principaux.
