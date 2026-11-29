@@ -4,7 +4,7 @@ Application fondée sur le référentiel **Abjad Maghrébin**, les 28 lettres ar
 
 ## État actuel
 
-**Version 1.5.37 — PWA Android avec icônes PNG 192/512 (512 maskable), mises à jour offline sûres qui préservent le cache précédent en cas d'échec, rapport de cache conforme à l'API Cache, diagnostic PWA, menu mobile accessible FR/AR/EN, calculs astronomiques renforcés, gestion IANA/DST, thème natal, validation stricte des coordonnées obligatoires, transfert catalogue→profil runtime avec erreurs affichées, confirmation des profils anciens et recherche locale de lieux et affichage UTC exact en heures/minutes (sans arrondi décimal), y compris dans le profil natal.**
+**Version 1.5.38 — PWA Android avec icônes PNG 192/512 (512 maskable), mises à jour offline sûres qui préservent le cache précédent en cas d'échec, rapport de cache conforme à l'API Cache, diagnostic PWA, menu mobile accessible FR/AR/EN, calculs astronomiques renforcés, gestion IANA/DST, thème natal, validation stricte des coordonnées obligatoires, transfert catalogue→profil runtime avec erreurs affichées, confirmation des profils anciens et recherche locale de lieux et affichage UTC exact en heures/minutes (sans arrondi décimal), y compris dans le profil natal.**
 
 Le dépôt contient notamment :
 
@@ -86,3 +86,8 @@ Le Service Worker ne supprime plus les anciens caches à l’activation sur la s
 ### 1.5.37 — Détection de l'application installée
 
 Le panneau PWA détecte les modes standalone Android/iOS et l'événement `appinstalled`. Lorsqu'elle est déjà installée, l'action d'installation est désactivée et remplacée par un état « Déjà installée » avec des instructions de lancement depuis l'écran d'accueil. Les tests couvrent les trois signaux d'installation.
+
+
+### 1.5.38 — Icône iOS pour l’écran d’accueil
+
+L’index HTML déclare maintenant `apple-touch-icon` vers l’icône PNG 192 × 192 existante, en complément du manifest Android. L’asset est déjà précaché; aucun nouvel asset ni changement d’inventaire offline n’est requis. La validation PWA vérifie la déclaration et la présence dans le Service Worker.
