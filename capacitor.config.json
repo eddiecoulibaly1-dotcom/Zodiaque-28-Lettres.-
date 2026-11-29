@@ -1,0 +1,9 @@
+{
+  "appId": "com.zodiaque28.lettres",
+  "appName": "Zodiaque & 28 Lettres",
+  "webDir": "dist",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  }
+}
