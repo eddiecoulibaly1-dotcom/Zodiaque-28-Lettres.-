@@ -6,8 +6,11 @@
 - **Tests :** tests de rapport complet, total attendu différent, expectedTotal absent, rapport absent/périmé, cache partiel et échec de ressources. Validation statique d’égalité des inventaires et absence de doublons. Fixture runtime cache précédent 1.5.33.
 - **Fichiers :** `pwa.js`, `tests/validate_pwa_cache_selection.mjs`, `tests/validate_pwa.mjs`, `tests/validate_sw_offline_runtime.mjs`, `VERSION`, `package.json`, `FINAL_MANIFEST.json`, `index.html`, `sw.js`, `README.md`.
 - **Version/cache :** 1.5.34; cache précédent 1.5.33.
-- **CI :** Quality Gate run #167 **SUCCESS** et Validate run #208 **SUCCESS**; toutes les étapes, dont installation, runtime Astronomy Engine et `npm run validate`, sont réussies. Aucun test contourné. La validation complète a été exécutée par CI (pas de clone local complet dans cet environnement).
-- **Preview :** Vercel Preview **READY**, commit `93f22b2a69b5df27aa0af07743510f40ae2a2a09`; URL `https://zodiaque-28-lettres-preview-4ib2by8ps-eddiecoulibaly1-dotcom.vercel.app`.
-- **PR :** #9 ouverte, CI validée; merge à effectuer après vérification du head et de la Preview. Main n’a pas été modifiée dans ce chantier.
-- **Risques :** audit statique/runtime VM; Android physique, mode avion et pages offline restent à confirmer. Une installation plus ancienne doit recevoir la nouvelle version en ligne.
-- **Prochaine priorité :** finaliser la PR #9 et vérifier le déploiement main; ensuite parcours Chrome Android réel (installation, fermeture forcée, mode avion et modules principaux).
+- **CI PR :** Quality Gate #168 **SUCCESS**, Validate #209 **SUCCESS** sur head `8be03e2acc2a4ce608052b719179fa5b102dc813`; tests complets `npm run validate`, aucun contournement.
+- **Fusion :** PR #9 squash-merged; main commit `0df00bbe51c04d8e1294d85f3277a8913dd7a2d1`.
+- **CI post-merge :** Quality Gate #169 **SUCCESS**, Validate #210 **SUCCESS** sur main commit.
+- **Preview :** Vercel Preview READY, commit code `93f22b2a69b5df27aa0af07743510f40ae2a2a09`; URL `https://zodiaque-28-lettres-preview-4ib2by8ps-eddiecoulibaly1-dotcom.vercel.app`.
+- **Déploiement main :** projet Vercel dédié `zodiaque-28-lettres-preview`, READY sur commit de merge, URL `https://zodiaque-28-lettres-preview-amjp87rng-eddiecoulibaly1-dotcom.vercel.app`.
+- **GitHub Pages :** workflow Deploy #127 **SUCCESS** pour le commit de merge. Le navigateur de vérification ne peut pas ouvrir l’URL Pages; statut Actions confirmé, vérification visuelle HTTP non disponible.
+- **Risques :** tests statiques et runtime VM; Android physique, mode avion et navigation offline réelle restent à confirmer. Les anciennes installations doivent télécharger le nouveau worker en ligne.
+- **Prochaine priorité :** test Chrome Android réel (installation, icône, fermeture forcée, relancement, mode avion et modules principaux), puis corriger toute anomalie observée.
