@@ -31,7 +31,7 @@ No application runtime, assets, manifest values, version, cache inventory, backe
 ## Validation
 - Local clone attempt failed: `git clone` could not resolve `github.com` (DNS). No local test results are claimed.
 - GitHub Actions run listing returned empty for both the code commit and PR head; only the Vercel check was available. CI therefore remains unverified, and PR #15 is intentionally not merged.
-- Vercel status for code commit `db8901978b9c79f2c4c19051454f84ca3fbbc5ae` was SUCCESS. The latest branch-head Vercel status for `257c17248758283f588061b57422bcf0c5e04b7c` is PENDING at the time of this note.
+- Vercel status for code commit `db8901978b9c79f2c4c19051454f84ca3fbbc5ae` was SUCCESS. The latest branch-head deployment for `2575b21841b652e12a0064f5af005c2dc6b881b3` is now READY, verified via Vercel deployment lookup: `https://zodiaque-28-lettres-preview-1ju69l96e-eddiecoulibaly1-dotcom.vercel.app`.
 - GitHub Pages is not deployed for this unmerged branch and its post-merge status cannot be checked yet.
 
 ## Risks / next
