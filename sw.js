@@ -1,4 +1,4 @@
-const CACHE = "zodiaque-28-lettres-1.5.34";
+const CACHE = "zodiaque-28-lettres-1.5.35";
 const ASSETS = [
   "./", "./index.html", "./styles.css", "./app.js", "./astronomy.js",
   "./profil.js", "./profil_natal_validation.js", "./profil_astronomique.js", "./abjad_normalisation.js", "./profil_abjad.js", "./profil_lunaire.js",
@@ -39,7 +39,7 @@ self.addEventListener("activate", event => {
     const reportResponse = await currentCache.match(new Request(reportUrl));
     let report = null;
     if (reportResponse) { try { report = await reportResponse.json(); } catch {} }
-    const complete = Boolean(report && Array.isArray(report.failed) && report.failed.length === 0);
+    const complete = Boolean(report && report.version === CACHE && report.total === ASSETS.length && report.cached === ASSETS.length && Array.isArray(report.failed) && report.failed.length === 0);
     if (complete) {
       const keys = await caches.keys();
       await Promise.all(keys.filter(key => key.startsWith("zodiaque-28-lettres-") && key !== CACHE).map(key => caches.delete(key)));
