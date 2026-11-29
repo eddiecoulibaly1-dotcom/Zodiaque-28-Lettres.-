@@ -20,11 +20,15 @@ The application validation and artifact upload both succeeded. Artifact `github-
 - This is CI/workflow hardening only. No app runtime, cache version/inventory, manifest, icons, backend, secrets, paid services, accounts, payment, private data or production data changed. App version stays `1.5.38`.
 
 ## Validation
-- Test source is wired into the full `npm run validate` pipeline; full CI on PR head is pending at this report's initial commit.
+- Isolated `node --check` and the workflow regression test against the proposed YAML: PASS.
+- GitHub Actions Validate run **#235** (`46245131071`) and Quality Gate **#194** (`46245131000`) both completed **SUCCESS** on head `ec498732a0ee1c8d65232769dd8f3f98ed6ed146`; both execute the full `npm run validate` pipeline, including the new retry guard.
 - Local full repository validation was not run: the GitHub clone/DNS failure persists from earlier runs. GitHub Actions will be the authoritative full validation.
 - Current GitHub Pages main deployment is confirmed successful on `cd16adc`, run #139.
 - Current Vercel production deployment is READY on `cd16adc`: `https://zodiaque-28-lettres-preview-ceci8lmhp-eddiecoulibaly1-dotcom.vercel.app`.
 - Browser visual inspection is unavailable.
+
+## PR
+- PR #16: https://github.com/eddiecoulibaly1-dotcom/Zodiaque-28-Lettres.-/pull/16 (merge pending after validation).
 
 ## Risks / next
 - Retry mitigates short-lived artifact listing inconsistency, but cannot guarantee recovery from sustained Pages/API outages; the final attempt still fails the workflow as intended.
