@@ -3,11 +3,13 @@
 Date: 2026-11-29
 
 ## Repository snapshot
-- Default branch: `main`, commit `cd16adc30f566148f81a1a12282ce422543b3e15`.
+- Default branch: `main`, merge commit `f62b3391f96f85bfab298c96c43c9331548fe203` (PR #16).
 - Application version: `1.5.38`; no open issues.
 - PR #1 Firebase account/profile remains a draft and is untouched.
-- Latest main Pages workflow run #139 (`46240778554`) completed successfully.
-- Latest Vercel production deployment for main commit `cd16adc` is READY.
+- PR #16 was squash-merged after Validate and Quality Gate both passed on its final head.
+- Main Validate run `46245201615` and Quality Gate run `46245201600` completed SUCCESS on merge commit `f62b3391`.
+- Main Pages run #140 (`46245201633`) completed SUCCESS, first deploy attempt; page URL: `https://eddiecoulibaly1-dotcom.github.io/Zodiaque-28-Lettres.-/`.
+- Vercel production deployment for main merge commit `f62b3391` is READY: `https://zodiaque-28-lettres-preview-hjmq241kb-eddiecoulibaly1-dotcom.vercel.app`.
 
 ## Priority / diagnosis
 Investigated the failed GitHub Pages deploy on main commit `96a7c5c2906cd62ec14bdf92647ad93ebdd2794f`, run `46240747397`, job `141276753812`.
@@ -23,12 +25,12 @@ The application validation and artifact upload both succeeded. Artifact `github-
 - Isolated `node --check` and the workflow regression test against the proposed YAML: PASS.
 - GitHub Actions Validate run **#235** (`46245131071`) and Quality Gate **#194** (`46245131000`) both completed **SUCCESS** on head `ec498732a0ee1c8d65232769dd8f3f98ed6ed146`; both execute the full `npm run validate` pipeline, including the new retry guard.
 - Local full repository validation was not run: the GitHub clone/DNS failure persists from earlier runs. GitHub Actions will be the authoritative full validation.
-- Current GitHub Pages main deployment is confirmed successful on `cd16adc`, run #139.
-- Current Vercel production deployment is READY on `cd16adc`: `https://zodiaque-28-lettres-preview-ceci8lmhp-eddiecoulibaly1-dotcom.vercel.app`.
+- GitHub Pages main deployment is confirmed successful on merge commit `f62b3391`, run #140; first deploy attempt succeeded (no retry required).
+- Vercel main deployment is READY on merge commit `f62b3391`.
 - Browser visual inspection is unavailable.
 
 ## PR
-- PR #16: https://github.com/eddiecoulibaly1-dotcom/Zodiaque-28-Lettres.-/pull/16 (merge pending after validation).
+- PR #16: https://github.com/eddiecoulibaly1-dotcom/Zodiaque-28-Lettres.-/pull/16 — **merged**; merge commit `f62b3391f96f85bfab298c96c43c9331548fe203`.
 
 ## Risks / next
 - Retry mitigates short-lived artifact listing inconsistency, but cannot guarantee recovery from sustained Pages/API outages; the final attempt still fails the workflow as intended.
