@@ -91,3 +91,7 @@ Le panneau PWA détecte les modes standalone Android/iOS et l'événement `appin
 ### 1.5.38 — Icône iOS pour l’écran d’accueil
 
 L’index HTML déclare maintenant `apple-touch-icon` vers l’icône PNG 192 × 192 existante, en complément du manifest Android. L’asset est déjà précaché; aucun nouvel asset ni changement d’inventaire offline n’est requis. La validation PWA vérifie la déclaration et la présence dans le Service Worker.
+
+## APK Android
+
+Un APK Android debug installable est généré par GitHub Actions (build Capacitor/Gradle, sans secret ni frais). Le workflow est déclenché automatiquement après fusion sur `main` des changements applicatifs, ou manuellement depuis **Actions → Build Android APK → Run workflow**. Une fois le build réussi, ouvre le run, télécharge l'artefact `zodiaque-28-lettres-android-apk`, extrait le fichier `app-debug.apk`, puis ouvre-le sur Android et autorise l'installation depuis cette source si le système le demande. Cette APK debug n'est pas une version signée de publication Play Store. Le test sur appareil et le mode hors connexion réel restent à confirmer.
