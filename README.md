@@ -4,7 +4,7 @@ Application fondée sur le référentiel **Abjad Maghrébin**, les 28 lettres ar
 
 ## État actuel
 
-**Version 1.5.33 — PWA Android avec icônes PNG 192/512 (512 maskable), mises à jour offline sûres qui préservent le cache précédent en cas d'échec, rapport de cache conforme à l'API Cache, diagnostic PWA, menu mobile accessible FR/AR/EN, calculs astronomiques renforcés, gestion IANA/DST, thème natal, validation stricte des coordonnées obligatoires, transfert catalogue→profil runtime avec erreurs affichées, confirmation des profils anciens et recherche locale de lieux et affichage UTC exact en heures/minutes (sans arrondi décimal), y compris dans le profil natal.**
+**Version 1.5.34 — PWA Android avec icônes PNG 192/512 (512 maskable), mises à jour offline sûres qui préservent le cache précédent en cas d'échec, rapport de cache conforme à l'API Cache, diagnostic PWA, menu mobile accessible FR/AR/EN, calculs astronomiques renforcés, gestion IANA/DST, thème natal, validation stricte des coordonnées obligatoires, transfert catalogue→profil runtime avec erreurs affichées, confirmation des profils anciens et recherche locale de lieux et affichage UTC exact en heures/minutes (sans arrondi décimal), y compris dans le profil natal.**
 
 Le dépôt contient notamment :
 
@@ -75,4 +75,4 @@ La rubrique « Correspondance traditionnelle » est navigable au clavier et déf
 
 ### 1.5.33 — Vérification stricte de la complétude offline
 
-Le diagnostic PWA ne marque plus le cache comme « vérifié » uniquement parce que les ressources essentielles répondent. Il exige aussi un rapport Service Worker présent, associé à la version du cache, avec un total/cache cohérent et zéro ressource en échec. Un rapport absent, périmé, incohérent ou partiel est signalé comme non certifié/incomplet, et les chemins manquants remontent dans le diagnostic. Les tests runtime couvrent ces cas.
+Le diagnostic PWA ne marque plus le cache comme « vérifié » uniquement parce que les ressources essentielles répondent. Il exige aussi un rapport Service Worker présent, associé à la version du cache, dont le nombre total correspond exactement à l'inventaire requis (41 ressources), dont le nombre mis en cache est identique et dont la liste d'échecs est vide. Le Service Worker et le diagnostic utilisent désormais le même inventaire (y compris la racine `./`); le test statique refuse toute divergence ou doublon. Un rapport absent, périmé, incohérent ou partiel est signalé comme non certifié/incomplet. Les tests couvrent les rapports avec total incohérent.

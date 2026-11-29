@@ -1,7 +1,7 @@
 /* Diagnostic PWA : installation Android et contrôle exhaustif du cache hors connexion. */
 (() => {
   const REQUIRED = [
-    "./index.html", "./styles.css", "./app.js", "./astronomy.js",
+    "./", "./index.html", "./styles.css", "./app.js", "./astronomy.js",
     "./profil.js", "./profil_natal_validation.js", "./profil_astronomique.js", "./abjad_normalisation.js", "./profil_abjad.js", "./profil_lunaire.js",
     "./localisation.js", "./localisation_i18n.js", "./localisation_lieux.js", "./timezone.js",
     "./i18n.js", "./theme_synthese.js", "./astronomie_diagnostics.js", "./module_lunaire_unifie.js",
@@ -35,11 +35,12 @@
   }
 
 
-  function isCacheReportComplete(report, cacheName) {
+  function isCacheReportComplete(report, cacheName, expectedTotal) {
     return Boolean(report && typeof report === "object" &&
       report.version === cacheName &&
-      Number.isInteger(report.total) && report.total > 0 &&
-      Number.isInteger(report.cached) && report.cached === report.total &&
+      Number.isInteger(expectedTotal) && expectedTotal > 0 &&
+      Number.isInteger(report.total) && report.total === expectedTotal &&
+      Number.isInteger(report.cached) && report.cached === expectedTotal &&
       Array.isArray(report.failed) && report.failed.length === 0);
   }
 
@@ -48,7 +49,7 @@
       ? report.failed.filter(path => typeof path === "string")
       : [];
     const missing = [...new Set([...missingRequired, ...reportedFailures])];
-    const reportComplete = isCacheReportComplete(report, cacheName);
+    const reportComplete = isCacheReportComplete(report, cacheName, requiredTotal);
     const verified = missing.length === 0 && reportComplete;
     let message;
     if (missing.length) {
