@@ -24,7 +24,8 @@ if(!pwa.includes("Ressources manquantes")||!pwa.includes("Cache incomplet")||!pw
 if(!pwa.includes("isCacheReportComplete")||!pwa.includes("Cache non certifié")||!pwa.includes("diagnoseCache"))throw new Error("Le diagnostic hors connexion doit refuser un rapport absent, périmé ou incohérent.");
 const parse=(source,marker)=>{const start=source.indexOf(marker);if(start<0)throw new Error("Liste de cache absente: "+marker);const tail=source.slice(start),body=tail.slice(tail.indexOf("[")+1,tail.indexOf("]"));return [...body.matchAll(/"([^"]+)"/g)].map(m=>m[1]);};
 const cached=parse(sw,"const ASSETS"),checked=parse(pwa,"const REQUIRED");
-for(const path of checked)if(!cached.includes(path))throw new Error("Ressource de diagnostic non précachée: "+path);
+if(new Set(cached).size!==cached.length||new Set(checked).size!==checked.length)throw new Error("Les listes de ressources PWA ne doivent pas contenir de doublons.");
+if(cached.length!==checked.length||cached.some(path=>!checked.includes(path))||checked.some(path=>!cached.includes(path)))throw new Error("Le service worker et le diagnostic doivent couvrir exactement la même liste de ressources.");
 for(const path of ["./icons/icon-192.png","./icons/icon-512.png"])if(!cached.includes(path)||!checked.includes(path))throw new Error("PNG absent du cache/diagnostic: "+path);
 const missing=cached.filter(path=>path!=="./"&&path!=="./vendor/astronomy/astronomy.browser.min.js").filter(path=>!fs.existsSync(path.replace(/^\.\//,"")));
 if(missing.length)throw new Error("Fichiers cache manquants: "+missing.join(", "));
