@@ -7,7 +7,12 @@ const window = { addEventListener() {} };
 const document = { documentElement: { lang: "fr" }, baseURI: "https://example.test/app/", readyState: "loading", querySelector() { return null; }, addEventListener() {} };
 class MutationObserver { observe() {} }
 vm.runInNewContext(source, { window, document, navigator: { onLine: true }, MutationObserver, URL });
-const { compareCacheVersions, selectLatestCacheName, messages } = window.Z28PwaDiagnostics;
+const { compareCacheVersions, selectLatestCacheName, isAppInstalled, messages } = window.Z28PwaDiagnostics;
+assert.equal(isAppInstalled(), false, "Browser tab is not installed by default");
+assert.equal(isAppInstalled({displayModeStandalone:true}), true, "Standalone display mode detects installation");
+assert.equal(isAppInstalled({navigatorStandalone:true}), true, "iOS standalone property detects installation");
+assert.equal(isAppInstalled({installedEvent:true}), true, "appinstalled event detects installation");
+assert.equal(isAppInstalled({displayModeStandalone:false,navigatorStandalone:false,installedEvent:false}), false);
 const messageKeys = Object.keys(messages.fr).sort();
 for (const locale of ["ar", "en"]) assert.deepEqual(Object.keys(messages[locale]).sort(), messageKeys, `PWA message keys must be complete for ${locale}`);
 const cache = version => `zodiaque-28-lettres-${version}`;
@@ -19,7 +24,7 @@ assert.equal(selectLatestCacheName([cache("1.5.9"), cache("1.5.23"), cache("1.5.
 assert.equal(selectLatestCacheName(["invalid-cache", "zodiaque-28-lettres-dev", cache("1.5.23")]), cache("1.5.23"));
 assert.equal(selectLatestCacheName([]), null);
 
-const current = cache("1.5.36");
+const current = cache("1.5.37");
 const validReport = { version: current, total: 41, cached: 41, failed: [] };
 assert.equal(window.Z28PwaDiagnostics.isCacheReportComplete(validReport, current, 41), true);
 assert.equal(window.Z28PwaDiagnostics.isCacheReportComplete(validReport, current, 40), false, "Report total must match the inspected asset inventory");

@@ -4,7 +4,7 @@ Application fondée sur le référentiel **Abjad Maghrébin**, les 28 lettres ar
 
 ## État actuel
 
-**Version 1.5.36 — PWA Android avec icônes PNG 192/512 (512 maskable), mises à jour offline sûres qui préservent le cache précédent en cas d'échec, rapport de cache conforme à l'API Cache, diagnostic PWA, menu mobile accessible FR/AR/EN, calculs astronomiques renforcés, gestion IANA/DST, thème natal, validation stricte des coordonnées obligatoires, transfert catalogue→profil runtime avec erreurs affichées, confirmation des profils anciens et recherche locale de lieux et affichage UTC exact en heures/minutes (sans arrondi décimal), y compris dans le profil natal.**
+**Version 1.5.37 — PWA Android avec icônes PNG 192/512 (512 maskable), mises à jour offline sûres qui préservent le cache précédent en cas d'échec, rapport de cache conforme à l'API Cache, diagnostic PWA, menu mobile accessible FR/AR/EN, calculs astronomiques renforcés, gestion IANA/DST, thème natal, validation stricte des coordonnées obligatoires, transfert catalogue→profil runtime avec erreurs affichées, confirmation des profils anciens et recherche locale de lieux et affichage UTC exact en heures/minutes (sans arrondi décimal), y compris dans le profil natal.**
 
 Le dépôt contient notamment :
 
@@ -81,3 +81,8 @@ Le diagnostic PWA ne marque plus le cache comme « vérifié » uniquement parce
 ### 1.5.35 — validation stricte avant rotation du cache
 
 Le Service Worker ne supprime plus les anciens caches à l’activation sur la seule base d’un tableau `failed` vide. Le rapport doit correspondre exactement à la version du cache actif, à l’inventaire `ASSETS` (total et ressources mises en cache), et contenir une liste d’échecs vide. Le test runtime falsifie successivement le total, le compteur cached, la version et la liste failed, puis vérifie que le cache précédent est conservé. Les tests complets CI restent requis avant fusion.
+
+
+### 1.5.37 — Détection de l'application installée
+
+Le panneau PWA détecte les modes standalone Android/iOS et l'événement `appinstalled`. Lorsqu'elle est déjà installée, l'action d'installation est désactivée et remplacée par un état « Déjà installée » avec des instructions de lancement depuis l'écran d'accueil. Les tests couvrent les trois signaux d'installation.
