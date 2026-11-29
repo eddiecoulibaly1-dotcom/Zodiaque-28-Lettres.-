@@ -48,8 +48,8 @@ jobs:
           java-version: "21"
       - name: Install app dependencies
         run: npm install --ignore-scripts --no-package-lock
-      - name: Prepare astronomy runtime
-        run: npm run prepare:runtime
+      - name: Validate app and Android bundle
+        run: npm run validate
       - name: Build local Android web bundle
         run: node scripts/build-android-web.mjs
       - name: Install Capacitor Android tooling
