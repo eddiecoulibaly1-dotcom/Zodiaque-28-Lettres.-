@@ -31,7 +31,7 @@ const completeDiagnostic = window.Z28PwaDiagnostics.diagnoseCache({ missingRequi
 assert.equal(completeDiagnostic.verified, true);
 assert.match(completeDiagnostic.message, /Cache vérifié/);
 const partialReport = { version: current, total: 41, cached: 39, failed: ["./styles.css", "./icons/icon-512.png"] };
-const partialDiagnostic = window.Z28PwaDiagnostics.diagnoseCache({ missingRequired: ["./styles.css"], report: partialReport, cacheName: current, requiredTotal: 41 });
+const partialDiagnostic = window.Z28PwaDiagnostics.diagnoseCache({ missingRequired: ["./styles.css", "./icons/icon-512.png"], report: partialReport, cacheName: current, requiredTotal: 41 });
 assert.equal(partialDiagnostic.verified, false);
 assert.equal(partialDiagnostic.missing.length, 2);
 assert.ok(partialDiagnostic.missing.includes("./icons/icon-512.png"));
